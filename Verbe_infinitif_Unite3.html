@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verbe + infinitif</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Zilla+Slab:wght@700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: lively textbook page for a 9th-grade class, clear instructions, no fuss.
+   IDEA: the opening spread of Unité 3 – yellow ground, flag arcs, polaroids, signpost.
+   PICTURE: a signpost whose three arms point to à, de and the dash (no preposition).
+   COLOUR and TYPE: book yellow, orange titles, red slab captions; Source Sans 3, Zilla Slab, Caveat for notes.
+   LAYOUT: hero with signpost, route bar, then one white "polaroid" card per étape on the yellow ground. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6c445,#1c1a14);--card:light-dark(#fff,#29261f);--ink:light-dark(#26211a,#f3ecda);--mute:light-dark(#5d5548,#bdb39f);
+--or:light-dark(#d9531e,#ff8b55);--red:light-dark(#c42f1e,#ff7a66);--blue:light-dark(#1d3c8c,#9db7ff);--line:light-dark(#efd9a0,#423c2f);
+--ca:light-dark(#8fd0e3,#1f5a6b);--cd:light-dark(#f6a974,#7b3c16);--c0:light-dark(#c9c9c6,#4b4943);--note:light-dark(#fffdf6,#302c23)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(22px,3.5vw,48px) max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+h1,h2,h3{line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5.2vw,52px);color:var(--or);font-weight:700}
+h2{font-size:clamp(24px,3vw,32px)}
+h3{font-size:19px;margin:22px 0 8px}
+p{margin:.5em 0}
+a{color:var(--blue)}
+.scroll{overflow-x:auto}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding-bottom:0}
+.arcs{position:absolute;right:-160px;bottom:-190px;width:440px;height:440px;pointer-events:none}
+@media(max-width:700px){.arcs{display:none}}
+.hero-in{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:24px;align-items:center}
+.unit{font-weight:700;font-size:15px;color:var(--ink);margin:0 0 8px}
+.unit span{background:var(--or);color:#fff;padding:2px 10px;border-radius:3px}
+.sub{font-size:clamp(21px,2.6vw,27px);font-weight:700;margin:14px 0}
+.lead{max-width:56ch}
+.post{margin:0;min-height:330px;position:relative}
+.post svg{width:100%;height:100%;max-height:380px;display:block}
+.route{display:flex;gap:8px;padding:18px 0 22px;position:relative}
+.route a{flex:none;text-decoration:none;color:var(--ink);background:var(--card);border-radius:999px;padding:8px 14px;font-weight:600;font-size:15px;box-shadow:0 1px 0 rgba(0,0,0,.12)}
+.route a b{color:var(--or)}
+@media(max-width:700px){.hero-in{grid-template-columns:1fr}.post{min-height:0;max-width:340px}}
+
+/* polaroid cards */
+.card{background:var(--card);border-radius:4px;box-shadow:0 10px 28px -14px rgba(60,40,0,.55);padding:clamp(18px,3vw,34px);margin:0 auto;max-width:1100px}
+.head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin-bottom:6px}
+.num{font:700 46px/1 "Source Sans 3",sans-serif;color:var(--or)}
+.stars{color:var(--mute);font-size:20px;letter-spacing:2px}
+.tag{display:inline-block;font:700 clamp(22px,2.6vw,28px)/1.1 "Zilla Slab",Georgia,serif;color:var(--red);transform:rotate(-1.5deg)}
+.consigne{font-weight:700;font-size:18px;max-width:70ch}
+.mat{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.mat span{border:2px solid var(--line);border-radius:6px;padding:4px 10px;font-size:15px;font-weight:600}
+.mat span::before{content:"▶ ";color:var(--or)}
+.plen{display:inline-block;background:var(--blue);color:light-dark(#fff,#111);font-size:14px;font-weight:700;padding:3px 10px;border-radius:3px;margin-bottom:10px}
+.ind{background:var(--or);color:light-dark(#fff,#111)}
+.between{max-width:1100px;margin:0 auto;padding:0 4px;font-weight:700;font-size:19px}
+
+/* chips */
+.chip{display:inline-block;min-width:1.9em;text-align:center;border-radius:4px;padding:0 6px;font-weight:700;color:var(--ink)}
+.ca{background:var(--ca)}.cd{background:var(--cd)}.c0{background:var(--c0)}
+
+/* entrée widgets */
+.game{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;margin-top:10px}
+@media(max-width:780px){.game{grid-template-columns:1fr}}
+.stage{border:3px solid var(--line);border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:14px;min-height:250px}
+.big{font-size:clamp(26px,3.4vw,36px);font-weight:700;line-height:1.15;flex:1;display:flex;flex-direction:column;justify-content:center;text-align:center}
+.big small{display:block;font-size:17px;font-weight:600;color:var(--mute);margin-top:6px}
+.reveal{min-height:1.3em;font-size:clamp(22px,2.8vw,30px);color:var(--blue)}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
+button{font:inherit;font-weight:700;min-height:44px;padding:8px 16px;border-radius:8px;border:2px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
+button.go{background:var(--or);border-color:var(--or);color:#fff}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.count{font-size:15px;color:var(--mute);font-weight:600}
+.signs{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;font-size:15px;font-weight:600}
+.signs span{display:flex;align-items:center;gap:6px}
+.signs svg{width:30px;height:30px}
+table{border-collapse:collapse;width:100%;margin-top:6px}
+td{padding:10px 8px;border-bottom:2px solid var(--line);vertical-align:top}
+td:last-child{text-align:right;white-space:nowrap}
+.gloss{color:var(--blue);font-weight:600}
+@media(max-width:600px){#rest tr,#col3 tr{display:grid}#rest td,#col3 td{border:0;padding:4px 0}#rest td:last-child,#col3 td:last-child{text-align:left;border-bottom:2px solid var(--line);padding-bottom:10px}}
+.rest{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.ex{display:block;font-size:18px;font-weight:600;font-style:italic;color:var(--ink);margin-top:10px}
+.astuce{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px 14px;align-items:center;margin-top:8px}
+.astuce svg{width:64px;height:48px}
+.astuce .fr{font-family:"Source Sans 3",sans-serif;font-size:19px;font-weight:700;color:var(--blue);display:block;margin-top:2px}
+.gap{display:inline-block;min-width:2.4em;border-bottom:2px solid var(--ink);text-align:center}
+.audio{display:inline-flex;align-items:center;gap:6px}.audio svg{width:22px;height:22px;flex:none}
+.rest span{background:var(--c0);border-radius:4px;padding:3px 10px;font-weight:600}
+
+/* handwritten note */
+.note{position:relative;background:var(--note);border:2px solid var(--ink);border-radius:6px;padding:22px 22px 16px;margin:26px 0 6px;font:600 23px/1.3 Caveat,"Comic Sans MS",cursive;max-width:760px}
+.note .cock{position:absolute;right:-14px;top:-16px;width:42px;height:42px}
+.note p{margin:.25em 0}.note .astuce p{margin:0}
+.note b{font-size:27px}
+
+/* tips, lists */
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:14px 0}
+.tips p{margin:0;border-left:5px solid var(--or);padding:6px 12px;background:light-dark(#fff6df,#332e22);border-radius:0 6px 6px 0}
+ol.task{padding-left:1.6em;margin:10px 0}
+ol.task li{padding:5px 0;border-bottom:1px dashed var(--line)}
+.box{border:2px dashed var(--or);border-radius:8px;padding:12px 16px;margin:14px 0}
+.box p:first-child{font-weight:700;margin-top:0}
+.ideas{display:flex;flex-wrap:wrap;gap:8px}
+.ideas span{background:light-dark(#fff1c7,#3a3426);border-radius:999px;padding:4px 12px;font-size:16px}
+.check label{display:flex;gap:10px;align-items:flex-start;padding:6px 0;cursor:pointer}
+.check input{width:22px;height:22px;margin-top:3px;accent-color:var(--or);flex:none}
+.cahier{font-weight:600;color:var(--red)}
+
+/* code lock */
+.lock{margin-top:22px;border-top:3px solid var(--line);padding-top:16px}
+.lock form{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lock label{font-weight:700}
+.lock input{font:inherit;font-size:16px;min-height:44px;padding:6px 12px;border:2px solid var(--ink);border-radius:8px;background:var(--card);color:var(--ink);width:12em;text-transform:uppercase}
+.msg{font-weight:600;min-height:1.4em;margin:6px 0 0}
+.msg.no{color:var(--red)}
+.out:not(:empty){margin-top:12px;background:light-dark(#eef7fb,#1f2a2e);border-radius:8px;padding:14px 18px}
+.sol-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:6px 18px;padding-left:1.6em;margin:0}
+.sol-list{padding-left:1.6em;margin:0}.sol-list li{padding:4px 0}
+.sol-list i{display:block;color:var(--mute)}
+.sol-note{color:var(--mute);font-weight:600}
+.sol-forum p{margin:.6em 0}.sol-forum u{text-decoration-color:var(--or);text-decoration-thickness:3px;font-weight:700}
+.alt{color:var(--mute);font-size:15px}
+.model mark{color:var(--ink);border-radius:3px;padding:0 3px}
+.model .ma{background:var(--ca)}.model .md{background:var(--cd)}.model .mo{background:var(--c0)}
+footer{text-align:center;font-size:14px;color:var(--ink);padding:10px 16px 34px}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+  <svg class="arcs" viewBox="0 0 420 420" aria-hidden="true">
+    <circle cx="210" cy="210" r="190" fill="none" stroke="#1a1a1a" stroke-width="44"/>
+    <circle cx="210" cy="210" r="146" fill="none" stroke="#d52b1e" stroke-width="44"/>
+    <circle cx="210" cy="210" r="102" fill="none" stroke="#ffce00" stroke-width="44"/>
+  </svg>
+  <div class="wrap hero-in">
+    <div>
+      <p class="unit"><span>Unité 3</span>&nbsp; Vive les échanges franco-allemands !</p>
+      <h1>Je réussis à… J’essaie de… J’aime…</h1>
+      <p class="sub">Verbe + infinitif : <span class="chip ca">à</span>, <span class="chip cd">de</span> ou <span class="chip c0">—</span> ?</p>
+      <p class="lead">Ton objectif : connaître tous les verbes du tableau <b>Livre, p. 188</b> pour le contrôle. Aujourd’hui, on commence ensemble, puis tu avances à ton rythme, étape par étape.</p>
+    </div>
+    <figure class="post" aria-label="Un panneau indicateur avec trois flèches : à, de et sans préposition">
+      <svg viewBox="0 0 360 400" role="img">
+        <defs>
+          <linearGradient id="arm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f4f1"/><stop offset="1" stop-color="#bdbdb7"/></linearGradient>
+          <linearGradient id="pole" x1="0" x2="1"><stop offset="0" stop-color="#2c3340"/><stop offset=".45" stop-color="#6b7486"/><stop offset="1" stop-color="#262c37"/></linearGradient>
+        </defs>
+        <path d="M250 0 L360 0 L360 400 L130 400 Z" fill="#1d3c8c" opacity=".95"/>
+        <path d="M290 0 L360 0 L360 400 L215 400 Z" fill="#ffffff"/>
+        <path d="M325 0 L360 0 L360 400 L292 400 Z" fill="#d52b1e"/>
+        <ellipse cx="178" cy="388" rx="70" ry="9" fill="#000" opacity=".22"/>
+        <rect x="168" y="14" width="20" height="376" rx="4" fill="url(#pole)"/>
+        <g transform="rotate(-5 178 70)">
+          <path d="M178 42 H318 L346 72 L318 102 H178 Z" fill="url(#arm)" stroke="#8d8d88"/>
+          <text x="194" y="82" font-family="Source Sans 3,sans-serif" font-weight="700" font-size="34" fill="#1f5a6b">à</text>
+          <text x="226" y="68" font-family="Source Sans 3,sans-serif" font-weight="600" font-size="14" fill="#333">commencer</text>
+          <text x="226" y="88" font-family="Source Sans 3,sans-serif" font-weight="600" font-size="14" fill="#333">réussir · aider</text>
+        </g>
+        <g transform="rotate(4 178 170)">
+          <path d="M178 142 H40 L12 172 L40 202 H178 Z" fill="url(#arm)" stroke="#8d8d88"/>
+          <text x="134" y="182" font-family="Source Sans 3,sans-serif" font-weight="700" font-size="34" fill="#9a4310">de</text>
+          <text x="44" y="168" font-family="Source Sans 3,sans-serif" font-weight="600" font-size="14" fill="#333">décider</text>
+          <text x="44" y="188" font-family="Source Sans 3,sans-serif" font-weight="600" font-size="14" fill="#333">essayer · rêver</text>
+        </g>
+        <g transform="rotate(-3 178 270)">
+          <path d="M178 242 H306 L334 272 L306 302 H178 Z" fill="url(#arm)" stroke="#8d8d88"/>
+          <text x="190" y="281" font-family="Source Sans 3,sans-serif" font-weight="700" font-size="34" fill="#555">—</text>
+          <text x="226" y="268" font-family="Source Sans 3,sans-serif" font-weight="600" font-size="14" fill="#333">aimer · vouloir</text>
+          <text x="226" y="288" font-family="Source Sans 3,sans-serif" font-weight="600" font-size="14" fill="#333">il faut</text>
+        </g>
+      </svg>
+    </figure>
+  </div>
+  <nav class="wrap route scroll" aria-label="Parcours">
+    <a href="#entree"><b>●</b> Ensemble</a><a href="#e1"><b>1</b> Écouter</a><a href="#e2"><b>2</b> Tu as compris ?</a><a href="#e3"><b>3</b> Le forum</a><a href="#e4"><b>4</b> Mes phrases</a><a href="#e5"><b>5</b> Traduire</a><a href="#bilan"><b>●</b> Bilan</a>
+  </nav>
+</header>
+
+<main>
+<!-- ENTRÉE -->
+<section class="band" id="entree">
+  <div class="card">
+    <span class="plen">En plénière</span>
+    <div class="head"><span class="tag">Qu’est-ce que vous savez déjà ?</span></div>
+    <div class="mat"><span>Livres fermés ! Après, vous pouvez vérifier : Livre, p. 132 (les expressions allemandes) et Livre, p. 188 (le tableau bleu).</span></div>
+
+    <h3>A · Flash-traduction</h3>
+    <p class="consigne">Dites l’expression en français. N’oubliez pas la préposition : <span class="chip ca">à</span>, <span class="chip cd">de</span> ou <span class="chip c0">—</span> ?</p>
+    <div class="stage">
+      <div class="big"><span id="fDe"></span><span class="reveal" id="fFr"></span><span class="ex" id="fEx"></span></div>
+      <div class="ctrl">
+        <button id="fPrev" aria-label="Expression précédente">←</button>
+        <button class="go" id="fShow">Solution</button>
+        <button id="fNext" aria-label="Expression suivante">→</button>
+        <span class="count" id="fCount"></span>
+      </div>
+    </div>
+
+    <h3>B · Les verbes qui restent</h3>
+    <div class="game">
+      <div class="stage">
+        <p style="margin:0;font-weight:700">B1 · Trois verbes nouveaux</p>
+        <p class="consigne" style="margin:0">Dans le tableau, trois verbes n’ont pas de partenaire allemand. Lisez les phrases : qu’est-ce que ces verbes veulent dire ?</p>
+        <table id="rest"></table>
+      </div>
+      <div class="stage">
+        <p style="margin:0;font-weight:700">B2 · La 3<sup>e</sup> colonne</p>
+        <p class="consigne" style="margin:0">Ces verbes, vous les connaissez. Mais quelle préposition ? Dites la phrase avec <span class="chip ca">à</span>, <span class="chip cd">de</span> ou <span class="chip c0">—</span>.</p>
+        <table id="col3"></table>
+      </div>
+    </div>
+
+    <h3>C · Montre-moi !</h3>
+    <p class="consigne">Un verbe apparaît. Tout le monde montre en même temps :</p>
+    <div class="signs">
+      <span><svg viewBox="0 0 30 30"><circle cx="15" cy="15" r="14" fill="var(--ca)"/><text x="15" y="21" text-anchor="middle" font-size="17" font-weight="700" fill="currentColor">1</text></svg>1 doigt = <span class="chip ca">à</span></span>
+      <span><svg viewBox="0 0 30 30"><circle cx="15" cy="15" r="14" fill="var(--cd)"/><text x="15" y="21" text-anchor="middle" font-size="17" font-weight="700" fill="currentColor">2</text></svg>2 doigts = <span class="chip cd">de</span></span>
+      <span><svg viewBox="0 0 30 30"><circle cx="15" cy="15" r="14" fill="var(--c0)"/><circle cx="15" cy="15" r="6" fill="currentColor"/></svg>le poing = <span class="chip c0">—</span></span>
+    </div>
+    <div class="stage" style="margin-top:12px;min-height:220px">
+      <div class="big"><span id="mVerb"></span><span class="reveal" id="mSol"></span><span class="ex" id="mEx"></span></div>
+      <div class="ctrl"><button class="go" id="mShow">Solution</button><button id="mNext">Verbe suivant →</button><span class="count" id="mCount"></span></div>
+    </div>
+
+    <div class="note">
+      <svg class="cock" viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="20" fill="#d52b1e"/><circle cx="21" cy="21" r="14" fill="#fff"/><circle cx="21" cy="21" r="8" fill="#1d3c8c"/></svg>
+      <p><b>Merkhilfe!</b> (keine feste Regel, aber sie passt zu allen Verben aus dem Tableau, Livre, S. 188)</p>
+      <div class="astuce">
+        <svg viewBox="0 0 64 48" aria-hidden="true"><path d="M4 32 H40" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M32 23 L42 32 L32 41" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 6 V42" stroke="currentColor" stroke-width="3"/><path d="M50 6 L62 11 L50 17 Z" fill="#d52b1e"/></svg>
+        <p><span class="chip ca">à</span> Man ist <b>auf dem Weg zu einem Ziel</b>: anfangen, weitermachen, lernen, es schaffen, helfen, ermutigen.<span class="fr">commencer, continuer, apprendre, arriver, réussir, aider, encourager</span></p>
+        <svg viewBox="0 0 64 48" aria-hidden="true"><path d="M32 44 V26 M32 26 L14 10 M32 26 L50 10" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 14 L12 5 L20 9" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M44 9 L52 5 L56 14" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="26" r="4" fill="#e8622a"/></svg>
+        <p><span class="chip cd">de</span> Man <b>entscheidet, plant, versucht oder bittet</b>: entscheiden, wählen, versuchen, vergessen, träumen, bitten, auffordern, vorschlagen.<span class="fr">décider, choisir, essayer, oublier, rêver, demander, dire, proposer</span></p>
+        <svg viewBox="0 0 64 48" aria-hidden="true"><path d="M32 42 C14 30 6 22 6 14 C6 7 12 3 18 3 C24 3 29 7 32 12 C35 7 40 3 46 3 C52 3 58 7 58 14 C58 22 50 30 32 42 Z" fill="#9a9a96" stroke="currentColor" stroke-width="2"/></svg>
+        <p><span class="chip c0">—</span> Man <b>mag etwas, will, kann oder muss</b> – der Infinitiv folgt direkt.<span class="fr">aimer, adorer, détester, préférer, vouloir, pouvoir, savoir, devoir, il faut</span></p>
+      </div>
+      <p>Und: de + Vokal → d’ &nbsp;(j’essaie d’expliquer)</p>
+    </div>
+  </div>
+</section>
+
+<!-- ÉTAPE 1 -->
+<section class="band" id="e1" style="padding-top:0">
+  <div class="card">
+    <span class="plen">En plénière</span>
+    <div class="head"><span class="num">1</span><span class="stars">☆</span><span class="tag">Écouter</span></div>
+    <div class="mat"><span>Écrivez dans le Carnet d’activités, p. 46, exercice 6.</span><span class="audio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9 H7 L12 5 V19 L7 15 H3 Z" fill="currentColor"/><path d="M15.5 8.5 C17.5 10.5 17.5 13.5 15.5 15.5 M18.5 6 C22 9.5 22 14.5 18.5 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Le dialogue est sur OneNote.</span></div>
+    <p class="consigne">Lena a passé trois mois chez Yasmine à Lille. Écoutez le dialogue entre Yasmine et Lena et complétez les expressions par <i>à</i>, <i>de</i> ou sans préposition.</p>
+    <div class="lock" data-k="e1"></div>
+  </div>
+</section>
+
+<p class="between band" style="padding-top:0;padding-bottom:18px">Maintenant, tu travailles seul(e), à ton rythme. <span class="cahier">Écris tes réponses dans ton classeur (= Schnellhefter), pas sur OneNote.</span></p>
+
+<!-- ÉTAPE 2 -->
+<section class="band" id="e2" style="padding-top:0">
+  <div class="card">
+    <span class="plen ind">Travail individuel</span>
+    <div class="head"><span class="num">2</span><span class="stars">☆</span><span class="tag">Tu as compris ?</span></div>
+    <div class="mat"><span>Ouvre l’exercice « Tu as compris ? » sur OneNote.</span><span>Écris tes réponses dans ton classeur (= Schnellhefter).</span></div>
+    <p class="consigne">Complète, si nécessaire, avec la préposition <i>à</i> ou <i>de</i>. Puis traduis les phrases en allemand.</p>
+    <div class="tips"><p>Pas de préposition ? Fais un trait : —</p><p><b>de</b> + voyelle → <b>d’</b></p></div>
+    <div class="lock" data-k="e2"></div>
+  </div>
+</section>
+
+<!-- ÉTAPE 3 -->
+<section class="band" id="e3" style="padding-top:0">
+  <div class="card">
+    <span class="plen ind">Travail individuel</span>
+    <div class="head"><span class="num">3</span><span class="stars">★</span><span class="tag">Le forum</span></div>
+    <div class="mat"><span>Écris dans ton Carnet d’activités, p. 47, exercice 7 (ou travaille sur OneNote).</span></div>
+    <p class="consigne">Finn, Maja et Leandros parlent de leur échange dans un forum. Complète leurs commentaires avec les verbes de la liste. Attention aux temps !</p>
+    <div class="tips">
+      <p>Présent, passé composé ou futur composé ? Regarde les mots autour : <i>j’ai</i>, <i>je vais</i>…</p>
+      <p><b>arriver</b> : passé composé avec <b>être</b>.</p>
+      <p>Chaque verbe de la liste est utilisé une fois.</p>
+    </div>
+    <div class="lock" data-k="e3"></div>
+  </div>
+</section>
+
+<!-- ÉTAPE 4 -->
+<section class="band" id="e4" style="padding-top:0">
+  <div class="card">
+    <span class="plen ind">Travail individuel</span>
+    <div class="head"><span class="num">4</span><span class="stars">★</span><span class="tag">Mes phrases</span></div>
+    <p class="consigne">Imagine : tu es en échange en France. Complète les phrases avec une idée de la boîte ou avec tes propres idées.</p>
+    <div class="mat"><span>Écris les phrases complètes dans ton classeur (= Schnellhefter).</span></div>
+    <div class="box">
+      <p>Boîte à idées</p>
+      <div class="ideas"><span>comprendre les blagues de mon corres</span><span>parler français sans faire de fautes</span><span>goûter des spécialités</span><span>faire de la via ferrata</span><span>visiter la ville</span><span>faire des progrès en français</span><span>chatter avec ma famille d’accueil</span><span>téléphoner à mes parents</span><span>apporter mon sandwich</span><span>manger avec mes nouveaux copains</span><span>tenir toute la journée à l’école</span><span>retourner en France</span><span>inviter mon corres chez moi</span></div>
+    </div>
+    <ol class="task">
+      <li>Pendant mon échange, j’ai appris …</li>
+      <li>Le premier soir, ma famille d’accueil m’a proposé …</li>
+      <li>Au début, je n’arrivais pas …</li>
+      <li>Mon corres m’a aidé(e) …</li>
+      <li>Le week-end, nous avons décidé …</li>
+      <li>Un jour, j’ai oublié …</li>
+      <li>À la cantine, je préfère …</li>
+      <li>Après l’échange, je voudrais continuer …</li>
+      <li>Mes parents m’encouragent …</li>
+      <li>Je rêve …</li>
+    </ol>
+    <div class="lock" data-k="e4"></div>
+  </div>
+</section>
+
+<!-- ÉTAPE 5 -->
+<section class="band" id="e5" style="padding-top:0">
+  <div class="card">
+    <span class="plen ind">Travail individuel</span>
+    <div class="head"><span class="num">5</span><span class="stars">★★</span><span class="tag">Traduire</span></div>
+    <div class="mat"><span>Relis le texte « Voir la vie à Nice avec les yeux d’un jeune Allemand » dans ton livre.</span><span>Écris tes traductions dans ton classeur (= Schnellhefter).</span></div>
+    <p class="consigne">Jannis raconte son échange à Nice. Traduis les phrases en français.</p>
+    <ol class="task">
+      <li>Jannis hat beschlossen, einen Monat in Nizza zu verbringen.</li>
+      <li>Am Anfang hat er versucht, eine deutsche Redewendung zu erklären.</li>
+      <li>Milos Eltern haben angefangen, einfache Sätze zu bilden.</li>
+      <li>Milo und sein Vater haben Jannis geholfen, die Via Ferrata zu machen.</li>
+      <li>Jetzt kann er schwierige Parcours machen.</li>
+      <li>Die Gastfamilie hat Jannis vorgeschlagen, im Sommer wiederzukommen.</li>
+      <li>Vergiss nicht, deinem Austauschpartner zu schreiben!</li>
+      <li>Unser Lehrer ermutigt uns, an einem Austausch teilzunehmen.</li>
+      <li>Ich träume davon, nach Frankreich zurückzukehren.</li>
+      <li>Man muss es versuchen!</li>
+    </ol>
+    <div class="tips"><p>Phrase 5 : « können » = <b>pouvoir</b> ou <b>savoir</b> ?</p><p>Phrase 7 : n’oublie pas …</p></div>
+    <div class="lock" data-k="e5"></div>
+  </div>
+</section>
+
+<!-- BILAN -->
+<section class="band" id="bilan" style="padding-top:0">
+  <div class="card">
+    <span class="plen">En plénière</span>
+    <div class="head"><span class="tag">Bilan</span></div>
+    <p class="consigne">Lisez une de vos phrases à voix haute, mais sans la préposition ! La classe montre : <span class="chip ca">à</span>, <span class="chip cd">de</span> ou <span class="chip c0">—</span> ?</p>
+    <p><b>Pour la prochaine fois :</b> Termine l’étape où tu es. Apprends les verbes du tableau, Livre, p. 188.</p>
+  </div>
+</section>
+</main>
+<footer>Unité 3 · Vive les échanges franco-allemands ! · Verbe + infinitif</footer>
+
+<script>
+{
+const SOL = {"e1":"cKomKMYJKIjpkPVZJ66KuhV1BsM2fNVgva/kBaRb0pxIJaP8gy8+lysniZO2u/BPi95zQTmK//zT+F1THrhIrsmljI0FdZecn985D2a7wNtGghRff97+/Pqbs+LawKmq0+NL3lUuYYorzph0OH15WQ8KGzzHKvtJW3J7RiA4PSwixYKWwVjmRM8A7KYBP6zxT9F7v9kjfrBfrb7iJz1JmErqxmf2jZqPpknrXzNhzoFFMVjgpz0b2vihzq9lr3kut/XR6pqsnDtVswvx+zKw51prb8JD7BVLOMlslr/qE8+KXE5Zc7QIaZ2DDEMYudFG8uDX7XJcuu4Js+PFC8u74VxTPqJy1i0iztOXewtxzbi3Kzc/KhJKWsujSD64mM3D/Lxr+H3uwnvlZV9nup34U+eGBylLkjToBQ8SMueZc1fp1c7FFSZVS3ye0yT3pWghIpiUuScP0yquHd/hETwREo6wd/g+FG4yKF2fHjMjslB8G1bX10PX4kxvTfkqw51IF+8YNielABuNw/phwvCgL1HlIdiXpZnq2VRCw4gsLx1bCewe7Slq8mETy57SBEI8rKy8QCYLgrZSmPB4p7MHo07F2pF4yR/eLerSoV7AIJ0HdEcdiTk69aHkTuj2O+BruLM1+LQvR3ZE2h14FmgVzotkMhvXtt+afLs7J+TSfAbjcLMRrVOY5J67D8kP48lf0dZavKNypjLOZ/QC0AA+0TGlJ1lJSZ9Kh2A6kR/vMnRiSIiIe6ecnbc2ps7AF8OuLAu+tReJOPgVr6gYJzWorwpjTete+q5Igva/92X7awCteVftOZgXpWNKFAOmOHZwNhp5BcFBz2CCqG9xw5RiCijNW1cO6nL2cqNwK6Pjqqle+k0fGXtmEWz5NclGUHBMHoPPTvXDDBA4hDIFvVfLGfFKYNPlmvyWvCHR7XmcT6bhSKvQfyKQY0dhXMWXMB580oHTiQRz10Ik","e2":"ftEgGrizxMfRRNvGbGZBRyXxagv6UyN60mzfOWVVXgGdTy7JdmRpzIxsK5MrmJBTw0RCHmlz30wesrQ4/BRYp3s80zgDc0/ZLzxPoffmC4qxEGJ+I5ShdFO348iMTZn3HUkIXQYKfbAZE1HPLXppZgUc32ZHCcCUFqR65gNwinGxisjjSWCvHChL7mSbW151JvoTRZCXBL+EpuFqjjdyqfmPx9XMeJ3dFuSqkg3jkXR8+O33uffcYxxxlgfBHATyqynwYifhEyjHeVyWm+jI4625DJbMcgcJufeHAlexzyYFGP6XytwUiyXwJdQbAI7ZkQXHKHW1736ChiOoKIV7M7lXw15+bK7y3hT0NNY4TxEHzGXc0iooJtEgr6+WBnwr9Rwk1xg0N5bVAse/TpUDJmLegUnS+kQa0XqGfVaG5ZT334RrSHAXvmmf8Xg5wh2kWpcgISwHOQH8LwzeWX+D2ENf73rGlsoGD9DkgazxEr6VAbA9d3UETWblenbTeYnEGSOmryaYRQAqbJjIwetKLzi/q6Mj2rBmxw+gsuryY1B/1x45RAt1Rg4LcYfwcRo6CPtKbsoH1BswkxQGjzUgCP4Yw0btM1onIPwVZyGGEdRzFo63tSq9QT9awi7z8eEAuJ7xhv65UyHGpRBkw6nvwFJ9UOZ/eYY2n+eL31iSdQR2aDOXIY9bD5B1Hbk2e/bq9eOSNta2g/8U+7UAZ1lJO8lRVKS/cgzgsnhOa1t0/ua0XrBX1MNSopVubDug3Pa0Om3zAd4an9nwkm3UizymzuuHGdSe4Kyp94odeahKy1I8uOSL0lOqnCD7QLtc35JggvqW8Iu5GoBo+oFrNY/nnoi/Ilk2EvxeL0dPvghwogD9Qium1Neb4CPW9ETce/ZWT9aSlRKzuErdo5QydWBqB3Z7Zm8A2iwW+rXBMnllvyrIlaVT+Gompx0jcnis9pz+LZVHRkv5EwZkuOHQ6iDVKxP17e9ilULgar3TwayOfCkst4f1BLj/CfwLs/D+lJhpT2yuhMILuHgce+o8+Hp64fVq2Uy1SxMK2R/JWnlUcONCn0gTT4FQg4RgVMKiZajTRv2nT+lU4VfVUxU5x0jE7IVEtG6PMRdb7/A69v0HEm2X1SdECSWw2I2+32jNFt4li07VA5Z3iCGBFvOQFudC6j+1Lz0E1X0DchEwfJUl+MC8xo54CtD+9vHBR4ANK9MruRXK4Xo+Ww4+GmhwJu+ybSL8EGDngVCnEahVhMdPhL4wIyADYAYzW7apzWdNy/10zS2+l9FYGYdu6T4o2EAyKEpcghN/rSz18R7D0c4B0v4usJbwvYNGCTExn8ax62Wn65CQ5gYI/KlWwt1ru+HscGzBTfK6CV+uxpU/w4nR0mitj4ytT5OJA+ymlWpC5biFGCEnfb4Q6wWaCxUq7pv2rBC6f6g1lB5Aimwhqy135PnBgXJUvIZBLw57EZkbtUsyQrjne6VjSBiyWBn5qpkZy5HTJaBh6y1AIJrLe49UiccPsY2s5Fv5euQVHalKpNrLf45MBbF60ffH9OqQmlCkfKdaui4TEdIHVJ+jAkeLtTzTo1L7eD9+/hFZTYcdeFrJGKXN6Agc1O5+Pq0+EMH/w7Z5mhxk42pBawLGs4W7T8K8bTCPcdFdBCkezFUETb4=","e3":"1tEL0C5DPDJhq7DTu2jeeQb0QhgvWnTR0PESNpQZykk9BKBdGfBJ8Oqp0ZJMc9NUBFPdP5Hwkz2r/MSUWfO5zPXLFDbk+DZ/LE/4t0vOEzWb6TqZLgiu/tsUWrnYW2GmOaU2TBiarCcH6HPN0PGCRzpPUzarjLzA+6OcxEruvNobBzUPv0LeNWTT2KbsjiASswE0fszuWrcbRLb3alP0d4HEeW05Ju5pGDxwDASIMNzbsC3c0O9pOsqW5SulHOADP+dPtSVgWrPyVJfdpN9xbYpo+nrbQQ118cTmBUDNWrg1MufI57Zc00FVY15eqXxbOt2Pzp7KJHqsi7cHLz1NiaW97VD/KsZhrcRTh/NjZ7nutHXPZ5lORX212PUsGSMcpC50mgAH6/9F4SVkX/brn43VthHjFWLqfcxreaHZbhVg/xsA8CLYi1mK/oxezylAvTpymAajAmqhGA9pE3Op8nSdleBOIu7Qlh5+G6UgCL8jiZnIgaCLKRebFA9Q3S8nbZXOO72+4X2fE0+gF4M+C19FiUA4SgXZZehTLvroflpC99KEy2DJ0GLR7ZM2eweqvmbxzi5jMwExkW8dCuAcxIDxIdStn6rrE0YqoBu143COBn7U9BvBVawQ2/JXo4Ev4h2ZqVgxWtxRpAkFaDE7MYohFquq+a3AN+XHpVbi6V/z8l75oJCSGJlgc9KemNWGG8QwW+nVXsqOUQ5J4tv9V1TlQS4KXsrfyRVuxOjYodzBJdbVYPJFPDbGXJp7AZ3lNFrnCOR5qnEdaKZbzwMKxt3pnzktzbskGab6Tbo3uUfh+I78EDlc+mSlogS6kqONHVtBRxauXLULf4Bk2J8GTRRmP+5AOI30ZeXsbjxbdbV6/2zQz6pa2Ktpa52UnSPjPfJNC2Z/O6HSNAPf2HLYE+/1+rNMk6iREoxcTq5KR16pttURbw6IRt8r03XG4rUo6WAGxEK+jWxbsNBpKYP+zadKUdNQ3KplI7PAaaR6y5rzdAE+eVuYnxs/omXPxUB85RG3SbO7kh3W5TfPSjxpZ2nCjI/eO5YrKHnqYNqOZBfDpFsJTX3KwwvStMQZx1xViEDW4iKUJRcx23JIDEXhBmVXsDZ1uMvRp5Gp","e4":"d358nyjdXopfIhQxKiuOTZN510W25FAYMUeFAvwFkcH9WVkaFKAtUNIhdpwsmWgZhV9cAQPygfwtByqIkaJnMi+lxcUswl+qOBDsXm52cMdkGNO8hSbdNY30wMKIs1yP09yLuP1/MJ8am1oTVZ9TpX1u8dCvpkchB12NNuy9JN9nWDrXqhaAE7xMwcR4dT8vQhaVv39+tj19Jxh30+GtdsI/foCDvUXve1DH9keqW/KVOpEEbIcnJp6akaIz583watvkU8EpnYDBMdzIiu8QP6dmLWPn6gcF5IPlkN6SLEbHGRdd02N7Un7jtAemBLcixrdr6MNhP/MzcK7ox7zpsFJ5/Ktj67NE8aZLyEMbfT8EMmNmvl45lwYfiRYIxU6XlfngLKWSV5/h7C1FIzeoqdcduQD3XGFg40EoT4S4I5O4vZTA9SWfuSL0QNZU1RbOBFQUBmRfYL/dGuDPycoWHgGh527izP82isiMDrl/CiJFl3cWHPSZYWbushsYE1fd9jH9hUkrGYgKIrceAqrM838pZPgzur4eUNOJf+im2fctkO5H5xOH9gesQZbLPCLrdQgaQ05a4pbRA5BpRdWwx2CBOjEP4Wu1x/mgcRgqeNwN239nI4KjLwRmJVYr2UU3RzJiLapOA64n9wc9J4HyGG9EdRa/kIXW/7SvbkGMJumeOoHBW6ZPx/hIBkQghyL4EH6a5I1Sa854sdxQZsoB6ri29zpTEoEdhV26P7xMgu3cmNo//KqT9h5WhjgHP2GoZhi9Y5onunfTxlIRC9l2MVzEROCUHerHOS8zpZ/niyWYpruQ0RbbxclXu44Ohx7QQzmjD7dYomHc1SrC+stsZHBPZU+tHTxcAxgsNAt/6Cif+zzuKTe0gN599FMoMB5XloOEQ8kB4nXDqMTW+vjtusn8pLUsBygbNcCNlFoOQwHNqvJuGb8CWB4iXjbHuThQ4nfYeDGpIsyyHeTDVYCFkLssKhKv6qv9afciwlT/EKcOMpzUx4QI41m6zv1h+YlzSm5feY2EFUmhT8I7UbKTh2Axvh/zvcAf0o/KYDe0/RCntKIC2K70kFMWf2kApfryjAlwKcYlYKohKhp4J6NcHa0Io4KNDn2KaosTXbJuNYC14k/+uJl85rat19FiYMdB/yG2PXQx6rT2tEp2fzaLFxYfWOZHJXiQdofym3UTAzAqmgxxIYSexS2mKavtNp4sfEAqmgCfqC1gucHK9yG/n/WdX184y0vwOP5JG5EO8zUQRttSbMmXf47Jv2d8/KNXnp381OGFDS2ZfGNq+7r7e+cnwjx1uHqmhY61g0PVZhxqLjN7loMXGBGBMIRAJGjuDr9XxAhxIZ2CcgzcSZaLWV4wVkzp2EH41ml0zxjad+l43W+jdGpc7fd9CBSyKuKGKrW5kJ1uQ1PD5qP+O3plAuIzDnNd0gCcM7Ad4JChyPEFyd4l4Mgo7zslaGmSEHsBK0B53sik11PzQtTHKOAI7oW5JJnXXA5O8TF0ON8mQe/lUkd5eEPEnBJAXGwcZZ5eJSBve9IPhAO65Uz2KnQ=","e5":"Om519yCSVMFHDdIj2izaH9ax6YhzzjXfLIbtYx1+gJKYTMwTNS3LTGdAD29qCdwOifxRO9n+8sn2U1ghh+p7+Rn4b/DHxF7Nh23inreAGUilOSZfaWn15PKlziZgt2dcSvfZ44bYyoofjNt7Cw9arglR/bntSL83zY17wwGVK0tUQCAjelicFk9DSygC9JxLzqhmpChYLFxJySE6jWB8uArW+IaJLdc/HJ5IeuvSskSgcn5DdkWECwyxDk7z1nqHCw6MYSrc2aj2i+Y6h/C/V1Q++cL75FadW5WOrV2gnRa3KV9P9I5HUJ/PAih7z46dNtGmnRW44Q/YdcZWhZO9nvr3gAa6vfpaaTIHspR2Cu8Pf6DnrpGmYSLM32S5aYc5ymNU2U17IN+yfXOlVYWNazmPOqOmjfSJZyi6Y5Yyv059o1VhjZM5WPKTS2UNRJ1S5piWMkcIxUCD1aboG1LDUBurQHVPu9QJHr8wZmTSbmqzQhZPZ2XlmjZ8jqG5J8vzpP655rHItX0hbPSYuwfLriz0oiy1/nzBRXq0rTZ+BVkBKX/mq3QJ2tz3FiK5yXl1Nu/w+0LucV0be0z9MAv354JHH0ml6cx3ZoHke/VpFG1COA/HtUBOm/LGoeC6MVOlexdtBMrZeL5s1km2Jn8pQC/93BTeKKN+JjzYrEPdHuZNV1nXhp3+o2BA53PToRTwgKgYQQ3A09eTthurREr7Xp6GemVQSRjMg36Zih4OeHE4CkkqXH/eVOmXLhQzRvqA5CTxJQcne0jMPdm11aXlJqeugTZ8b2CYG7x9strTQuDD1b5hONOnrps+I9/SjZmWK3rumyCu841gq0j6PjWvKPXAiSsmQPot9CLkdIU1vhyBdBIptLkRmuNLj7SNys3xbkAxo+znIWsDter+bzeVbB2XxFL1MZNX73RYOwkzLzXoJ1H8h1gzOOT8N0cmUEMwgCnSZAYLQddz/n63hKa88f8NzKzuYcFWIsGgWxVWGj7U+wYIKJpQE+2ofyGkR10HtcFB+w13AKUrwImNhqi1reAvX8Gq9va/LKk+c+kev215zNSo1iuigiiOFcW7R5VZjsH8WWhJnKv7PNgjcyiEHvOlQH/oDM2YqXzVzy81Sb+4PKOSMH4fNdUYlqten5MT+v9PXsEs0rU9vaDN6MW2n10vEceEv1NhilBG6fNHwiQcK0JcnUGvEsduzlxEZXR57p6qgvM="};
+const FLASH = [
+ ["davon träumen, etw. zu tun","rêver de + inf.","Je rêve de faire un échange en France."],
+ ["jdn bitten, etw. zu tun","demander à qn de + inf.","Lena demande à Yasmine de parler plus lentement."],
+ ["jdn auffordern, etw. zu tun","dire à qn de + inf.","Mon père me dit de faire ma valise."],
+ ["es schaffen, etw. zu tun","réussir à + inf. / arriver à + inf.","Jannis a réussi à communiquer. – Tu arrives à comprendre ?"],
+ ["versuchen, etw. zu tun","essayer de + inf.","J’essaie de parler français à table."],
+ ["anfangen, etw. zu tun","commencer à + inf.","Milo commence à apprendre l’allemand."],
+ ["sich aussuchen, etw. zu tun","choisir de + inf.","Lena a choisi de passer trois mois à Lille."],
+ ["entscheiden, etw. zu tun","décider de + inf.","On a décidé de faire un échange !"],
+ ["lernen, etw. zu tun","apprendre à + inf.","À Nice, Jannis a appris à faire de la via ferrata."],
+ ["jdm dabei helfen, etw. zu tun","aider qn à + inf.","Mon corres m’aide à faire mes devoirs."],
+ ["etw. weiter tun","continuer à + inf.","Après l’échange, on continue à chatter."]];
+const COL3 = [
+ ["Jannis veut "," faire des progrès en français.",""],
+ ["Lena a commencé "," comprendre les blagues.","à"],
+ ["Milo sait "," faire de la via ferrata.",""],
+ ["Il faut "," essayer !",""],
+ ["Yasmine a oublié "," acheter du pain.","d’"],
+ ["Tu peux "," m’aider, s’il te plaît ?",""],
+ ["Je préfère "," manger à la cantine.",""],
+ ["Ma corres déteste "," se lever tôt.",""]];
+const REST = [
+ ["Notre prof nous <b>encourage à</b> faire un échange.","jdn ermutigen, etw. zu tun"],
+ ["Lena a <b>oublié d’</b>acheter un cadeau pour Yasmine.","vergessen, etw. zu tun"],
+ ["Milo <b>propose à</b> Jannis <b>de</b> faire de la via ferrata.","jdm vorschlagen, etw. zu tun"]];
+const VERBS = [
+ ["aider qn","à","Mon corres m’aide à faire mes devoirs."],["apprendre","à","J’apprends à faire des crêpes."],
+ ["arriver","à","Tu arrives à comprendre ta famille d’accueil ?"],["commencer","à","Lena commence à parler plus vite."],
+ ["continuer","à","On continue à chatter après l’échange."],["encourager qn","à","Le prof encourage ses élèves à partir."],
+ ["réussir","à","Jannis a réussi à communiquer."],
+ ["choisir","de","Lena a choisi de partir à Lille."],["décider","de","On a décidé de faire un échange."],
+ ["demander à qn","de","Je demande à Milo de parler lentement."],["dire à qn","de","Mon père me dit de faire ma valise."],
+ ["essayer","de","J’essaie de parler français à table."],["oublier","de","J’ai oublié d’apporter un cadeau !"],
+ ["proposer à qn","de","Milo propose à Jannis de visiter Nice."],["rêver","de","Je rêve de retourner en France."],
+ ["adorer","","Yasmine adore danser."],["aimer","","J’aime manger à la cantine."],["détester","","Je déteste me lever tôt."],
+ ["devoir","","Je dois faire ma valise."],["il faut","","Il faut essayer !"],["pouvoir","","Tu peux m’aider ?"],
+ ["préférer","","Je préfère rester à la maison."],["vouloir","","Jannis veut faire des progrès."],["savoir","","Milo sait faire de la via ferrata."]];
+const $ = id => document.getElementById(id);
+const chip = p => p==="à"?'<span class="chip ca">à</span>':p==="de"?'<span class="chip cd">de</span>':'<span class="chip c0">—</span>';
+
+/* A flash */
+let fi = 0;
+const fDraw = () => { $("fDe").textContent = FLASH[fi][0]; $("fFr").textContent = ""; $("fEx").textContent = ""; $("fCount").textContent = (fi+1)+" / "+FLASH.length; };
+$("fShow").onclick = () => { $("fFr").textContent = FLASH[fi][1]; $("fEx").textContent = "« "+FLASH[fi][2]+" »"; };
+$("fNext").onclick = () => { fi = (fi+1)%FLASH.length; fDraw(); };
+$("fPrev").onclick = () => { fi = (fi-1+FLASH.length)%FLASH.length; fDraw(); };
+fDraw();
+
+/* B rest */
+$("rest").innerHTML = REST.map((r,i)=>`<tr><td>${r[0]}<div class="gloss" id="g${i}"></div></td><td><button data-g="${i}">Traduction</button></td></tr>`).join("");
+$("rest").addEventListener("click", e => { const b = e.target.closest("button[data-g]"); if(!b) return; const i=+b.dataset.g; $("g"+i).textContent = REST[i][1]; });
+
+/* B2 col3 */
+const chip2 = p => p==="à"?'<span class="chip ca">à</span>':p?'<span class="chip cd">'+p+'</span>':'<span class="chip c0">—</span>';
+$("col3").innerHTML = COL3.map((r,i)=>`<tr><td>${i+1}. ${r[0]}<span class="gap" id="k${i}">?</span>${r[1]}</td><td><button data-k="${i}">Solution</button></td></tr>`).join("");
+$("col3").addEventListener("click", e => { const b = e.target.closest("button[data-k]"); if(!b) return; const i=+b.dataset.k; $("k"+i).outerHTML = chip2(COL3[i][2]); b.disabled = true; });
+
+/* C montre-moi */
+let order = [], mi = 0;
+const shuffle = () => { order = VERBS.map((_,i)=>i); for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];} mi = 0; };
+const mDraw = () => { const v = VERBS[order[mi]]; $("mVerb").innerHTML = ""; $("mVerb").append(v[0]+" … + infinitif"); $("mSol").innerHTML = ""; $("mEx").textContent = ""; $("mCount").textContent = (mi+1)+" / "+VERBS.length; };
+$("mShow").onclick = () => { const v = VERBS[order[mi]]; $("mSol").innerHTML = v[0]+" "+chip(v[1])+" + inf."; $("mEx").textContent = "« "+v[2]+" »"; };
+$("mNext").onclick = () => { mi++; if(mi>=order.length) shuffle(); mDraw(); };
+shuffle(); mDraw();
+
+/* code locks */
+const norm = s => s.normalize("NFD").replace(/[̀-ͯ]/g,"").toUpperCase().replace(/[^A-Z0-9]/g,"");
+const stream = (code, n) => { let h = 2166136261>>>0; for (const c of "echange|"+code) { h ^= c.charCodeAt(0); h = Math.imul(h,16777619)>>>0; } let x = h||1; const out = new Uint8Array(n); for(let i=0;i<n;i++){ x^=x<<13; x>>>=0; x^=x>>>17; x^=x<<5; x>>>=0; out[i]=x&255; } return out; };
+const dec = (code, b64) => { const bin = atob(b64); const b = new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) b[i]=bin.charCodeAt(i); const k = stream(code,b.length); for(let i=0;i<b.length;i++) b[i]^=k[i]; let t=""; try{ t = new TextDecoder("utf-8",{fatal:true}).decode(b); }catch(e){ return null; } return t.startsWith("OK:")?t.slice(3):null; };
+const remember = (k,c) => { try{ localStorage.setItem("inf-"+k,c); }catch(e){} };
+const recall = k => { try{ return localStorage.getItem("inf-"+k); }catch(e){ return null; } };
+document.querySelectorAll(".lock").forEach(box => {
+  const k = box.dataset.k, lab = box.dataset.label || "Code pour la solution :";
+  box.innerHTML = `<form><label for="c-${k}">${lab}</label><input id="c-${k}" autocomplete="off" spellcheck="false"><button class="go" type="submit">Débloquer</button></form><p class="msg" aria-live="polite"></p><div class="out"></div>`;
+  const form = box.querySelector("form"), msg = box.querySelector(".msg"), out = box.querySelector(".out");
+  const open = code => { const h = dec(norm(code), SOL[k]); if(h===null) return false; out.innerHTML = h; msg.className="msg"; msg.textContent = "Solution débloquée. Compare et corrige avec un stylo de couleur."; return true; };
+  form.addEventListener("submit", e => { e.preventDefault(); const c = box.querySelector("input").value; if(open(c)) remember(k,norm(c)); else { msg.className="msg no"; msg.textContent = "Ce code n’est pas correct. Demande à ton prof."; } });
+  const saved = recall(k); if(saved) open(saved);
+});
+}
+</script>
+</body>
+</html>
