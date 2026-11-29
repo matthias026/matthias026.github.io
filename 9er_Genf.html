@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Recht auf Aufnahme?</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,500..800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: Arbeitsheft in vier Etappen; jede Material-Etappe läuft Markieren → Vergleichen → Prüfen → In OneNote notieren; Chat-Blasen aus M6 rahmen Anfang und Ende */
+:root{
+  --paper:#edf1f4; --sheet:#ffffff; --ink:#14223a; --muted:#56667a; --line:#cdd6de; --soft:#e1e8ee;
+  --acc:#1d5fa6; --acc-soft:#dce8f5; --sig:#b8501c; --sig-soft:#f7e4d8;
+  --ok:#1d7a45; --ok-soft:#dcf0e3; --bad:#b3261e; --bad-soft:#f8dedb;
+  --bubble-a:#dbe8f6; --bubble-j:#dcefe0;
+  --mk-ink:#14223a; --mk-y:#fbe36b; --mk-g:#a9e2a1; --mk-b:#a9cdf5; --mk-o:#f9bf8a;
+  --display:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --body:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#0f1720; --sheet:#17222e; --ink:#e7eef2; --muted:#9fb0bf; --line:#2c3b49; --soft:#1f2c39;
+  --acc:#7fb0ec; --acc-soft:#1a2b42; --sig:#f0925a; --sig-soft:#3a2418;
+  --ok:#6fd49a; --ok-soft:#173a27; --bad:#f2958c; --bad-soft:#43201d;
+  --bubble-a:#1d2f47; --bubble-j:#1c3527; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#0f1720; --sheet:#17222e; --ink:#e7eef2; --muted:#9fb0bf; --line:#2c3b49; --soft:#1f2c39;
+  --acc:#7fb0ec; --acc-soft:#1a2b42; --sig:#f0925a; --sig-soft:#3a2418;
+  --ok:#6fd49a; --ok-soft:#173a27; --bad:#f2958c; --bad-soft:#43201d;
+  --bubble-a:#1d2f47; --bubble-j:#1c3527; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 60px}
+.wrap{max-width:980px;margin:0 auto;display:grid;gap:22px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.15}
+h1{font-size:clamp(28px,5vw,44px);font-weight:800;font-stretch:112%}
+h2{font-size:24px;font-weight:750;font-stretch:105%}
+h3{font-size:19px;font-weight:700}
+p{margin:0}
+.eyebrow{font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+header{display:grid;gap:10px}
+.leit{font-family:var(--display);font-size:clamp(20px,3vw,26px);font-weight:700;color:var(--acc);border-left:5px solid var(--acc);padding-left:14px;max-width:44ch}
+.heads-up{display:grid;gap:6px;background:var(--sheet);border:2px solid var(--ink);border-radius:12px;padding:12px 16px;max-width:75ch}
+.heads-up b{font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase}
+.heads-up ul{margin:0;padding-left:20px}
+.wave{height:10px;background:radial-gradient(circle at 50% 0,transparent 6px,var(--acc) 6.5px,var(--acc) 8px,transparent 8.5px) 0 0/16px 10px repeat-x;opacity:.5}
+
+label.f{display:grid;gap:4px;font-weight:700;font-size:14px;color:var(--muted)}
+textarea{font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;min-width:0;min-height:80px;resize:vertical}
+input.code{font:inherit;font-family:var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:7px 10px;width:150px}
+.lockmsg{font-size:14px;font-weight:700;color:var(--bad)}
+input:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+
+nav.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);padding-block:8px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+nav.steps button{font:inherit;font-size:14px;font-weight:700;border:1px solid var(--line);background:var(--sheet);color:var(--ink);border-radius:10px;padding:9px 8px;cursor:pointer;display:grid;gap:1px;text-align:left;min-width:0;line-height:1.25}
+nav.steps button small{font-family:var(--mono);font-size:11px;color:var(--muted);font-weight:500}
+nav.steps button[aria-current="step"]{background:var(--acc);border-color:var(--acc);color:var(--sheet)}
+nav.steps button[aria-current="step"] small{color:var(--sheet);opacity:.85}
+@media (max-width:560px){nav.steps button span{display:none}}
+
+section.step{display:grid;gap:16px}
+.task{background:var(--acc-soft);border-radius:12px;padding:14px 16px;display:grid;gap:6px}
+.task b.lbl{font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--acc)}
+.card{background:var(--sheet);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:12px}
+.card .q{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.num{font-family:var(--mono);font-size:13px;background:var(--ink);color:var(--sheet);border-radius:6px;padding:1px 8px;flex:none}
+.kind{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;border-radius:99px;padding:2px 9px;border:1px solid currentColor}
+.kind.mark{color:var(--sig)} .kind.check{color:var(--ok)} .kind.note{color:var(--acc)}
+.note{font-size:14px;color:var(--muted)}
+
+/* Markieren */
+.marks{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.marks li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start}
+.sw{font-family:var(--mono);font-size:12.5px;font-weight:500;color:var(--mk-ink);border-radius:4px;padding:2px 9px;min-width:72px;text-align:center;transform:rotate(-1deg)}
+.sw.y{background:var(--mk-y)} .sw.g{background:var(--mk-g)} .sw.b{background:var(--mk-b)} .sw.o{background:var(--mk-o)}
+.solution{display:grid;gap:6px;background:var(--soft);border-radius:10px;padding:12px 14px;font-size:15.5px}
+.solution div{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start}
+
+/* Prüfen */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:15px;color:var(--ink);background:var(--paper);border:2px solid var(--line);border-radius:12px;padding:6px 12px;cursor:pointer;text-align:left}
+.chip[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:var(--sheet)}
+.chip.ok{background:var(--ok-soft);border-color:var(--ok);color:var(--ink)}
+.chip.bad{background:var(--bad-soft);border-color:var(--bad);color:var(--ink)}
+.chip.miss{border-style:dashed;border-color:var(--ok)}
+.chip.ok::before{content:"✓ ";color:var(--ok);font-weight:700}
+.chip.bad::before{content:"✗ ";color:var(--bad);font-weight:700}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.fb{border-radius:10px;padding:10px 14px;font-size:15.5px;display:grid;gap:4px}
+.fb.ok{background:var(--ok-soft)} .fb.bad{background:var(--bad-soft)} .fb.mid{background:var(--sig-soft)}
+.fb b{font-weight:700}
+.tf{display:grid;gap:12px}
+.tfi{display:grid;gap:8px;border-bottom:1px solid var(--line);padding-bottom:12px}
+.tfi:last-child{border-bottom:0;padding-bottom:0}
+.tfi p.st{font-size:16px}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:10px;overflow:hidden;justify-self:start}
+.seg button{font:inherit;font-size:14px;font-weight:700;border:0;border-right:1px solid var(--line);background:var(--paper);color:var(--ink);padding:7px 12px;cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--acc);color:var(--sheet)}
+.seg button.ok{background:var(--ok);color:var(--sheet)}
+.seg button.bad{background:var(--bad);color:var(--sheet)}
+.seg button:disabled{cursor:default}
+.score{font-family:var(--mono);font-size:13px;color:var(--muted)}
+
+/* Begriff */
+.term{background:var(--sheet);border:2px solid var(--acc);border-radius:14px;padding:14px 16px;display:grid;gap:6px;max-width:75ch}
+.term .w{font-family:var(--display);font-size:22px;font-weight:800;font-stretch:110%;color:var(--acc)}
+.term .ety{font-family:var(--mono);font-size:13px;color:var(--muted)}
+
+/* OneNote */
+.onenote{background:var(--sheet);border:2px dashed var(--acc);border-radius:14px;padding:16px;display:grid;gap:10px}
+.notelist{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.notelist li{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:baseline}
+.tag{font-family:var(--display);font-weight:700;background:var(--acc-soft);border-radius:8px;padding:2px 10px;white-space:nowrap}
+.notelist .h{font-size:15px;color:var(--muted)}
+@media (max-width:560px){.notelist li{grid-template-columns:1fr}}
+
+/* Chat */
+.chat{background:var(--sheet);border:1px solid var(--line);border-radius:18px;padding:16px;display:grid;gap:10px;max-width:620px}
+.chat .head{font-weight:700;border-bottom:1px solid var(--line);padding-bottom:8px}
+.bub{border-radius:14px;padding:10px 14px;max-width:88%;font-size:16px}
+.bub.a{background:var(--bubble-a);justify-self:start;border-top-left-radius:4px}
+.bub.j{background:var(--bubble-j);justify-self:end;border-top-right-radius:4px;width:88%}
+.bub b{display:block;font-size:13px}
+.bub.hl{outline:3px solid var(--sig);outline-offset:2px}
+.bub.j textarea{background:var(--sheet);margin-top:6px;min-height:130px}
+
+.bar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.btn{font:inherit;font-weight:700;border-radius:10px;padding:10px 16px;cursor:pointer;border:1px solid var(--ink);background:var(--ink);color:var(--sheet)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.sm{padding:7px 12px;font-size:14px}
+.confirm{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+@media (prefers-reduced-motion:no-preference){.chip,.seg button{transition:background .15s,border-color .15s}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Politik · 9e2 · Migration und Menschenrechte · M8 und M9</div>
+    <h1>Recht auf Aufnahme?</h1>
+    <p class="leit">Welche grundlegenden Rechte haben Menschen im Zusammenhang mit Migration?</p>
+    <div class="wave" aria-hidden="true"></div>
+    <div class="heads-up"><b>So arbeitet ihr</b>
+      <ul>
+        <li>Arbeitet <strong>zu zweit</strong>. Öffnet <strong>M8</strong> (mit der Randspalte) und <strong>M9</strong> (mit dem grauen Auszug aus der Charta der Grundrechte) auf OneNote.</li>
+        <li>Ihr <strong>markiert</strong> die Texte in vier Farben, <strong>prüft</strong> euer Wissen hier auf der Seite und <strong>notiert</strong> die Ergebnisse handschriftlich in OneNote.</li>
+        <li>Schreibt als Überschrift eurer Notizen in OneNote die Leitfrage oben.</li>
+      </ul>
+    </div>
+  </header>
+
+  <nav class="steps" aria-label="Arbeitsschritte">
+    <button data-go="0"><small>Start</small><span>Amadeos Frage</span></button>
+    <button data-go="1"><small>M8</small><span>Genfer Konvention</span></button>
+    <button data-go="2"><small>M9</small><span>Asyl in der EU</span></button>
+    <button data-go="3"><small>Antwort</small><span>Josefine antwortet</span></button>
+  </nav>
+
+  <!-- STEP 0 -->
+  <section class="step" data-step="0">
+    <div class="task"><b class="lbl">Erinnert euch an M6</b><p>Josefine hat Amadeo erklärt: Kapitäne müssen Menschen in Seenot helfen und sie in einen sicheren Hafen bringen. Doch Amadeo hat noch eine Frage.</p></div>
+    <div class="chat" aria-label="Chatverlauf aus M6">
+      <div class="head">← Amadeo</div>
+      <div class="bub j"><b>Josefine</b>Ja, alle Kapitäne sind verpflichtet, allen Personen auf See in Lebensgefahr Beistand zu leisten und sie in einen sicheren Hafen zu bringen.</div>
+      <div class="bub a hl"><b>Amadeo</b>Und was passiert dann? Müssten sie nicht auch ein Recht auf Aufnahme in der EU haben?</div>
+    </div>
+    <div class="card">
+      <div class="q"><span class="num">0</span><h3>Eure Vermutung</h3></div>
+      <p>Was meint ihr, bevor ihr M8 und M9 auswertet: Haben die Geflüchteten ein Recht darauf, in der EU aufgenommen zu werden? Besprecht es kurz und tippt eure Vermutung an. Am Ende überprüft ihr sie.</p>
+      <div class="seg" role="group" aria-label="Eure Vermutung">
+        <button data-one="hypYN|ja">Ja</button><button data-one="hypYN|teilweise">Teilweise</button><button data-one="hypYN|nein">Nein</button><button data-one="hypYN|unsicher">Wir sind unsicher</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="q"><h3>Eure Markierfarben für M8 und M9</h3></div>
+      <ul class="marks">
+        <li><span class="sw y">gelb</span><span>Wer hat Anspruch auf Schutz als Flüchtling (Asyl)?</span></li>
+        <li><span class="sw b">blau</span><span>Wer bekommt subsidiären Schutz?</span></li>
+        <li><span class="sw g">grün</span><span>Welche Rechte haben Geflüchtete und Schutzsuchende?</span></li>
+        <li><span class="sw o">orange</span><span>Grenzen und Ausnahmen: Wann gilt der Schutz nicht oder nicht mehr?</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- STEP 1: M8 -->
+  <section class="step" data-step="1" hidden>
+    <div class="task"><b class="lbl">M8 · Genfer Flüchtlingskonvention</b><p>Arbeitet die Aufgaben 1 bis 4 der Reihe nach ab: erst markieren, dann vergleichen und prüfen, zum Schluss in OneNote notieren.</p></div>
+
+    <div class="card">
+      <div class="q"><span class="num">1</span><h3>Markiert M8</h3><span class="kind mark">markieren</span></div>
+      <ul class="marks">
+        <li><span class="sw y">gelb</span><span>Wer ist nach der Genfer Konvention ein Flüchtling? Markiert auch die fünf Gründe für Verfolgung.</span></li>
+        <li><span class="sw g">grün</span><span>Was ist der „Eckpfeiler“ der Konvention, und was bedeutet er?</span></li>
+        <li><span class="sw o">orange</span><span>Wer kann sich nicht auf diesen Schutz berufen?</span></li>
+        <li><span class="sw g">grün</span><span>Randspalte: die drei Rechte, die für einen Flüchtling in den ersten Monaten nach der Ankunft am wichtigsten sind (eure Wahl).</span></li>
+      </ul>
+      <div class="row" id="lock-m8"></div>
+      <div class="solution" id="sol-m8" hidden>
+        <div><span class="sw y">gelb</span><span>Z. 1–13: Definition des Flüchtlings, die fünf Gründe stehen in Z. 4–8</span></div>
+        <div><span class="sw g">grün</span><span>Z. 14–20: Prinzip der Nicht-Zurückweisung (Non-Refoulement)</span></div>
+        <div><span class="sw o">orange</span><span>Z. 20–24: Ausnahme für Flüchtlinge, die eine Gefahr darstellen oder ein schweres Verbrechen begangen haben</span></div>
+        <div><span class="sw g">grün</span><span>Randspalte: Hier gibt es keine feste Lösung. Begründet eure Wahl gleich in OneNote.</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="q"><span class="num">2</span><h3>Wer ist ein Flüchtling?</h3><span class="kind check">prüfen</span></div>
+      <p>Aus welchen Gründen muss ein Mensch Verfolgung fürchten, damit er nach der Genfer Konvention als Flüchtling gilt? Wählt alle passenden Gründe aus und tippt dann auf „Prüfen“.</p>
+      <div class="chips" id="grounds"></div>
+      <div class="row"><button class="btn sm" data-check="grounds">Prüfen</button><button class="btn ghost sm" data-clear="grounds">Neu versuchen</button></div>
+      <div id="fb-grounds"></div>
+    </div>
+
+    <div class="card">
+      <div class="q"><span class="num">3</span><h3>Richtig oder falsch?</h3><span class="kind check">prüfen</span></div>
+      <p>Entscheidet bei jeder Aussage. Ihr seht sofort, ob ihr richtig liegt.</p>
+      <div class="tf" id="tf"></div>
+      <p class="score" id="tf-score"></p>
+    </div>
+
+    <div class="onenote">
+      <div class="q"><span class="num">4</span><h3>In OneNote notieren</h3><span class="kind note">handschriftlich</span></div>
+      <p>Schreibt die Zwischenüberschrift <strong>„M8 – Genfer Flüchtlingskonvention“</strong>. Haltet dann zu jedem Begriff Stichpunkte fest. Eure Markierungen helfen euch.</p>
+      <ul class="notelist">
+        <li><span class="tag">Flüchtling</span><span class="h">Wer ist das? Fünf Gründe und zwei weitere Bedingungen</span></li>
+        <li><span class="tag">Non-Refoulement</span><span class="h">Was bedeutet das? Erklärt es in einem eigenen Satz.</span></li>
+        <li><span class="tag">Ausnahme</span><span class="h">Für wen gilt der Schutz nicht?</span></li>
+        <li><span class="tag">Rechte</span><span class="h">Eure drei wichtigsten Rechte aus der Randspalte, jeweils mit kurzer Begründung</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- STEP 2: M9 -->
+  <section class="step" data-step="2" hidden>
+    <div class="task"><b class="lbl">M9 · Recht auf Asyl in der EU</b><p>Lest zuerst die Erklärung des Begriffs „subsidiär“. Arbeitet dann die Aufgaben 5 bis 8 der Reihe nach ab.</p></div>
+
+    <div class="term">
+      <span class="eyebrow">Begriff</span>
+      <span class="w">subsidiär</span>
+      <span class="ety">von lateinisch subsidium = Hilfe, Reserve</span>
+      <p>„Subsidiär“ heißt <strong>ergänzend</strong> oder <strong>ersatzweise</strong>. Der <strong>subsidiäre Schutz</strong> ist ein Schutz „an zweiter Stelle“: Ihn bekommen Menschen, die <strong>kein Asyl</strong> erhalten, weil sie nicht persönlich verfolgt werden. In ihrem Herkunftsland droht ihnen aber <strong>ernsthafter Schaden</strong>, zum Beispiel durch Krieg, Folter oder die Todesstrafe.</p>
+    </div>
+
+    <div class="card">
+      <div class="q"><span class="num">5</span><h3>Markiert M9 und den Auszug aus der Charta</h3><span class="kind mark">markieren</span></div>
+      <ul class="marks">
+        <li><span class="sw y">gelb</span><span>Wer hat in der EU ein Recht auf Asyl? Worauf stützt sich dieses Recht?</span></li>
+        <li><span class="sw b">blau</span><span>Wer bekommt stattdessen subsidiären Schutz, und wie lange?</span></li>
+        <li><span class="sw o">orange</span><span>Wann endet der Schutz? Wer gilt als „irregulärer“ Migrant?</span></li>
+        <li><span class="sw g">grün</span><span>Welche Rechte haben <strong>alle</strong> Schutzsuchenden? Sucht auch im grauen Kasten.</span></li>
+      </ul>
+      <div class="row" id="lock-m9"></div>
+      <div class="solution" id="sol-m9" hidden>
+        <div><span class="sw y">gelb</span><span>M9, Z. 1–5: Asylrecht für politisch Verfolgte, abgeleitet aus der Genfer Konvention · Charta Art. 18</span></div>
+        <div><span class="sw b">blau</span><span>M9, Z. 5–10: Flucht vor Krieg, Folter oder Todesstrafe; vorübergehend, solange die Rückkehr zu gefährlich ist</span></div>
+        <div><span class="sw o">orange</span><span>M9, Z. 10–14: Schutz endet, wenn die Fluchtgründe wegfallen · Z. 20–26: „irreguläre“ Migration</span></div>
+        <div><span class="sw g">grün</span><span>M9, Z. 14–19: Prüfung des Einzelfalls · Charta Art. 19 (2): Schutz vor Abschiebung · Art. 35: Gesundheitsschutz</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="q"><span class="num">6</span><h3>Asyl, subsidiärer Schutz oder kein Schutzstatus?</h3><span class="kind check">prüfen</span></div>
+      <p>Welchen Status würden diese Menschen nach M9 wohl bekommen? Die Fälle sind ausgedacht. Ihr seht sofort, ob ihr richtig liegt. Bei einer falschen Antwort bekommt ihr einen Hinweis auf die passende Textstelle und eine zweite Chance.</p>
+      <div class="tf" id="cases"></div>
+      <p class="score" id="cases-score"></p>
+    </div>
+
+    <div class="card">
+      <div class="q"><span class="num">7</span><h3>Rechte für alle Schutzsuchenden</h3><span class="kind check">prüfen</span></div>
+      <p>Welche Rechte haben <strong>alle</strong> Menschen, die in der EU Schutz suchen, schon bevor über ihren Antrag entschieden ist? Wählt aus und tippt auf „Prüfen“. Achtung: Nicht alles steht in M9 oder in der Charta.</p>
+      <div class="chips" id="all"></div>
+      <div class="row"><button class="btn sm" data-check="all">Prüfen</button><button class="btn ghost sm" data-clear="all">Neu versuchen</button></div>
+      <div id="fb-all"></div>
+    </div>
+
+    <div class="onenote">
+      <div class="q"><span class="num">8</span><h3>In OneNote notieren</h3><span class="kind note">handschriftlich</span></div>
+      <p>Schreibt die Zwischenüberschrift <strong>„M9 – Schutz in der EU“</strong>. Haltet zu jedem Begriff Stichpunkte fest.</p>
+      <ul class="notelist">
+        <li><span class="tag">Asyl</span><span class="h">Wer bekommt es? Worauf stützt es sich?</span></li>
+        <li><span class="tag">subsidiärer Schutz</span><span class="h">Was bedeutet „subsidiär“? Wer bekommt diesen Schutz, und wie lange?</span></li>
+        <li><span class="tag">Ende des Schutzes</span><span class="h">Wann endet der Schutz?</span></li>
+        <li><span class="tag">„irreguläre“ Migration</span><span class="h">Wer wird so bezeichnet?</span></li>
+        <li><span class="tag">Rechte aller Schutzsuchenden</span><span class="h">Drei Rechte mit Fundstelle (M9 oder Charta)</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- STEP 3: Antwort -->
+  <section class="step" data-step="3" hidden>
+    <div class="task"><b class="lbl">Zurück zu Amadeos Frage</b><p>Jetzt könnt ihr Amadeo antworten.</p></div>
+    <div class="card">
+      <div class="q"><span class="num">9</span><h3>Vermutung überprüfen</h3></div>
+      <p id="hypShow"></p>
+      <p>Besprecht zu zweit <strong>mündlich</strong>: Was war an eurer Vermutung richtig, was müsst ihr korrigieren?</p>
+    </div>
+    <div class="card">
+      <div class="q"><span class="num">10</span><h3>Josefine antwortet</h3></div>
+      <p>Schreibt als Josefine eine Antwort an Amadeo. Nutzt eure Notizen in OneNote und nennt die wichtigsten Rechte. Macht danach einen Screenshot vom Chat und fügt ihn in OneNote unter euren Notizen ein.</p>
+    </div>
+    <div class="chat" aria-label="Chatverlauf mit eurer Antwort">
+      <div class="head">← Amadeo</div>
+      <div class="bub a hl"><b>Amadeo</b>Und was passiert dann? Müssten sie nicht auch ein Recht auf Aufnahme in der EU haben?</div>
+      <div class="bub j"><b>Josefine (eure Antwort)</b><textarea id="reply" data-k="reply" aria-label="Eure Antwort als Josefine" placeholder="Hi Amadeo, das ist nicht ganz so einfach. …"></textarea></div>
+    </div>
+    <div class="bar">
+      <p class="note">Eure Eingaben bleiben auf diesem iPad gespeichert, auch wenn ihr die Seite schließt.</p>
+      <div class="confirm" id="resetBox"><button class="btn ghost" id="reset">Alles löschen</button></div>
+    </div>
+  </section>
+
+  <div class="bar">
+    <button class="btn ghost" id="prev">Zurück</button>
+    <button class="btn" id="next">Weiter</button>
+  </div>
+</div>
+
+<script>
+const LAST=3;
+const GROUNDS=[["Krieg",0],["Rasse",1],["Armut",0],["Religion",1],["Naturkatastrophe",0],["Nationalität",1],["Arbeitslosigkeit",0],["Zugehörigkeit zu einer bestimmten sozialen Gruppe",1],["Klimawandel",0],["politische Überzeugung",1]];
+const TF=[
+  ["Ein Flüchtling darf in sein Herkunftsland zurückgeschickt werden, auch wenn ihm dort wegen seiner Religion Gefängnis droht.",false,"Das verbietet das Prinzip der Nicht-Zurückweisung (Non-Refoulement): Kein Flüchtling darf in ein Land zurückgeschickt werden, in dem sein Leben oder seine Freiheit bedroht ist (M8, Z. 14–20)."],
+  ["Wer ein schweres Verbrechen begangen hat, kann sich nicht auf den Schutz vor Zurückweisung berufen.",true,"Das ist die Ausnahme vom Non-Refoulement (M8, Z. 20–24)."],
+  ["Flüchtlinge dürfen dafür bestraft werden, dass sie illegal eingereist sind.",false,"Die Genfer Konvention schützt sie davor (Randspalte, Art. 31)."],
+  ["Flüchtlinge haben ein Recht auf Bildung und auf Arbeit.",true,"Bildung: Art. 22, Arbeit: Art. 17 und 19 (Randspalte)."],
+  ["Flüchtlinge dürfen unter keinen Umständen ausgewiesen werden.",false,"Eine Ausweisung ist möglich, aber nur unter bestimmten, streng definierten Bedingungen (Randspalte, Art. 32)."]
+];
+const STATUS=["Asyl","subsidiärer Schutz","kein Schutzstatus"];
+const CASES=[
+  ["Leyla ist Journalistin. Sie wird in ihrem Land verhaftet, weil sie die Regierung kritisiert hat.","Asyl","Leyla wird wegen ihrer politischen Überzeugung verfolgt. Politisch Verfolgte haben ein Recht auf Asyl (M8, Z. 4–8; M9, Z. 1–5).","M8, Z. 4–8, und M9, Z. 1–5"],
+  ["Omar flieht vor dem Bürgerkrieg. In seiner Stadt wird jeden Tag gekämpft.","subsidiärer Schutz","Omar wird nicht persönlich verfolgt, aber ihm droht durch den Krieg ernsthafter Schaden. Er bekommt subsidiären Schutz, solange die Rückkehr zu gefährlich ist (M9, Z. 5–10).","M9, Z. 5–10"],
+  ["Daniel findet in seinem Land keine Arbeit. Er möchte in der EU mehr Geld verdienen.","kein Schutzstatus","Wer nur aus wirtschaftlichen Gründen kommt, bekommt keinen Schutzstatus und gilt als „irregulärer“ Migrant (M9, Z. 20–26). Prüfen lassen darf er seinen Fall trotzdem (Z. 14–19).","M9, Z. 20–26"],
+  ["Amira gehört einer religiösen Minderheit an. Deshalb wird sie von Polizei und Behörden bedroht.","Asyl","Amira wird wegen ihrer Religion verfolgt, einem der fünf Gründe der Genfer Konvention (M8, Z. 4–8; M9, Z. 1–5).","M8, Z. 4–8, und M9, Z. 1–5"],
+  ["Samir droht in seinem Heimatland Folter im Gefängnis.","subsidiärer Schutz","Wer vor Folter flieht, bekommt nach M9 subsidiären Schutz (M9, Z. 5–10). Abgeschoben werden darf er nicht (Charta Art. 19).","M9, Z. 5–10"]
+];
+const ALL=[
+  ["den eigenen Fall in einem rechtsstaatlichen Verfahren prüfen lassen",1,"M9, Z. 14–19"],
+  ["ein dauerhaftes Aufenthaltsrecht in der EU",0,"Asyl und subsidiärer Schutz enden, wenn die Fluchtgründe wegfallen (M9, Z. 10–14)."],
+  ["keine Abschiebung in einen Staat, in dem Todesstrafe oder Folter drohen",1,"Charta Art. 19 (2)"],
+  ["sich das EU-Land frei aussuchen",0,"Davon steht nichts in M9 oder in der Charta."],
+  ["Zugang zu Gesundheitsvorsorge und ärztlicher Versorgung",1,"Charta Art. 35: „Jeder Mensch“ hat dieses Recht."],
+  ["sofort eine Arbeitserlaubnis",0,"Davon steht nichts in M9 oder in der Charta. Das Recht auf Arbeit in M8 gilt für anerkannte Flüchtlinge."]
+];
+const HYP={ja:"Ja",teilweise:"Teilweise",nein:"Nein",unsicher:"Wir sind unsicher"};
+
+const KEY="recht-auf-aufnahme-9e2-v3";
+const CODES={m8:"GENF",m9:"CHARTA"};
+const blank=()=>({step:0,hypYN:"",reply:"",grounds:[],groundsChecked:false,all:[],allChecked:false,tf:{},cases:{},rev:{},unlock:{}});
+let S=blank();
+try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(blank(),JSON.parse(raw));}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=s=>document.querySelector(s);
+const esc=t=>String(t??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function renderMulti(key,items){
+  const checked=S[key+"Checked"];
+  $("#"+key).innerHTML=items.map(([t,c],i)=>{const on=S[key].includes(i);
+    let cls="";if(checked){if(on&&c)cls="ok";else if(on&&!c)cls="bad";else if(!on&&c)cls="miss";}
+    return `<button class="chip ${cls}" data-multi="${key}|${i}" aria-pressed="${on&&!checked}">${esc(t)}</button>`}).join("");
+  const fb=$("#fb-"+key);
+  if(!checked){fb.innerHTML="";return;}
+  const total=items.filter(x=>x[1]).length;
+  const hit=S[key].filter(i=>items[i][1]).length, wrong=S[key].filter(i=>!items[i][1]).length;
+  const cls=hit===total&&!wrong?"ok":hit>=total-1&&wrong<=1?"mid":"bad";
+  let head=hit===total&&!wrong?`Alles richtig! Ihr habt alle ${total} gefunden.`:`${hit} von ${total} richtig erkannt${wrong?`, ${wrong} falsch ausgewählt`:""}. Gestrichelt umrandet: Das hat noch gefehlt.`;
+  let extra="";
+  if(key==="grounds")extra=`<p>Krieg, Armut oder Naturkatastrophen sind <strong>keine</strong> Gründe im Sinne der Genfer Konvention (M8, Z. 4–8). Wer vor Krieg flieht, kann in der EU aber subsidiären Schutz bekommen (M9).</p>`;
+  if(key==="all")extra=`<ul style="margin:0;padding-left:18px">${items.map(([t,c,w])=>`<li>${c?"✓":"✗"} ${esc(t)}: ${esc(w)}</li>`).join("")}</ul>`;
+  fb.innerHTML=`<div class="fb ${cls}"><b>${head}</b>${extra}</div>`;
+}
+function renderTF(){
+  $("#tf").innerHTML=TF.map(([s,a,why],i)=>{const v=S.tf[i];const done=v!==undefined;const right=done&&v===a;
+    const btn=(val,label)=>{let c="";if(done&&v===val)c=right?"ok":"bad";return `<button class="${c}" data-tf="${i}|${val}" ${done?"disabled":""}>${label}</button>`};
+    return `<div class="tfi"><p class="st"><strong>${i+1}.</strong> ${esc(s)}</p><div class="seg">${btn(true,"Richtig")}${btn(false,"Falsch")}</div>
+      ${done?`<div class="fb ${right?"ok":"bad"}"><b>${right?"Stimmt!":`Leider nicht. Die Aussage ist ${a?"richtig":"falsch"}.`}</b><span>${esc(why)}</span></div>`:""}</div>`}).join("");
+  const n=Object.keys(S.tf).length;const r=Object.entries(S.tf).filter(([i,v])=>TF[i][1]===v).length;
+  $("#tf-score").innerHTML=n?`${r} von ${n} richtig${n===TF.length?` · <button class="btn ghost sm" data-reset="tf">Noch einmal</button>`:""}`:"";
+}
+function renderCases(){
+  let n=0,r=0,first=0;
+  $("#cases").innerHTML=CASES.map(([t,a,why,hint],i)=>{const tr=Array.isArray(S.cases[i])?S.cases[i]:[];const right=tr[tr.length-1]===a;const done=right||tr.length>=2;
+    if(done){n++;if(right)r++;if(tr[0]===a)first++;}
+    const seg=STATUS.map(s=>{let c="";if(tr.includes(s))c=s===a?"ok":"bad";if(done&&s===a)c="ok";return `<button class="${c}" data-case="${i}|${s}" ${done||tr.includes(s)?"disabled":""}>${s}</button>`}).join("");
+    let fb="";
+    if(done)fb=`<div class="fb ${right?"ok":"bad"}"><b>${right?(tr.length>1?"Richtig, im zweiten Versuch!":"Richtig!"):`Leider wieder nicht. Richtig ist: ${a}.`}</b><span>${esc(why)}</span></div>`;
+    else if(tr.length===1)fb=`<div class="fb mid"><b>Noch nicht richtig. Ihr habt eine zweite Chance.</b><span>Lest noch einmal nach: <strong>${esc(hint)}</strong></span></div>`;
+    return `<div class="tfi"><p class="st"><strong>${i+1}.</strong> ${esc(t)}</p><div class="seg">${seg}</div>${fb}</div>`}).join("");
+  $("#cases-score").innerHTML=n?`${r} von ${n} richtig gelöst, davon ${first} im ersten Versuch${n===CASES.length?` · <button class="btn ghost sm" data-reset="cases">Noch einmal</button>`:""}`:"";
+}
+function renderRev(msg){["m8","m9"].forEach(k=>{
+  const box=$("#lock-"+k);
+  if(!S.unlock[k]){
+    box.innerHTML=`<input type="text" class="code" id="code-${k}" aria-label="Code für den Vergleich" placeholder="Code" autocomplete="off" autocapitalize="characters"><button class="btn ghost sm" data-unlock="${k}">Vergleich freischalten</button><span class="note">Den Code findet ihr auf der Rückseite der Tafel. Holt ihn erst, wenn ihr fertig markiert habt.</span>${msg&&msg[0]===k?`<span class="lockmsg">${msg[1]}</span>`:""}`;
+    $("#sol-"+k).hidden=true;
+  }else{
+    box.innerHTML=`<button class="btn ghost sm" data-rev="${k}">${S.rev[k]?"Vergleich ausblenden":"Markierung vergleichen"}</button>`;
+    $("#sol-"+k).hidden=!S.rev[k];
+  }});}
+function tryUnlock(k){const v=($("#code-"+k)?.value||"").trim().toUpperCase();
+  if(v===CODES[k]){S.unlock[k]=true;S.rev[k]=true;save();renderRev();}
+  else renderRev([k,v?"Der Code stimmt nicht. Schaut noch einmal genau hin.":"Gebt zuerst den Code ein."]);}
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.classList?.contains("code"))tryUnlock(e.target.id.slice(5));});
+function renderSeg(){document.querySelectorAll("[data-one]").forEach(b=>{const[k,v]=b.dataset.one.split("|");b.setAttribute("aria-pressed",S[k]===v)});}
+function renderHyp(){$("#hypShow").innerHTML=S.hypYN?`Eure Vermutung am Anfang: <strong>${HYP[S.hypYN]}</strong>`:`<span class="note">Ihr habt am Anfang keine Vermutung angetippt.</span>`;}
+function fillInputs(){document.querySelectorAll("[data-k]").forEach(el=>{el.value=S[el.dataset.k]??""});}
+function show(n){
+  S.step=n;save();
+  document.querySelectorAll("section.step").forEach(s=>s.hidden=+s.dataset.step!==n);
+  document.querySelectorAll("nav.steps button").forEach(b=>b.setAttribute("aria-current",+b.dataset.go===n?"step":"false"));
+  renderMulti("grounds",GROUNDS);renderMulti("all",ALL);renderTF();renderCases();renderRev();renderSeg();renderHyp();fillInputs();
+  $("#prev").style.visibility=n===0?"hidden":"visible";
+  $("#next").style.visibility=n===LAST?"hidden":"visible";
+}
+document.addEventListener("input",e=>{const k=e.target.dataset?.k;if(!k)return;S[k]=e.target.value;save();});
+document.addEventListener("click",e=>{
+  const t=e.target.closest("button");if(!t)return;
+  const go=n=>{show(n);window.scrollTo({top:0});};
+  if(t.dataset.go){go(+t.dataset.go);return;}
+  if(t.id==="next"){go(Math.min(LAST,S.step+1));return;}
+  if(t.id==="prev"){go(Math.max(0,S.step-1));return;}
+  if(t.dataset.one){const[k,v]=t.dataset.one.split("|");S[k]=S[k]===v?"":v;save();renderSeg();renderHyp();return;}
+  if(t.dataset.unlock){tryUnlock(t.dataset.unlock);return;}
+  if(t.dataset.rev){const k=t.dataset.rev;S.rev[k]=!S.rev[k];save();renderRev();return;}
+  if(t.dataset.multi){const[k,i]=t.dataset.multi.split("|");const a=S[k];const j=a.indexOf(+i);
+    if(S[k+"Checked"])S[k+"Checked"]=false;
+    j>=0?a.splice(j,1):a.push(+i);save();renderMulti(k,k==="grounds"?GROUNDS:ALL);return;}
+  if(t.dataset.check){const k=t.dataset.check;
+    if(!S[k].length){$("#fb-"+k).innerHTML=`<div class="fb mid"><b>Wählt zuerst mindestens eine Antwort aus.</b></div>`;return;}
+    S[k+"Checked"]=true;save();renderMulti(k,k==="grounds"?GROUNDS:ALL);return;}
+  if(t.dataset.clear){const k=t.dataset.clear;S[k]=[];S[k+"Checked"]=false;save();renderMulti(k,k==="grounds"?GROUNDS:ALL);return;}
+  if(t.dataset.tf){const[i,v]=t.dataset.tf.split("|");if(S.tf[i]!==undefined)return;S.tf[i]=v==="true";save();renderTF();return;}
+  if(t.dataset.case){const[i,s]=t.dataset.case.split("|");if(!Array.isArray(S.cases[i]))S.cases[i]=[];const tr=S.cases[i];
+    if(tr.includes(s)||tr[tr.length-1]===CASES[i][1]||tr.length>=2)return;tr.push(s);save();renderCases();return;}
+  if(t.dataset.reset){S[t.dataset.reset]={};save();t.dataset.reset==="tf"?renderTF():renderCases();return;}
+  if(t.id==="reset"){$("#resetBox").innerHTML=`<span class="note">Wirklich alle Eingaben löschen?</span><button class="btn" id="resetYes">Ja, löschen</button><button class="btn ghost" id="resetNo">Abbrechen</button>`;return;}
+  if(t.id==="resetNo"){$("#resetBox").innerHTML=`<button class="btn ghost" id="reset">Alles löschen</button>`;return;}
+  if(t.id==="resetYes"){S=blank();try{localStorage.removeItem(KEY)}catch(e){};$("#resetBox").innerHTML=`<button class="btn ghost" id="reset">Alles löschen</button>`;go(0);}
+});
+show(S.step||0);
+</script>
+</body>
+</html>
