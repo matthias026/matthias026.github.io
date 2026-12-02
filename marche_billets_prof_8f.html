@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Le marché aux billets – page du professeur</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@500;600&family=Kalam:wght@400;700&family=Cabin+Sketch:wght@700&display=swap">
+<style>
+:root{
+  --bg:#f4f1ea; --surface:#fffdf8; --surface-2:#f7f3ea; --ink:#1d1f24; --muted:#5d6068; --rule:#ddd6c8;
+  --accent:#4a3f8f; --accent-soft:#e6e2f4; --ok:#2f7d4f; --ok-soft:#dff0e5; --bad:#b03a2e; --bad-soft:#f7e0dc;
+  --a:#2f6f8f; --a-soft:#e0eef5; --v:#9b3b2a; --v-soft:#f6e5e0; --gold:#b8860b;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#15161a; --surface:#1d1f25; --surface-2:#23252c; --ink:#ebe8e1; --muted:#a3a39d; --rule:#363842;
+  --accent:#a99ef0; --accent-soft:#2a2645; --ok:#6cc58f; --ok-soft:#1d3226; --bad:#ef8a7d; --bad-soft:#3a201c;
+  --a:#7cbcdb; --a-soft:#1c2f39; --v:#e08a77; --v-soft:#3a231d; --gold:#e8c45a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#15161a; --surface:#1d1f25; --surface-2:#23252c; --ink:#ebe8e1; --muted:#a3a39d; --rule:#363842;
+  --accent:#a99ef0; --accent-soft:#2a2645; --ok:#6cc58f; --ok-soft:#1d3226; --bad:#ef8a7d; --bad-soft:#3a201c;
+  --a:#7cbcdb; --a-soft:#1c2f39; --v:#e08a77; --v-soft:#3a231d; --gold:#e8c45a; color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.02rem/1.6 "Source Serif 4",Georgia,serif;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-bottom:env(safe-area-inset-bottom,0px)}
+h1,h2,h3,h4{font-family:Archivo,Arial,sans-serif;line-height:1.2;text-wrap:balance}
+.wrap{max-width:62rem;margin:0 auto;padding-block:1.5rem 3rem}
+header.top{border-bottom:2px solid var(--ink);padding-bottom:1rem;margin-bottom:1.6rem}
+.kicker{display:flex;flex-wrap:wrap;gap:.3rem 1rem;font:600 .74rem/1.3 "IBM Plex Mono",monospace;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.kicker .privat{color:var(--bad)}
+h1{font-size:clamp(1.6rem,4vw,2.3rem);margin:.5rem 0 .3rem;font-weight:800}
+.unter{margin:0;color:var(--muted);font-style:italic}
+nav.inhalt{display:flex;flex-wrap:wrap;gap:.4rem;margin:1rem 0 0}
+nav.inhalt a,.pill{font:600 .85rem/1 Archivo,Arial,sans-serif;color:var(--ink);text-decoration:none;border:1px solid var(--rule);background:var(--surface);border-radius:999px;padding:.55rem .85rem;cursor:pointer;min-height:36px;display:inline-flex;align-items:center}
+nav.inhalt a:hover,.pill:hover{border-color:var(--accent)}
+.pill.on{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+section{margin:2.4rem 0}
+section>h2{font-size:1.45rem;display:flex;gap:.6rem;align-items:baseline;border-bottom:1px solid var(--rule);padding-bottom:.4rem}
+section>h2 .n{font:800 1.6rem/1 Archivo,Arial,sans-serif;color:var(--accent)}
+section>h2 .tag{margin-left:auto;font:600 .68rem/1 "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);border:1px solid var(--rule);border-radius:4px;padding:.3rem .45rem}
+.hinweis{font-size:.95rem;color:var(--muted)}
+.de{font-size:.85em;color:var(--muted);font-style:italic}
+.tabwrap{overflow-x:auto;border:1px solid var(--rule);border-radius:8px;background:var(--surface)}
+table.plan{border-collapse:collapse;width:100%;min-width:42rem;font-size:.95rem}
+table.plan th{font:600 .72rem/1.2 "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);text-align:left;padding:.6rem .7rem;border-bottom:1px solid var(--rule);background:var(--surface-2)}
+table.plan td{padding:.6rem .7rem;border-bottom:1px solid var(--rule);vertical-align:top}
+table.plan td:first-child{font:600 .85rem/1.4 "IBM Plex Mono",monospace;white-space:nowrap;color:var(--accent)}
+table.plan td.ph{font-family:Archivo,Arial,sans-serif;font-weight:700;width:9.5rem}
+table.plan td.sf{font-size:.85rem;color:var(--muted);width:9rem}
+.box{border:1px solid var(--rule);border-radius:8px;background:var(--surface);padding:.9rem 1.1rem;margin:1rem 0}
+.box h3{margin:.1rem 0 .5rem;font-size:1.05rem}
+.box ul,.box ol{margin:.3rem 0;padding-left:1.2rem}
+.box li{margin:.2rem 0}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+@media (max-width:760px){.grid2{grid-template-columns:minmax(0,1fr)}}
+
+/* Schalter */
+.schalterzeile{display:flex;flex-wrap:wrap;gap:.3rem 1.3rem;margin:.6rem 0 1rem;align-items:center}
+.schalter{display:inline-flex;align-items:center;gap:.55rem;border:0;background:transparent;cursor:pointer;font:600 .9rem/1 Archivo,Arial,sans-serif;color:var(--ink);min-height:44px;padding:0}
+.schalter .bahn{width:2.6rem;height:1.45rem;border-radius:999px;background:var(--rule);position:relative;transition:background .2s;flex:none}
+.schalter .bahn::after{content:"";position:absolute;top:.16rem;left:.18rem;width:1.13rem;height:1.13rem;border-radius:50%;background:var(--surface);box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .2s}
+.schalter[aria-checked="true"] .bahn{background:var(--ok)}
+.schalter[aria-checked="true"] .bahn::after{transform:translateX(1.15rem)}
+.btn{font:700 .9rem/1 Archivo,Arial,sans-serif;border:1px solid var(--accent);background:var(--accent);color:var(--surface);border-radius:6px;padding:.65rem 1rem;cursor:pointer;min-height:44px}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn.warn{border-color:var(--bad);color:var(--bad);background:transparent}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+
+/* Préparation */
+.eff{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center}
+.eff input{font:700 1.2rem/1 Archivo,Arial,sans-serif;width:5rem;padding:.5rem;border:1px solid var(--rule);border-radius:6px;background:var(--surface);color:var(--ink)}
+.cartes{display:flex;flex-wrap:wrap;gap:.35rem;margin:.4rem 0}
+.c{font:600 .8rem/1 "IBM Plex Mono",monospace;padding:.35rem .5rem;border-radius:4px;border:1px solid var(--rule);background:var(--surface)}
+.c.a{border-color:var(--a);color:var(--a);background:var(--a-soft)}
+.c.v{border-color:var(--v);color:var(--v);background:var(--v-soft)}
+.c.out{opacity:.45;text-decoration:line-through;background:transparent}
+.c.hors{border-style:dashed}
+.c b{font-weight:600;opacity:.75;margin-left:.3rem}
+.legende{font-size:.85rem;color:var(--muted)}
+.chiffre{font:800 1.3rem/1 Archivo,Arial,sans-serif;color:var(--accent)}
+
+/* Règles (projection) */
+.regles{border:1px solid var(--rule);border-top:6px solid var(--accent);border-radius:10px;background:var(--surface);padding:1.1rem 1.4rem}
+.regles h3{font:800 1.5rem/1.2 Archivo,Arial,sans-serif;margin:0 0 .6rem}
+.regles ol{margin:0;padding-left:1.4rem;display:grid;gap:.45rem;font-size:1.12rem}
+.regles .de{display:block;font-size:.82rem}
+.annonce{border:2px dashed var(--gold);border-radius:10px;padding:1rem 1.2rem;background:var(--surface);margin-top:1rem}
+.annonce h3{color:var(--gold);margin:0 0 .3rem;font:800 1.2rem/1.2 Archivo,Arial,sans-serif}
+.annonce p{margin:.2rem 0;font-size:1.12rem}
+
+/* Tableau du marché */
+.marche{border:1px solid var(--rule);border-radius:10px;background:var(--surface);padding:1rem 1.2rem}
+.barre{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;justify-content:space-between}
+.manches{display:flex;gap:.35rem;flex-wrap:wrap}
+.timer{display:flex;align-items:center;gap:.4rem}
+.timer .t{font:700 2rem/1 "IBM Plex Mono",monospace;min-width:5.5rem;text-align:center}
+.timer .t.fin{color:var(--bad)}
+.timer button{min-height:40px;padding:.5rem .7rem}
+.saisie{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:1rem 0 .4rem}
+.saisie input{font:700 1.6rem/1 Archivo,Arial,sans-serif;width:7rem;padding:.4rem .6rem;border:2px solid var(--accent);border-radius:8px;background:var(--surface);color:var(--ink)}
+.saisie .msg{font-size:.9rem;color:var(--bad)}
+.prix{display:flex;flex-wrap:wrap;gap:.45rem;min-height:3rem;margin:.6rem 0;padding:.6rem;border:1px dashed var(--rule);border-radius:8px}
+.prix span{font:700 1.25rem/1 Archivo,Arial,sans-serif;padding:.45rem .65rem;border-radius:6px;background:var(--accent-soft);color:var(--ink)}
+.prix span.neu{animation:pop .5s ease-out}
+@keyframes pop{from{transform:scale(1.5);background:var(--gold)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){.prix span.neu{animation:none}}
+.prix .vide{color:var(--muted);font-style:italic;align-self:center}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.5rem;margin:.6rem 0}
+.stat{border:1px solid var(--rule);border-radius:8px;padding:.5rem .6rem;background:var(--surface-2)}
+.stat small{display:block;font:600 .66rem/1.2 "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.stat b{font:800 1.5rem/1.2 Archivo,Arial,sans-serif}
+@media (max-width:640px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+svg text{font-family:"IBM Plex Mono",monospace}
+.plot{width:100%;height:auto;display:block;margin-top:.5rem}
+
+/* Exploitation */
+.q{border-left:4px solid var(--accent);background:var(--surface);border-radius:0 8px 8px 0;padding:.7rem 1rem;margin:.7rem 0;border-top:1px solid var(--rule);border-right:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.q .fr{font:700 1.1rem/1.35 Archivo,Arial,sans-serif;margin:0}
+.q .rep{margin:.5rem 0 0;padding:.5rem .7rem;background:var(--ok-soft);border-radius:6px;font-size:.95rem}
+.rep[hidden]{display:none!important}
+table.cle{border-collapse:collapse;width:100%;font-size:.95rem}
+table.cle th,table.cle td{padding:.35rem .6rem;border-bottom:1px solid var(--rule);text-align:center}
+table.cle th{font:600 .7rem/1.2 "IBM Plex Mono",monospace;text-transform:uppercase;color:var(--muted);background:var(--surface-2)}
+table.cle td:first-child{font-weight:700}
+table.cle tr.eq td{background:var(--ok-soft);font-weight:700}
+table.cle .dd{color:var(--a)} table.cle .ss{color:var(--v)}
+.verdeckt[hidden]{display:none!important}
+
+/* Kreidetafel */
+.kreide{--k-bg:#24392f;--k-ink:#f1efe6;--k-gelb:#f5e27d;--k-r:#f4a99a;--k-l:#a6d8f2;--k-i:#bfe8a0;--k-line:rgba(241,239,230,.5);
+  position:relative;border:14px solid #7a5434;border-radius:6px;box-shadow:inset 0 0 0 2px #5c3e25,0 6px 18px rgba(0,0,0,.25);
+  background-color:var(--k-bg);
+  background-image:radial-gradient(ellipse at 20% 15%,rgba(255,255,255,.07),transparent 55%),radial-gradient(ellipse at 80% 85%,rgba(255,255,255,.05),transparent 50%);
+  color:var(--k-ink);padding:1.3rem clamp(.8rem,2.5vw,1.6rem) 1.5rem;
+  font:400 1.15rem/1.45 Kalam,"Chalkboard SE","Segoe Print","Bradley Hand","Comic Sans MS",cursive;text-shadow:0 0 1px rgba(241,239,230,.45)}
+.kreide::after{content:"";position:absolute;left:12%;right:12%;bottom:-14px;height:8px;background:#5c3e25;border-radius:2px 2px 0 0}
+.k-titel{font:700 clamp(1.25rem,2.8vw,1.8rem)/1.25 "Cabin Sketch",Chalkduster,Kalam,cursive;color:var(--k-gelb);text-align:center;margin:0 0 1rem}
+.k-zeile{display:grid;grid-template-columns:minmax(9rem,.35fr) minmax(0,1fr);gap:.4rem 1rem;padding:.5rem 0;border-bottom:2px solid var(--k-line)}
+.k-zeile .k-l{font:700 1.2rem/1.3 "Cabin Sketch",Chalkduster,Kalam,cursive}
+.k-zeile .k-d{opacity:.7;font-size:.9rem;display:block;font-family:Kalam,cursive;font-weight:400}
+.k-zeile[hidden]{display:none}
+.k-zeile.neu{animation:schreiben .9s ease-out both}
+@keyframes schreiben{from{clip-path:inset(0 100% 0 0);opacity:.3}to{clip-path:inset(0 0 0 0);opacity:1}}
+@media (prefers-reduced-motion:reduce){.k-zeile.neu{animation:none}}
+.k-merk{margin-top:1rem;border:2px dashed var(--k-gelb);border-radius:8px;padding:.7rem 1rem;text-align:center;font-size:1.25rem}
+.k-merk[hidden]{display:none}
+@media (max-width:640px){.k-zeile{grid-template-columns:minmax(0,1fr)}}
+
+/* Projection */
+#projBtn{position:fixed;top:max(10px,env(safe-area-inset-top,0px));right:max(10px,env(safe-area-inset-right,0px));z-index:20;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+body.projection .prof{display:none!important}
+body.projection .wrap{max-width:74rem}
+body.projection{font-size:1.15rem}
+footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--rule);font-size:.85rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<button class="btn" id="projBtn" type="button" aria-pressed="false">Mode projection</button>
+<div class="wrap">
+<header class="top">
+  <div class="kicker"><span>Politik bilingue · 8f</span><span>Le marché et les prix · séance 2</span><span>45 min</span><span class="privat prof">Page du professeur – ne pas partager</span></div>
+  <h1>Le marché aux billets</h1>
+  <p class="unter">Qui détermine le prix ? Un jeu de marché pour vérifier nos hypothèses</p>
+  <nav class="inhalt" aria-label="Sommaire">
+    <a href="#plan" class="prof">1 Déroulement</a><a href="#prep" class="prof">2 Préparation</a><a href="#regles">3 Règles du jeu</a><a href="#marche">4 Tableau du marché</a><a href="#exploit">5 Exploitation</a><a href="#tafel">6 Tableau noir</a>
+  </nav>
+</header>
+
+<!-- 1 DÉROULEMENT -->
+<section id="plan" class="prof">
+  <h2><span class="n">1</span>Déroulement de la séance</h2>
+  <div class="tabwrap"><table class="plan">
+    <thead><tr><th>Temps</th><th>Phase</th><th>Ce qui se passe</th><th>Forme sociale</th></tr></thead>
+    <tbody>
+      <tr><td>0–5</td><td class="ph">Introduction</td><td>Retour aux hypothèses de la séance 1 (OneNote, exercice 5) : deux ou trois élèves lisent leur hypothèse. « Aujourd’hui, on vérifie : qui détermine le prix ? » Projeter les <strong>règles</strong> (section 3). Lire les expressions des cartes à voix haute, en chœur.</td><td class="sf">plénum</td></tr>
+      <tr><td>5–8</td><td class="ph">Distribution</td><td>Cartes secrètes selon la section 2. Chacun lit sa carte en silence. Le greffier ou la greffière s’installe à l’ordinateur.</td><td class="sf">travail individuel</td></tr>
+      <tr><td>8–15</td><td class="ph">Manche 1</td><td>7 minutes (minuteur, section 4). Les paires viennent annoncer leur prix, qui est saisi aussitôt. Projeter seulement les prix, pas encore le graphique.</td><td class="sf">jeu en classe entière, en français</td></tr>
+      <tr><td>15–17</td><td class="ph">Premier regard</td><td>« Qu’est-ce que vous remarquez ? » Ne rien expliquer.</td><td class="sf">plénum</td></tr>
+      <tr><td>17–23</td><td class="ph">Manche 2</td><td>Mêmes cartes, 6 minutes. Les prix se rapprochent en général de 50 €.</td><td class="sf">jeu en classe entière</td></tr>
+      <tr><td>23–38</td><td class="ph">Exploitation</td><td>Graphique des manches, questions 1 à 3 (section 5), puis « la clé du marché » : le tableau et les courbes de l’offre et de la demande.</td><td class="sf">plénum, en français avec aide en allemand</td></tr>
+      <tr><td>38–43</td><td class="ph">Sécurisation</td><td>Tableau noir ligne par ligne (section 6), copie dans OneNote.</td><td class="sf">plénum, écrit</td></tr>
+      <tr><td>43–45</td><td class="ph">Devoirs</td><td>Explique une des énigmes de prix de la séance 1 (chocolat chaud, fraises, eau) avec l’offre et la demande, en 3 ou 4 phrases. Manche 3 avec la « grande nouvelle » : au début de la séance 3, comme entrée dans le prix d’équilibre.</td><td class="sf">plénum</td></tr>
+    </tbody>
+  </table></div>
+  <div class="box">
+    <h3>Organisation</h3>
+    <ul>
+      <li><strong>Salle :</strong> pousser les tables contre les murs ou jouer dans le couloir ou la cour. Les élèves qui ont conclu une affaire s’assoient : on voit tout de suite qui reste sur le marché.</li>
+      <li><strong>Une affaire par personne et par manche.</strong> Après chaque manche, tout le monde se lève de nouveau et garde la même carte.</li>
+      <li><strong>Tableau sur les cartes :</strong> les élèves notent prix et gain au crayon. Pour réutiliser les cartes, mettez-les dans des pochettes plastiques ou faites noter les gains dans OneNote.</li>
+      <li><strong>Saisie :</strong> le greffier ou la greffière tape les prix (section 4). Sans greffier (nombre pair d’élèves), vous saisissez vous-même.</li>
+      <li><strong>Français :</strong> la règle « Marché conclu à … euros ! » s’applique aussi à l’annonce. Une affaire annoncée en allemand ne compte pas : effet garanti.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 2 PRÉPARATION -->
+<section id="prep" class="prof">
+  <h2><span class="n">2</span>Préparation : quelles cartes distribuer ?</h2>
+  <div class="box">
+    <div class="eff"><label for="effectif"><strong>Nombre d’élèves présents :</strong></label><input id="effectif" type="number" min="14" max="40" value="28" inputmode="numeric">
+      <span id="effInfo"></span></div>
+    <h3 style="margin-top:1rem">Acheteurs <span class="de">(Käufer:innen)</span></h3>
+    <div class="cartes" id="listeA"></div>
+    <h3>Vendeurs <span class="de">(Verkäufer:innen)</span></h3>
+    <div class="cartes" id="listeV"></div>
+    <p class="legende">Le chiffre après le numéro indique la valeur secrète. Les cartes barrées sont à retirer. Les cartes en pointillé ne font normalement pas d’affaire : elles sont « hors du marché » au prix d’équilibre.</p>
+    <p id="eqInfo" style="margin:.6rem 0 0"></p>
+  </div>
+  <p class="hinweis">On retire toujours une paire d’acheteur et de vendeur symétrique. Ainsi, le prix d’équilibre reste à 50 €, et seul le nombre d’affaires change.</p>
+</section>
+
+<!-- 3 RÈGLES -->
+<section id="regles">
+  <h2><span class="n">3</span>Règles du jeu <span class="tag">à projeter</span></h2>
+  <div class="regles">
+    <h3>🎟️ Le marché aux billets – concert des <i>Étoiles filantes</i></h3>
+    <ol>
+      <li>Tu reçois une carte <strong>secrète</strong>. Ne la montre à personne ! <span class="de">Zeig sie niemandem!</span></li>
+      <li>Un acheteur cherche un vendeur, un vendeur cherche un acheteur. Négociez <strong>en français</strong> !</li>
+      <li><strong>Pas de perte !</strong> L’acheteur ne paie pas plus que son maximum. Le vendeur ne vend pas moins que son minimum. <span class="de">Kein Verlust!</span></li>
+      <li>Marché conclu ? Venez ensemble au bureau du professeur : <strong>« Marché conclu à … euros ! »</strong> Puis asseyez-vous.</li>
+      <li>Une seule affaire par personne et par manche. Note ton prix et ton gain sur ta carte.</li>
+      <li>Objectif : <strong>un gain maximum</strong> ! <span class="de">Ziel: möglichst viel Gewinn!</span></li>
+    </ol>
+  </div>
+  <div class="annonce" id="annonce">
+    <h3>📣 Manche 3 : la grande nouvelle !</h3>
+    <p>Les <i>Étoiles filantes</i> annoncent : <strong>c’est leur dernière tournée !</strong> Tout le monde veut un billet.</p>
+    <p><strong>Acheteurs : ajoutez 20 € à votre prix maximum.</strong> Les vendeurs gardent leur prix minimum.</p>
+  </div>
+</section>
+
+<!-- 4 TABLEAU DU MARCHÉ -->
+<section id="marche">
+  <h2><span class="n">4</span>Tableau du marché <span class="tag">à projeter</span></h2>
+  <div class="marche">
+    <div class="barre">
+      <div class="manches" id="manches"></div>
+      <div class="timer"><button class="btn ghost" id="tMoins" type="button" aria-label="moins une minute">−1</button><span class="t" id="tAff">7:00</span><button class="btn ghost" id="tPlus" type="button" aria-label="plus une minute">+1</button><button class="btn" id="tGo" type="button">▶ Démarrer</button><button class="btn ghost" id="tReset" type="button">↺</button></div>
+    </div>
+    <form class="saisie" id="form" autocomplete="off">
+      <label for="prixIn"><strong>Marché conclu à</strong></label><input id="prixIn" inputmode="decimal" placeholder="€"><strong>€</strong>
+      <button class="btn" type="submit">Enregistrer</button>
+      <button class="btn ghost" type="button" id="undo">Annuler le dernier</button>
+      <button class="btn warn" type="button" id="clear">Effacer la manche</button>
+      <span class="msg" id="msg" aria-live="polite"></span>
+    </form>
+    <div class="prix" id="prixListe"></div>
+    <div class="stats" id="stats"></div>
+    <div class="schalterzeile">
+      <button class="schalter" type="button" role="switch" aria-checked="false" id="swPlot"><span class="bahn" aria-hidden="true"></span><span>Graphique des manches</span></button>
+      <button class="schalter" type="button" role="switch" aria-checked="false" id="swEq"><span class="bahn" aria-hidden="true"></span><span>Prix d’équilibre</span></button>
+    </div>
+    <div id="plotWrap" hidden></div>
+  </div>
+</section>
+
+<!-- 5 EXPLOITATION -->
+<section id="exploit">
+  <h2><span class="n">5</span>Exploitation</h2>
+  <div class="schalterzeile prof"><button class="schalter" type="button" role="switch" aria-checked="false" id="swRep"><span class="bahn" aria-hidden="true"></span><span>Réponses attendues</span></button></div>
+
+  <div class="q"><p class="fr">1. Comment est-ce que les prix ont changé entre la manche 1 et la manche 2 ? Pourquoi ?</p>
+    <p class="rep" hidden>Les prix se rapprochent, en général autour de 50 € ; l’écart diminue. En manche 2, on connaît mieux le marché : on sait à peu près quel prix les autres acceptent. <span class="de">Erfahrung, Information</span></p></div>
+  <div class="q"><p class="fr">2. Qui n’a pas fait d’affaire ? Pourquoi ?</p>
+    <p class="rep" hidden>Les acheteurs avec un maximum bas (moins de 50 €) et les vendeurs avec un minimum élevé (plus de 50 €). Pour eux, le prix du marché est trop haut ou trop bas : ils sont « hors du marché ». Demander en plénum : « Qui avait un maximum de 40 € ou moins ? Qui avait un minimum de 60 € ou plus ? »</p></div>
+  <div class="q"><p class="fr">3. Retour à nos hypothèses : est-ce que le vendeur décide seul du prix ?</p>
+    <p class="rep" hidden>Non : le prix se forme dans la négociation entre acheteurs et vendeurs, là où l’offre et la demande se rencontrent. Un vendeur qui demande trop ne trouve pas d’acheteur. Les coûts (le minimum des vendeurs) jouent un rôle, mais ne fixent pas le prix seuls.</p></div>
+  <div class="q"><p class="fr">4. Manche 3 : pourquoi est-ce que le prix a augmenté ? De combien ?</p>
+    <p class="rep" hidden>La demande augmente, donc le prix augmente : il passe d’environ 50 € à environ 60 €, <strong>pas</strong> à 70 €. À un prix plus élevé, d’autres vendeurs entrent sur le marché : plus d’affaires (9 au lieu de 7 avec 28 élèves). Bonne entrée pour la séance 3.</p></div>
+
+  <div class="box" style="margin-top:1.4rem">
+    <h3>La clé du marché <span class="de">(Auflösung)</span></h3>
+    <p class="hinweis" style="margin:.1rem 0 .4rem">À chaque prix : combien d’acheteurs veulent acheter (la demande), combien de vendeurs veulent vendre (l’offre) ? Calculé avec les cartes distribuées (section 2).</p>
+    <div class="schalterzeile">
+      <button class="schalter" type="button" role="switch" aria-checked="false" id="swCle"><span class="bahn" aria-hidden="true"></span><span>Montrer le tableau</span></button>
+      <button class="schalter" type="button" role="switch" aria-checked="false" id="swCourbe"><span class="bahn" aria-hidden="true"></span><span>Montrer les courbes</span></button>
+      <button class="schalter" type="button" role="switch" aria-checked="false" id="swChoc"><span class="bahn" aria-hidden="true"></span><span>Avec la grande nouvelle (+20 €)</span></button>
+    </div>
+    <div class="grid2">
+      <div class="tabwrap verdeckt" id="cleWrap" hidden style="border:0"><table class="cle"><thead><tr><th>Prix</th><th class="dd">Demande<br><span style="text-transform:none">acheteurs prêts</span></th><th class="ss">Offre<br><span style="text-transform:none">vendeurs prêts</span></th></tr></thead><tbody id="cleBody"></tbody></table></div>
+      <div class="verdeckt" id="courbeWrap" hidden></div>
+    </div>
+    <p id="cleFazit" style="margin:.6rem 0 0;font-family:Archivo,Arial,sans-serif;font-weight:700" hidden></p>
+  </div>
+</section>
+
+<!-- 6 TABLEAU NOIR -->
+<section id="tafel">
+  <h2><span class="n">6</span>Tableau noir <span class="tag">à projeter</span></h2>
+  <div class="schalterzeile"><button class="btn" id="kWeiter" type="button">Ligne suivante</button><button class="btn ghost" id="kAlles" type="button">Tout montrer</button><button class="btn ghost" id="kReset" type="button">Effacer</button></div>
+  <div class="kreide" id="kreide">
+    <p class="k-titel">Comment se forme le prix ? <span style="font-family:Kalam,cursive;font-weight:400;opacity:.75;font-size:.7em">Wie entsteht der Preis?</span></p>
+    <div class="k-zeile" hidden><div class="k-l" style="color:var(--k-l)">la demande<span class="k-d">die Nachfrage</span></div><div>Combien d’acheteurs veulent acheter à ce prix ? → Plus le prix est bas, plus la demande est grande.</div></div>
+    <div class="k-zeile" hidden><div class="k-l" style="color:var(--k-r)">l’offre<span class="k-d">das Angebot</span></div><div>Combien de vendeurs veulent vendre à ce prix ? → Plus le prix est haut, plus l’offre est grande.</div></div>
+    <div class="k-zeile" hidden><div class="k-l" style="color:var(--k-gelb)">le prix d’équilibre<span class="k-d">der Gleichgewichtspreis</span></div><div>Le prix où l’offre = la demande. Notre marché : <span id="kEq">50 €</span>.</div></div>
+    <div class="k-zeile" hidden><div class="k-l" style="color:var(--k-i)">hors du marché<span class="k-d">nicht zum Zug kommen</span></div><div>Acheteurs avec un maximum trop bas, vendeurs avec un minimum trop haut : pas d’affaire.</div></div>
+    <p class="k-merk" hidden>Le prix se forme sur le <u>marché</u>, là où l’<u>offre</u> et la <u>demande</u> se rencontrent.<br><span style="font-size:.8em;opacity:.75">Der Preis entsteht auf dem Markt, wo Angebot und Nachfrage aufeinandertreffen.</span></p>
+  </div>
+</section>
+
+<footer class="prof">Base : manuel, chapitre 3 « Markt und Geld als Vermittler » · Cartes : <i>marche_billets_cartes_secretes.pdf</i> (14 acheteurs A-01 à A-14, 14 vendeurs V-01 à V-14, 2 greffiers) · Les prix saisis restent enregistrés dans ce navigateur, même après rechargement.</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  function $(id){ return document.getElementById(id); }
+  function ls(k,v){ try{ if(v===undefined) return localStorage.getItem(k); localStorage.setItem(k,v); }catch(e){ return null; } }
+  var P="marche8f_";
+  var NS="http://www.w3.org/2000/svg";
+
+  var A=[["A-04",80],["A-12",75],["A-14",70],["A-08",65],["A-10",60],["A-05",55],["A-13",50],["A-09",45],["A-02",40],["A-01",35],["A-11",30],["A-07",25],["A-03",20],["A-06",15]];
+  var V=[["V-11",20],["V-06",25],["V-03",30],["V-10",35],["V-08",40],["V-05",45],["V-01",50],["V-13",55],["V-09",60],["V-12",65],["V-04",70],["V-02",75],["V-14",80],["V-07",85]];
+  /* paires retirées dans l'ordre (valeur acheteur, valeur vendeur) */
+  var RETRAIT=[[15,85],[20,80],[80,20],[25,75],[75,25],[30,70],[70,30]];
+
+  /* ---------- Préparation ---------- */
+  var actifsA=[], actifsV=[];
+  function eq(bs,ss){
+    var lo=null,hi=null,q=0;
+    for(var p=0;p<=160;p++){
+      var d=bs.filter(function(v){return v>=p;}).length, s=ss.filter(function(c){return c<=p;}).length;
+      if(d===s&&d>0){ if(lo===null) lo=p; hi=p; q=d; }
+    }
+    return {lo:lo,hi:hi,q:q};
+  }
+  function eqTxt(e){ if(e.lo===null) return "–"; return e.lo===e.hi ? e.lo+" €" : "entre "+e.lo+" et "+e.hi+" €"; }
+  function prep(){
+    var n=parseInt($("effectif").value,10); if(isNaN(n)) n=28; n=Math.max(14,Math.min(40,n));
+    ls(P+"eff",n);
+    var paires=Math.min(14,Math.floor(n/2)), retire=14-paires, greffiers=n-2*paires;
+    var outA=[], outV=[];
+    RETRAIT.slice(0,retire).forEach(function(r){ outA.push(r[0]); outV.push(r[1]); });
+    actifsA=A.filter(function(x){return outA.indexOf(x[1])<0;}).map(function(x){return x[1];});
+    actifsV=V.filter(function(x){return outV.indexOf(x[1])<0;}).map(function(x){return x[1];});
+    var e=eq(actifsA,actifsV);
+    function liste(el,arr,out,typ){
+      el.innerHTML="";
+      arr.slice().sort(function(a,b){return a[0]<b[0]?-1:1;}).forEach(function(x){
+        var s=document.createElement("span"); var hors = typ==="a" ? x[1]<e.lo : x[1]>e.hi;
+        s.className="c "+typ+(out.indexOf(x[1])>-1?" out":(hors?" hors":""));
+        s.innerHTML=x[0]+"<b>"+x[1]+" €</b>"; el.appendChild(s);
+      });
+    }
+    liste($("listeA"),A,outA,"a"); liste($("listeV"),V,outV,"v");
+    var info="→ <span class='chiffre'>"+paires+"</span> acheteurs, <span class='chiffre'>"+paires+"</span> vendeurs";
+    if(greffiers>0) info+=", <span class='chiffre'>"+greffiers+"</span> greffier"+(greffiers>1?"s":"");
+    if(greffiers>2) info+=" <span class='de'>(seulement 2 cartes G : les autres observent sans carte)</span>";
+    $("effInfo").innerHTML=info;
+    var eS=eq(actifsA.map(function(v){return v+20;}),actifsV);
+    $("eqInfo").innerHTML="<strong>Prix d’équilibre : "+eqTxt(e)+"</strong> · "+e.q+" affaires possibles. Avec la grande nouvelle (+20 €) : <strong>"+eqTxt(eS)+"</strong> · "+eS.q+" affaires.";
+    $("kEq").textContent=eqTxt(e)+" ("+e.q+" billets)";
+    cle(); plot();
+  }
+  var eff=ls(P+"eff"); if(eff) $("effectif").value=eff;
+  $("effectif").addEventListener("input",prep);
+
+  /* ---------- Manches ---------- */
+  var data={1:[],2:[],3:[]}, manche=1;
+  try{ var d=JSON.parse(ls(P+"data")||"null"); if(d&&d[1]) data=d; }catch(e){}
+  manche=parseInt(ls(P+"manche")||"1",10)||1;
+  function save(){ ls(P+"data",JSON.stringify(data)); ls(P+"manche",String(manche)); }
+  function boutonsManches(){
+    var m=$("manches"); m.innerHTML="";
+    [1,2,3].forEach(function(i){
+      var b=document.createElement("button"); b.type="button"; b.className="pill"+(i===manche?" on":"");
+      b.textContent="Manche "+i+(i===3?" 📣":"")+" ("+data[i].length+")";
+      b.addEventListener("click",function(){ manche=i; save(); tout(); });
+      m.appendChild(b);
+    });
+  }
+  function stats(arr){
+    if(!arr.length) return null;
+    var s=arr.slice().sort(function(a,b){return a-b;}), sum=0; s.forEach(function(x){sum+=x;});
+    return {n:s.length,min:s[0],max:s[s.length-1],moy:sum/s.length};
+  }
+  function fmt(x){ return (Math.round(x*10)/10).toString().replace(".",",")+" €"; }
+  var dernier=null;
+  function liste(){
+    var el=$("prixListe"); el.innerHTML="";
+    var arr=data[manche];
+    if(!arr.length){ el.innerHTML="<span class='vide'>Aucune affaire pour l’instant. Marché ouvert !</span>"; }
+    arr.forEach(function(p,i){ var s=document.createElement("span"); s.textContent=String(p).replace(".",",")+" €"; if(i===arr.length-1&&dernier===manche) s.className="neu"; el.appendChild(s); });
+    var st=stats(arr), box=$("stats");
+    function k(l,v){ return "<div class='stat'><small>"+l+"</small><b>"+v+"</b></div>"; }
+    box.innerHTML = k("Affaires",st?st.n:0)+k("Prix le plus bas",st?fmt(st.min):"–")+k("Prix le plus haut",st?fmt(st.max):"–")+k("Prix moyen",st?fmt(st.moy):"–")+k("Écart",st?fmt(st.max-st.min):"–");
+  }
+  $("form").addEventListener("submit",function(e){
+    e.preventDefault();
+    var v=parseFloat($("prixIn").value.replace(",","."));
+    if(isNaN(v)||v<0||v>200){ $("msg").textContent="Prix non valable."; return; }
+    $("msg").textContent="";
+    data[manche].push(v); dernier=manche; save(); $("prixIn").value=""; $("prixIn").focus(); tout();
+  });
+  $("undo").addEventListener("click",function(){ data[manche].pop(); dernier=null; save(); tout(); });
+  var clearArm=null;
+  $("clear").addEventListener("click",function(){
+    var b=this;
+    if(clearArm){ clearTimeout(clearArm); clearArm=null; data[manche]=[]; save(); tout(); b.textContent="Effacer la manche"; return; }
+    b.textContent="Cliquer encore pour confirmer";
+    clearArm=setTimeout(function(){ clearArm=null; b.textContent="Effacer la manche"; },3000);
+  });
+
+  /* ---------- Minuteur ---------- */
+  var duree=7*60, reste=duree, tick=null;
+  function affT(){ var m=Math.floor(reste/60), s=reste%60; $("tAff").textContent=m+":"+(s<10?"0":"")+s; $("tAff").classList.toggle("fin",reste<=30); }
+  $("tGo").addEventListener("click",function(){
+    if(tick){ clearInterval(tick); tick=null; this.textContent="▶ Continuer"; return; }
+    this.textContent="❚❚ Pause";
+    var b=this;
+    tick=setInterval(function(){ reste--; affT(); if(reste<=0){ clearInterval(tick); tick=null; b.textContent="▶ Démarrer"; $("tAff").textContent="Fin !"; } },1000);
+  });
+  $("tReset").addEventListener("click",function(){ if(tick){clearInterval(tick);tick=null;} reste=duree; $("tGo").textContent="▶ Démarrer"; affT(); });
+  $("tPlus").addEventListener("click",function(){ duree+=60; reste+=60; affT(); });
+  $("tMoins").addEventListener("click",function(){ if(duree>60){ duree-=60; reste=Math.max(0,reste-60); affT(); } });
+
+  /* ---------- Schalter ---------- */
+  function sw(id,fn){ var b=$(id); b.addEventListener("click",function(){ var on=b.getAttribute("aria-checked")!=="true"; b.setAttribute("aria-checked",on?"true":"false"); fn(on); }); }
+  function isOn(id){ return $(id).getAttribute("aria-checked")==="true"; }
+  sw("swPlot",function(on){ $("plotWrap").hidden=!on; plot(); });
+  sw("swEq",function(){ plot(); });
+  sw("swRep",function(on){ [].forEach.call(document.querySelectorAll(".rep"),function(r){ r.hidden=!on; }); });
+  sw("swCle",function(on){ $("cleWrap").hidden=!on; $("cleFazit").hidden=!(on||isOn("swCourbe")); });
+  sw("swCourbe",function(on){ $("courbeWrap").hidden=!on; $("cleFazit").hidden=!(on||isOn("swCle")); });
+  sw("swChoc",function(){ cle(); });
+
+  /* ---------- Graphique des manches ---------- */
+  function svg(w,h){ var s=document.createElementNS(NS,"svg"); s.setAttribute("viewBox","0 0 "+w+" "+h); s.setAttribute("class","plot"); s.setAttribute("role","img"); return s; }
+  function E(tag,attrs,txt){ var n=document.createElementNS(NS,tag); for(var k in attrs) n.setAttribute(k,attrs[k]); if(txt!=null) n.textContent=txt; return n; }
+  function css(v){ return getComputedStyle(document.documentElement).getPropertyValue(v).trim(); }
+  function plot(){
+    var wrap=$("plotWrap"); if(wrap.hidden) return; wrap.innerHTML="";
+    var W=720,H=250,L=90,R=20,T=20,B=40, xmin=0,xmax=110;
+    var s=svg(W,H); s.setAttribute("aria-label","Prix conclus par manche");
+    function x(v){ return L+(v-xmin)/(xmax-xmin)*(W-L-R); }
+    var ink=css("--ink"), mut=css("--muted"), rule=css("--rule"), acc=css("--accent"), gold=css("--gold"), ok=css("--ok");
+    for(var g=0; g<=xmax; g+=10){ s.appendChild(E("line",{x1:x(g),x2:x(g),y1:T,y2:H-B,stroke:rule,"stroke-width":1})); s.appendChild(E("text",{x:x(g),y:H-B+18,"text-anchor":"middle","font-size":12,fill:mut},g+" €")); }
+    var rowH=(H-T-B)/3;
+    var e=eq(actifsA,actifsV), eS=eq(actifsA.map(function(v){return v+20;}),actifsV);
+    [1,2,3].forEach(function(m,i){
+      var cy=T+rowH*i+rowH/2;
+      s.appendChild(E("text",{x:L-12,y:cy+5,"text-anchor":"end","font-size":14,"font-weight":600,fill:m===manche?acc:ink},"Manche "+m));
+      var arr=data[m].slice().sort(function(a,b){return a-b;}), cnt={};
+      arr.forEach(function(p){ var k=Math.round(p); cnt[k]=(cnt[k]||0)+1; var off=(cnt[k]-1); var yy=cy+((off%2)?1:-1)*Math.ceil(off/2)*9;
+        s.appendChild(E("circle",{cx:x(Math.min(p,xmax)),cy:yy,r:7,fill:acc,"fill-opacity":.75,stroke:css("--surface"),"stroke-width":1.5})); });
+      var st=stats(arr);
+      if(st){ s.appendChild(E("line",{x1:x(st.moy),x2:x(st.moy),y1:cy-rowH/2+6,y2:cy+rowH/2-6,stroke:ink,"stroke-width":2.5})); }
+      if(isOn("swEq")){
+        var ee = m===3 ? eS : e;
+        if(ee.lo!==null){ var xm=x((ee.lo+ee.hi)/2);
+          s.appendChild(E("line",{x1:xm,x2:xm,y1:cy-rowH/2+2,y2:cy+rowH/2-2,stroke:ok,"stroke-width":3,"stroke-dasharray":"6 4"}));
+          s.appendChild(E("text",{x:xm+6,y:cy-rowH/2+14,"font-size":12,fill:ok,"font-weight":600},eqTxt(ee)+(m===3?" (+20 €)":""))); }
+      }
+    });
+    wrap.appendChild(s);
+    var leg=document.createElement("p"); leg.className="legende";
+    leg.innerHTML="● une affaire · trait noir : prix moyen"+(isOn("swEq")?" · trait vert : prix d’équilibre (manche 3 : avec la grande nouvelle)":"");
+    wrap.appendChild(leg);
+  }
+
+  /* ---------- Clé du marché ---------- */
+  function cle(){
+    var choc=isOn("swChoc");
+    var bs=actifsA.map(function(v){return choc?v+20:v;}), ss=actifsV;
+    var e=eq(bs,ss), body=$("cleBody"); body.innerHTML="";
+    var maxP=choc?105:85;
+    for(var p=15;p<=maxP;p+=5){
+      var d=bs.filter(function(v){return v>=p;}).length, s=ss.filter(function(c){return c<=p;}).length;
+      var tr=document.createElement("tr"); if(d===s) tr.className="eq";
+      tr.innerHTML="<td>"+p+" €</td><td class='dd'>"+d+"</td><td class='ss'>"+s+"</td>"; body.appendChild(tr);
+    }
+    $("cleFazit").textContent="→ Prix d’équilibre "+(choc?"avec la grande nouvelle ":"")+": "+eqTxt(e)+" · "+e.q+" billets vendus. Offre = demande.";
+    courbe(bs,ss,e);
+  }
+  function courbe(bs,ss,e){
+    var wrap=$("courbeWrap"); wrap.innerHTML="";
+    var W=460,H=370,L=50,R=78,T=34,B=46, qmax=14, pmax=110;
+    var s=svg(W,H); s.setAttribute("aria-label","Courbes de l’offre et de la demande");
+    function X(q){ return L+q/qmax*(W-L-R); } function Y(p){ return H-B-p/pmax*(H-T-B); }
+    var mut=css("--muted"), rule=css("--rule"), ca=css("--a"), cv=css("--v"), ok=css("--ok"), ink=css("--ink");
+    for(var p=0;p<=pmax;p+=10){ s.appendChild(E("line",{x1:L,x2:W-R,y1:Y(p),y2:Y(p),stroke:rule})); s.appendChild(E("text",{x:L-6,y:Y(p)+4,"text-anchor":"end","font-size":11,fill:mut},p)); }
+    for(var q=0;q<=qmax;q+=2){ s.appendChild(E("text",{x:X(q),y:H-B+16,"text-anchor":"middle","font-size":11,fill:mut},q)); }
+    s.appendChild(E("text",{x:(L+W-R)/2,y:H-8,"text-anchor":"middle","font-size":12,fill:ink},"quantité de billets"));
+    s.appendChild(E("text",{x:8,y:16,"font-size":12,fill:ink},"prix (€)"));
+    function treppe(vals,col,lab){
+      var d="M"+X(0)+" "+Y(vals[0]);
+      vals.forEach(function(v,i){ d+=" L"+X(i)+" "+Y(v)+" L"+X(i+1)+" "+Y(v); });
+      s.appendChild(E("path",{d:d,fill:"none",stroke:col,"stroke-width":3}));
+      var lv=vals[vals.length-1];
+      s.appendChild(E("text",{x:X(vals.length)+4,y:Y(lv)+(lab==="offre"?-6:14),"font-size":13,"font-weight":700,fill:col},lab));
+    }
+    treppe(bs.slice().sort(function(a,b){return b-a;}).map(function(v){return Math.min(v,pmax);}),ca,"demande");
+    treppe(ss.slice().sort(function(a,b){return a-b;}),cv,"offre");
+    if(e.lo!==null){ var pe=(e.lo+e.hi)/2;
+      s.appendChild(E("line",{x1:L,x2:X(e.q),y1:Y(pe),y2:Y(pe),stroke:ok,"stroke-width":2,"stroke-dasharray":"5 4"}));
+      s.appendChild(E("line",{x1:X(e.q),x2:X(e.q),y1:Y(pe),y2:H-B,stroke:ok,"stroke-width":2,"stroke-dasharray":"5 4"}));
+      s.appendChild(E("circle",{cx:X(e.q),cy:Y(pe),r:6,fill:ok}));
+      s.appendChild(E("text",{x:X(e.q)+10,y:Y(pe)+18,"font-size":12,"font-weight":700,fill:ok},"équilibre"));
+    }
+    wrap.appendChild(s);
+  }
+
+  /* ---------- Tableau noir ---------- */
+  var zeilen=[].slice.call(document.querySelectorAll("#kreide .k-zeile")).concat([document.querySelector("#kreide .k-merk")]);
+  $("kWeiter").addEventListener("click",function(){ var z=zeilen.filter(function(x){return x.hidden;})[0]; if(z){ z.hidden=false; z.classList.add("neu"); } });
+  $("kAlles").addEventListener("click",function(){ zeilen.forEach(function(z){ z.hidden=false; }); });
+  $("kReset").addEventListener("click",function(){ zeilen.forEach(function(z){ z.hidden=true; z.classList.remove("neu"); }); });
+
+  /* ---------- Projection ---------- */
+  $("projBtn").addEventListener("click",function(){ var on=!document.body.classList.contains("projection"); document.body.classList.toggle("projection",on); this.setAttribute("aria-pressed",on?"true":"false"); this.textContent=on?"Mode professeur":"Mode projection"; });
+
+  function tout(){ boutonsManches(); liste(); plot(); }
+  prep(); tout(); affT();
+})();
+</script>
+</body>
+</html>
