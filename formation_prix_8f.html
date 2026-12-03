@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Comment se forme le prix ?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&family=IBM+Plex+Sans+Condensed:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f2ea; --card:#fffdf8; --ink:#1f2430; --mut:#5d6472; --line:#ddd5c6;
+  --acc:#1d5c8f; --acc2:#b8412c; --ok:#2f7d4f; --okbg:#e3f2e8; --bad:#b33a2c;
+  --gelb:#fff3c4; --chip:#efe9dd; --a:#2f6f8f; --abg:#e0eef5; --v:#9b3b2a; --vbg:#f6e5e0; --g:#4c7a34;
+  --serif:"Literata",Georgia,serif; --sans:"IBM Plex Sans Condensed","Segoe UI",system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#171a20; --card:#20242c; --ink:#ebe7df; --mut:#a3a9b5; --line:#363b46;
+  --acc:#7fb4e0; --acc2:#ec8a74; --ok:#7ccf9b; --okbg:#1f3a2a; --bad:#f08f80;
+  --gelb:#3a3420; --chip:#2b3039; --a:#7cbcdb; --abg:#1c2f39; --v:#e08a77; --vbg:#3a231d; --g:#9bcf7c; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#171a20; --card:#20242c; --ink:#ebe7df; --mut:#a3a9b5; --line:#363b46;
+  --acc:#7fb4e0; --acc2:#ec8a74; --ok:#7ccf9b; --okbg:#1f3a2a; --bad:#f08f80;
+  --gelb:#3a3420; --chip:#2b3039; --a:#7cbcdb; --abg:#1c2f39; --v:#e08a77; --vbg:#3a231d; --g:#9bcf7c; color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:18px;line-height:1.45;
+  padding:env(safe-area-inset-top,0) max(16px,env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0) max(16px,env(safe-area-inset-left,0px))}
+.wrap{max-width:980px;margin:0 auto;padding:18px 0 60px}
+header h1{font-family:var(--serif);font-size:clamp(28px,4.4vw,42px);line-height:1.1;margin:.2em 0 .1em}
+header .kicker{font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--acc2);font-size:14px}
+header p{margin:.3em 0 0;color:var(--mut)}
+nav.steps{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 14px;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:5}
+nav.steps button{font:inherit;font-weight:600;font-size:16px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:7px 12px;border-radius:999px;cursor:pointer;min-height:40px}
+nav.steps button[aria-selected="true"]{background:var(--acc);color:var(--card);border-color:var(--acc)}
+.tabpanel{display:none}.tabpanel.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:0 0 14px}
+h2{font-family:var(--serif);font-size:26px;margin:0 0 .3em}
+h3{font-size:19px;margin:.2em 0 .4em}
+.auftrag{background:var(--gelb);border-radius:10px;padding:12px 16px;margin:0 0 14px}
+.auftrag b.nr{color:var(--acc2)}
+.mut{color:var(--mut)}
+.de{font-size:.85em;color:var(--mut);font-style:italic}
+p{margin:.35em 0}
+ol.taches{margin:.3em 0;padding-left:1.4em}
+ol.taches>li{margin:.45em 0}
+.weiter{margin-top:6px;display:flex;justify-content:flex-end}
+.btn{font:inherit;font-weight:600;padding:8px 14px;border-radius:8px;border:1px solid var(--acc);background:var(--acc);color:var(--card);cursor:pointer;min-height:44px}
+.situation{font-family:var(--serif);font-size:19px}
+.listes{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.liste{border-radius:12px;padding:12px 14px;border:2px solid}
+.liste.a{border-color:var(--a);background:var(--abg)} .liste.v{border-color:var(--v);background:var(--vbg)}
+.liste h3{margin-top:0} .liste.a h3{color:var(--a)} .liste.v h3{color:var(--v)}
+.kgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.k{display:flex;justify-content:space-between;background:var(--card);border-radius:6px;padding:4px 10px;font-weight:600}
+.k b{font-family:"IBM Plex Mono",ui-monospace,monospace;font-weight:600;color:var(--mut);font-size:.9em}
+.annonce{border:2px dashed #b8860b;border-radius:12px;padding:12px 16px;margin:0 0 14px;background:var(--card)}
+.annonce h3{color:#b8860b;margin-top:0}
+.regle{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:.4em 0}
+.regle div{border-left:4px solid;padding:6px 10px;border-radius:0 8px 8px 0;background:var(--chip)}
+.regle .ra{border-color:var(--a)} .regle .rv{border-color:var(--v)}
+.exemple{background:var(--chip);border-radius:8px;padding:10px 14px;margin:.6em 0}
+.exemple ul{margin:.2em 0;padding-left:1.2em}
+.tabscroll{overflow-x:auto}
+/* Tabelle bewusst hell für Screenshots */
+.tab{border-collapse:collapse;width:100%;min-width:520px;background:#fffdf8;color:#1f2430;font-size:17px}
+.tab th,.tab td{border:1px solid #c9c2b4;padding:5px 10px;text-align:center}
+.tab th{background:#f1ece2;font-weight:600;line-height:1.2}
+.tab th small{display:block;font-weight:400;font-size:13px;color:#5d6472}
+.tab th.d{color:#2f6f8f} .tab th.o{color:#9b3b2a} .tab th.d3{color:#4c7a34}
+.tab td:first-child{font-weight:600;background:#f7f3ea}
+.tab td{height:30px}
+.tab tr.ex td{background:#fff3c4;font-weight:600}
+.tab tr.eq td{background:#dff0e5;font-weight:700}
+.tab tr.eq3 td{background:#fff3c4;font-weight:700}
+.diag{width:100%;max-width:620px;height:auto;display:block;margin:6px auto;border:1px solid #c9c2b4;border-radius:8px}
+.redemittel{margin:.3em 0 0;padding-left:1.2em}
+.redemittel li{margin:.2em 0;font-style:italic}
+.vok{display:flex;flex-wrap:wrap;gap:8px;margin:.4em 0}
+.vok span{background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:4px 12px}
+.codezeile{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 14px}
+.codezeile input{font:inherit;width:110px;padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);letter-spacing:.2em}
+ol.loes{list-style:none;padding:0;margin:0}
+ol.loes li{margin:.5em 0}
+@media (max-width:700px){.listes,.regle{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="kicker">Politik 8f · Le marché et les prix · séance 3</div>
+  <h1>Comment se forme le prix sur un marché ?</h1>
+  <p>Du jeu de marché au diagramme prix-quantité</p>
+</header>
+
+<nav class="steps" role="tablist">
+  <button role="tab" data-t="1" aria-selected="true">Le cas</button>
+  <button role="tab" data-t="2" aria-selected="false">1 · Tableau</button>
+  <button role="tab" data-t="3" aria-selected="false">2 · Diagramme</button>
+  <button role="tab" data-t="4" aria-selected="false">3 · Diagramm lesen</button>
+  <button role="tab" data-t="6" aria-selected="false">Solutions</button>
+</nav>
+
+<!-- LE CAS -->
+<section class="tabpanel on" id="t1">
+  <div class="auftrag"><b class="nr">Zur Erinnerung</b> · Das sind die Karten aus unserem Marktspiel. Ihr braucht sie für alle Aufgaben.</div>
+  <div class="card">
+    <p class="situation">Le groupe <i>Les Étoiles filantes</i> donne un concert. Sur le marché aux billets, il y a <b>14 acheteurs</b> et <b>14 vendeurs</b>. Chaque acheteur a un <b>prix maximum</b>, chaque vendeur a un <b>prix minimum</b>.</p>
+  </div>
+  <div class="listes">
+    <div class="liste a"><h3>Les acheteurs · prix maximum <span class="de">(höchstens)</span></h3><div class="kgrid"><span class="k a"><b>A-01</b>35 €</span><span class="k a"><b>A-02</b>40 €</span><span class="k a"><b>A-03</b>20 €</span><span class="k a"><b>A-04</b>80 €</span><span class="k a"><b>A-05</b>55 €</span><span class="k a"><b>A-06</b>15 €</span><span class="k a"><b>A-07</b>25 €</span><span class="k a"><b>A-08</b>65 €</span><span class="k a"><b>A-09</b>45 €</span><span class="k a"><b>A-10</b>60 €</span><span class="k a"><b>A-11</b>30 €</span><span class="k a"><b>A-12</b>75 €</span><span class="k a"><b>A-13</b>50 €</span><span class="k a"><b>A-14</b>70 €</span></div></div>
+    <div class="liste v"><h3>Les vendeurs · prix minimum <span class="de">(mindestens)</span></h3><div class="kgrid"><span class="k v"><b>V-01</b>50 €</span><span class="k v"><b>V-02</b>75 €</span><span class="k v"><b>V-03</b>30 €</span><span class="k v"><b>V-04</b>70 €</span><span class="k v"><b>V-05</b>45 €</span><span class="k v"><b>V-06</b>25 €</span><span class="k v"><b>V-07</b>85 €</span><span class="k v"><b>V-08</b>40 €</span><span class="k v"><b>V-09</b>60 €</span><span class="k v"><b>V-10</b>35 €</span><span class="k v"><b>V-11</b>20 €</span><span class="k v"><b>V-12</b>65 €</span><span class="k v"><b>V-13</b>55 €</span><span class="k v"><b>V-14</b>80 €</span></div></div>
+  </div>
+  <div class="weiter"><button class="btn" data-go="2">Exercice 1 →</button></div>
+</section>
+
+<!-- 1 TABLEAU -->
+<section class="tabpanel" id="t2">
+  <div class="auftrag"><b class="nr">Aufgabe 1</b> · Übertragt die Tabelle in OneNote und füllt die Spalten <b>Demande</b> und <b>Offre</b> aus. Die gelbe Zeile ist ein Beispiel.</div>
+  <div class="card">
+    <h3>À chaque prix : combien d’acheteurs veulent acheter ? Combien de vendeurs veulent vendre ?</h3>
+    <div class="regle">
+      <div class="ra">Un acheteur <b>achète</b> si le prix est <b>inférieur ou égal</b> à son prix maximum. <span class="de">kleiner oder gleich</span></div>
+      <div class="rv">Un vendeur <b>vend</b> si le prix est <b>supérieur ou égal</b> à son prix minimum. <span class="de">größer oder gleich</span></div>
+    </div>
+    <div class="exemple"><b>Exemple : le prix est de 40 €.</b>
+      <ul>
+        <li>Acheteurs avec un maximum de 40 € ou plus : 80, 75, 70, 65, 60, 55, 50, 45, 40 → <b>9 acheteurs</b> (la demande)</li>
+        <li>Vendeurs avec un minimum de 40 € ou moins : 20, 25, 30, 35, 40 → <b>5 vendeurs</b> (l’offre)</li>
+      </ul>
+    </div>
+  </div>
+  <div class="card tabscroll"><table class="tab"><thead><tr><th>Prix</th><th class="d">Demande<small>acheteurs prêts à acheter</small></th><th class="o">Offre<small>vendeurs prêts à vendre</small></th></tr></thead><tbody><tr><td>15 €</td><td></td><td></td></tr><tr><td>20 €</td><td></td><td></td></tr><tr><td>25 €</td><td></td><td></td></tr><tr><td>30 €</td><td></td><td></td></tr><tr><td>35 €</td><td></td><td></td></tr><tr class="ex"><td>40 €</td><td>9</td><td>5</td></tr><tr><td>45 €</td><td></td><td></td></tr><tr><td>50 €</td><td></td><td></td></tr><tr><td>55 €</td><td></td><td></td></tr><tr><td>60 €</td><td></td><td></td></tr><tr><td>65 €</td><td></td><td></td></tr><tr><td>70 €</td><td></td><td></td></tr><tr><td>75 €</td><td></td><td></td></tr><tr><td>80 €</td><td></td><td></td></tr><tr><td>85 €</td><td></td><td></td></tr></tbody></table></div>
+  <div class="weiter"><button class="btn" data-go="3">Exercice 2 →</button></div>
+</section>
+
+<!-- 2 DIAGRAMME -->
+<section class="tabpanel" id="t3">
+  <div class="auftrag"><b class="nr">Aufgabe 2</b> · Zeichnet mit dem Pencil in OneNote auf das Gitter das Preis-Mengen-Diagramm. Nehmt die Werte aus eurer Tabelle (Aufgabe 1).</div>
+  <div class="card">
+    <ol class="taches">
+      <li>Pour chaque prix, dessine un point <b>bleu</b> pour la demande. Par exemple : à 40 €, 9 billets → point (9 ; 40 €). Relie les points : c’est la <b>courbe de la demande</b>. Le point d’exemple est déjà dessiné.</li>
+      <li>Pour chaque prix, dessine un point <b>rouge</b> pour l’offre. Par exemple : à 40 €, 5 billets → point (5 ; 40 €). Relie les points : c’est la <b>courbe de l’offre</b>. Le point d’exemple est déjà dessiné.</li>
+      <li>Marque d’un cercle le point où les deux courbes se croisent <span class="de">(sich schneiden)</span> et écris <b>E</b> (équilibre).</li>
+    </ol>
+  </div>
+  <div class="card"><svg viewBox="0 0 620 560" class="diag" role="img" aria-label="Diagramme vide avec deux points d’exemple" font-family="IBM Plex Sans Condensed, Arial, sans-serif"><rect x="0" y="0" width="620" height="560" fill="#ffffff"/><line x1="64" x2="590" y1="504.0" y2="504.0" stroke="#c9c2b4" stroke-width="1"/><text x="56" y="508.0" text-anchor="end" font-size="13" fill="#5d6068">0</text><line x1="64" x2="590" y1="477.7" y2="477.7" stroke="#ebe6dc" stroke-width="1"/><line x1="64" x2="590" y1="451.3" y2="451.3" stroke="#c9c2b4" stroke-width="1"/><text x="56" y="455.3" text-anchor="end" font-size="13" fill="#5d6068">10</text><line x1="64" x2="590" y1="425.0" y2="425.0" stroke="#ebe6dc" stroke-width="1"/><line x1="64" x2="590" y1="398.7" y2="398.7" stroke="#c9c2b4" stroke-width="1"/><text x="56" y="402.7" text-anchor="end" font-size="13" fill="#5d6068">20</text><line x1="64" x2="590" y1="372.3" y2="372.3" stroke="#ebe6dc" stroke-width="1"/><line x1="64" x2="590" y1="346.0" y2="346.0" stroke="#c9c2b4" stroke-width="1"/><text x="56" y="350.0" text-anchor="end" font-size="13" fill="#5d6068">30</text><line x1="64" x2="590" y1="319.7" y2="319.7" stroke="#ebe6dc" stroke-width="1"/><line x1="64" x2="590" y1="293.3" y2="293.3" stroke="#c9c2b4" stroke-width="1"/><text x="56" y="297.3" text-anchor="end" font-size="13" fill="#5d6068">40</text><line x1="64" x2="590" y1="267.0" y2="267.0" stroke="#ebe6dc" stroke-width="1"/><line x1="64" x2="590" y1="240.7" y2="240.7" stroke="#c9c2b4" stroke-width="1"/><text x="56" y="244.7" text-anchor="end" font-size="13" fill="#5d6068">50</text><line x1="64" x2="590" y1="214.3" y2="214.3" stroke="#ebe6dc" stroke-width="1"/><line x1="64" x2="590" y1="188.0" y2="188.0" stroke="#c9c2b4" stroke-width="1"/><text x="56" y="192.0" text-anchor="end" font-size="13" fill="#5d6068">60</text><line x1="64" x2="590" y1="161.7" y2="161.7" stroke="#ebe6dc" stroke-width="1"/><line x1="64" x2="590" y1="135.3" y2="135.3" stroke="#c9c2b4" stroke-width="1"/><text x="56" y="139.3" text-anchor="end" font-size="13" fill="#5d6068">70</text><line x1="64" x2="590" y1="109.0" y2="109.0" stroke="#ebe6dc" stroke-width="1"/><line x1="64" x2="590" y1="82.7" y2="82.7" stroke="#c9c2b4" stroke-width="1"/><text x="56" y="86.7" text-anchor="end" font-size="13" fill="#5d6068">80</text><line x1="64" x2="590" y1="56.3" y2="56.3" stroke="#ebe6dc" stroke-width="1"/><line x1="64" x2="590" y1="30.0" y2="30.0" stroke="#c9c2b4" stroke-width="1"/><text x="56" y="34.0" text-anchor="end" font-size="13" fill="#5d6068">90</text><line x1="64.0" x2="64.0" y1="30" y2="504" stroke="#c9c2b4" stroke-width="1"/><text x="64.0" y="522" text-anchor="middle" font-size="13" fill="#5d6068">0</text><line x1="101.6" x2="101.6" y1="30" y2="504" stroke="#c9c2b4" stroke-width="1"/><text x="101.6" y="522" text-anchor="middle" font-size="13" fill="#5d6068">1</text><line x1="139.1" x2="139.1" y1="30" y2="504" stroke="#c9c2b4" stroke-width="1"/><text x="139.1" y="522" text-anchor="middle" font-size="13" fill="#5d6068">2</text><line x1="176.7" x2="176.7" y1="30" y2="504" stroke="#c9c2b4" stroke-width="1"/><text x="176.7" y="522" text-anchor="middle" font-size="13" fill="#5d6068">3</text><line x1="214.3" x2="214.3" y1="30" y2="504" stroke="#c9c2b4" stroke-width="1"/><text x="214.3" y="522" text-anchor="middle" font-size="13" fill="#5d6068">4</text><line x1="251.9" x2="251.9" y1="30" y2="504" stroke="#c9c2b4" stroke-width="1"/><text x="251.9" y="522" text-anchor="middle" font-size="13" fill="#5d6068">5</text><line x1="289.4" x2="289.4" y1="30" y2="504" stroke="#c9c2b4" stroke-width="1"/><text x="289.4" y="522" text-anchor="middle" font-size="13" fill="#5d6068">6</text><line x1="327.0" x2="327.0" y1="30" y2="504" stroke="#c9c2b4" stroke-width="1"/><text x="327.0" y="522" text-anchor="middle" font-size="13" fill="#5d6068">7</text><line x1="364.6" x2="364.6" y1="30" y2="504" stroke="#c9c2b4" stroke-width="1"/><text x="364.6" y="522" text-anchor="middle" font-size="13" fill="#5d6068">8</text><line x1="402.1" x2="402.1" y1="30" y2="504" stroke="#c9c2b4" stroke-width="1"/><text x="402.1" y="522" text-anchor="middle" font-size="13" fill="#5d6068">9</text><line x1="439.7" x2="439.7" y1="30" y2="504" stroke="#c9c2b4" stroke-width="1"/><text x="439.7" y="522" text-anchor="middle" font-size="13" fill="#5d6068">10</text><line x1="477.3" x2="477.3" y1="30" y2="504" stroke="#c9c2b4" stroke-width="1"/><text x="477.3" y="522" text-anchor="middle" font-size="13" fill="#5d6068">11</text><line x1="514.9" x2="514.9" y1="30" y2="504" stroke="#c9c2b4" stroke-width="1"/><text x="514.9" y="522" text-anchor="middle" font-size="13" fill="#5d6068">12</text><line x1="552.4" x2="552.4" y1="30" y2="504" stroke="#c9c2b4" stroke-width="1"/><text x="552.4" y="522" text-anchor="middle" font-size="13" fill="#5d6068">13</text><line x1="590.0" x2="590.0" y1="30" y2="504" stroke="#c9c2b4" stroke-width="1"/><text x="590.0" y="522" text-anchor="middle" font-size="13" fill="#5d6068">14</text><line x1="64" x2="64" y1="20" y2="504" stroke="#1d1f24" stroke-width="2"/><line x1="64" x2="600" y1="504" y2="504" stroke="#1d1f24" stroke-width="2"/><text x="14" y="18" font-size="14" font-weight="600" fill="#1d1f24">prix (€)</text><text x="327.0" y="548" text-anchor="middle" font-size="14" font-weight="600" fill="#1d1f24">quantité de billets</text><circle cx="402.1" cy="293.3" r="6" fill="#2f6f8f"/><text x="412.1" y="285.3" font-size="14" font-weight="700" fill="#2f6f8f" paint-order="stroke" stroke="#fff" stroke-width="4">(9 ; 40 €)</text><circle cx="251.9" cy="293.3" r="6" fill="#9b3b2a"/><text x="261.9" y="285.3" font-size="14" font-weight="700" fill="#9b3b2a" paint-order="stroke" stroke="#fff" stroke-width="4">(5 ; 40 €)</text></svg></div>
+  <div class="weiter"><button class="btn" data-go="4">Exercice 3 →</button></div>
+</section>
+
+<!-- 3 LIRE -->
+<section class="tabpanel" id="t4">
+  <div class="auftrag"><b class="nr">Aufgabe 3</b> · Beantwortet die Fragen mit Hilfe eures Diagramms in ganzen Sätzen in OneNote.</div>
+  <div class="card">
+    <ol class="taches" type="a">
+      <li>Wie hoch ist der <b>Gleichgewichtspreis</b>? Wie viele Tickets werden zu diesem Preis verkauft?</li>
+      <li>Der Preis liegt bei <b>70 €</b>. Wie viele Käufer und wie viele Verkäufer gibt es? Was passiert mit dem Preis?</li>
+      <li>Der Preis liegt bei <b>30 €</b>. Wie viele Käufer und wie viele Verkäufer gibt es? Was passiert mit dem Preis?</li>
+    </ol>
+  </div>
+  <div class="card">
+    <h3>Hilfreiche Formulierungen</h3>
+    <ul class="redemittel">
+      <li>Der Gleichgewichtspreis liegt bei … €. Zu diesem Preis werden … Tickets verkauft.</li>
+      <li>Bei … € wollen … Käufer kaufen, aber … Verkäufer verkaufen.</li>
+      <li>… Verkäufer finden keinen Käufer. / … Käufer bekommen kein Ticket.</li>
+      <li>Es gibt einen Angebotsüberschuss / einen Nachfrageüberschuss.</li>
+      <li>Die Verkäufer senken ihre Preise. / Die Käufer bieten mehr Geld.</li>
+      <li>Der Preis sinkt. / Der Preis steigt.</li>
+    </ul>
+  </div>
+  <div class="weiter"><button class="btn" data-go="6">Solutions →</button></div>
+</section>
+
+<!-- SOLUTIONS -->
+<section class="tabpanel" id="t6">
+  <div class="auftrag"><b class="nr">Lösungen</b> · Eure Lehrkraft gibt euch den Code, wenn ihr die Aufgaben bearbeitet habt. Vergleicht dann eure Ergebnisse und korrigiert in einer anderen Farbe.</div>
+  <div class="codezeile"><label for="code"><b>Code :</b></label><input id="code" inputmode="numeric" maxlength="4" autocomplete="off"><button class="btn" id="codeBtn" type="button">OK</button><span id="codeMsg" class="mut" aria-live="polite"></span></div>
+  <div id="loesung"></div>
+  <div id="teil3" hidden>
+    <div class="auftrag"><b class="nr">Lösung zu Aufgabe 3</b> · Dafür gibt es einen zweiten Code.</div>
+    <div class="codezeile"><label for="code3"><b>Code :</b></label><input id="code3" inputmode="numeric" maxlength="4" autocomplete="off"><button class="btn" id="codeBtn3" type="button">OK</button><span id="codeMsg3" class="mut" aria-live="polite"></span></div>
+    <div id="loesung3"></div>
+  </div>
+</section>
+</div>
+
+<script>
+(function(){
+  function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null;}}
+  var P='prix8f_s3_';
+  function $(id){return document.getElementById(id);}
+  var tabs=[].slice.call(document.querySelectorAll('nav.steps button'));
+  function show(n){tabs.forEach(function(b){b.setAttribute('aria-selected',b.dataset.t==n?'true':'false');});
+    [].forEach.call(document.querySelectorAll('.tabpanel'),function(p){p.classList.toggle('on',p.id==='t'+n);});
+    ls(P+'tab',n); window.scrollTo(0,0);}
+  tabs.forEach(function(b){b.addEventListener('click',function(){show(b.dataset.t);});});
+  [].forEach.call(document.querySelectorAll('[data-go]'),function(b){b.addEventListener('click',function(){show(b.dataset.go);});});
+
+  var ENC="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", ENC3="d3w/dDA6KUQTAxrz/7a1/8nV15r6/6fn3p6elpuaZWk4JAPqgxN7JSNvHwkNDAUd5eqz9MHQytr8kKPj4tHbg5TXYGR1YGwZEkNUJT9paVZUCxpGuOGx9YmjhNKCm4OpqvekhJGanGx3amxJT0NDTzg1NjEXQwMd5Rj/sP7+zoyE1f395PM9ZlzT1GIyJTdGXQdXUSEwKjlADxkVFQin+/3lx83ak4Om7vj7tIWInJl8dC83Rh0PQiVNIDEpPRNWWECjw1c36sLV3Zu3o6e7uYbHmJlxZWp6AGpFVBwMZxo9JQir0AYZ4eKv7M/Ax9LS6LG2qo+CmpJlkSUwWHpUDFFEN2gwNi1EIwwT7uX/4+zdydjM5KeqpsC9jpmYnmksU2JRXlFdEXh/IzJeZlcbFba78abGipObooHrkrmyx9vI1+GKuDNoS1xDXi5sJSIuSFRTM0cn+vLF7Yvb3c6hqbb7w4mWlo0kIT47dklZXP/sMjU9FkMZEfIU6uX6/smCmI/jnrGhtCdUmp1lfitxdUZDVlZkKCo9DjoFUDe4I/n+8tGSlPbM5LemuZTMjp6SbWkzJEYdblonWik/KCik0BoS8fv3++rXw5OUovLl95iBgtOuYXFk14RqTVVOGzQpNjwGBlQaF/b1r8vSycLE2eTnt72Ww7+GZZZ4MG9ySUdMGX9nODphbkwDEr6w6an/gZuc2vrjjbGJ/9jA3BmFoDhgTERYVlFkYX57K6/PAhrt9bPzxdbJ0a6T67G+vpXMloJxKCczSUFCRPjkOS0yLkgRFgrv4vryxfGFkISbjA98ooWNhtOdYXtgdk1JRRdXLS49eDAKDB/lC7Gw2eiHy9HVt+ixurGBns/HYjJFdn9AQUFZIyaM6AI6GQMfE/L/66uMyoqdn4C5qvurL0+Cmm11M3pNRltRLh8mNTQpRysdG+ektPf61pD/yaWluPevnIKan3AtMztMdhU6AFcucmQ1XSURARThqrO0wpKL89m654OqgYqc1GKafHV7bwdfUVQraCc8fwgRARzloKv19duH8tajpq27lP+enpjbSW17f0VaVVRaZDcjPgkPA1cb+uhQB4TQxtqkk+uxsKiIzIKCbihTf3pNU0dcJTsiNDQcFAMK4er8upywx9mCsfvjt7vd1NuXlnIu";
+  function dec(code,blob){blob=blob||ENC;try{var bin=atob(blob),k=[],out=new Uint8Array(bin.length);for(var j=0;j<code.length;j++)k.push(code.charCodeAt(j));
+    for(var i=0;i<bin.length;i++)out[i]=bin.charCodeAt(i)^((k[i%k.length]+i*7)&255);
+    var t=new TextDecoder().decode(out);return t.indexOf('OK|')===0?t.slice(3):null;}catch(e){return null;}}
+  $('codeBtn').addEventListener('click',function(){var c=$('code').value.trim();if(c.length!==4){$('codeMsg').textContent='Falscher Code.';return;}
+    var h=dec(c); if(!h){$('codeMsg').textContent='Falscher Code.';return;}
+    $('loesung').innerHTML=h; $('codeMsg').textContent='✓'; $('teil3').hidden=false;});
+  $('codeBtn3').addEventListener('click',function(){var c=$('code3').value.trim();var h=c.length===4?dec(c,ENC3):null;
+    if(!h){$('codeMsg3').textContent='Falscher Code.';return;}
+    $('loesung3').innerHTML=h; $('codeMsg3').textContent='✓';});
+  $('code3').addEventListener('keydown',function(e){if(e.key==='Enter')$('codeBtn3').click();});
+  $('code').addEventListener('keydown',function(e){if(e.key==='Enter')$('codeBtn').click();});
+  var t=ls(P+'tab'); if(t&&t!=='1') show(t);
+})();
+</script>
+</body>
+</html>
