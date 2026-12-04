@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>3. Theorien IB – Lehrerseite</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@500;600&family=Kalam:wght@400;700&family=Cabin+Sketch:wght@700&display=swap">
+<style>
+:root{
+  --bg:#f4f1ea; --surface:#fffdf8; --surface-2:#f7f3ea; --ink:#1d1f24; --muted:#5d6068; --rule:#ddd6c8;
+  --accent:#4a3f8f; --accent-soft:#e6e2f4; --ok:#2f7d4f; --ok-soft:#dff0e5; --bad:#b03a2e; --bad-soft:#f7e0dc;
+  --r:#9b3b2a; --l:#2f6f8f; --i:#4c7a34;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#15161a; --surface:#1d1f25; --surface-2:#23252c; --ink:#ebe8e1; --muted:#a3a39d; --rule:#363842;
+  --accent:#a99ef0; --accent-soft:#2a2645; --ok:#6cc58f; --ok-soft:#1d3226; --bad:#ef8a7d; --bad-soft:#3a201c;
+  --r:#e08a77; --l:#7cbcdb; --i:#9bcf7c; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#15161a; --surface:#1d1f25; --surface-2:#23252c; --ink:#ebe8e1; --muted:#a3a39d; --rule:#363842;
+  --accent:#a99ef0; --accent-soft:#2a2645; --ok:#6cc58f; --ok-soft:#1d3226; --bad:#ef8a7d; --bad-soft:#3a201c;
+  --r:#e08a77; --l:#7cbcdb; --i:#9bcf7c; color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.02rem/1.6 "Source Serif 4",Georgia,serif;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3,h4{font-family:Archivo,Arial,sans-serif;line-height:1.2;text-wrap:balance}
+.wrap{max-width:62rem;margin:0 auto;padding-block:1.5rem 3rem}
+header.top{border-bottom:2px solid var(--ink);padding-bottom:1rem;margin-bottom:1.6rem}
+.kicker{display:flex;flex-wrap:wrap;gap:.3rem 1rem;font:600 .74rem/1.3 "IBM Plex Mono",monospace;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.kicker .privat{color:var(--bad)}
+h1{font-size:clamp(1.6rem,4vw,2.3rem);margin:.5rem 0 .3rem;font-weight:800}
+.unter{margin:0;color:var(--muted);font-style:italic}
+nav.inhalt{display:flex;flex-wrap:wrap;gap:.4rem;margin:1rem 0 0}
+nav.inhalt a{font:600 .85rem/1 Archivo,Arial,sans-serif;color:var(--ink);text-decoration:none;border:1px solid var(--rule);background:var(--surface);border-radius:999px;padding:.5rem .8rem}
+nav.inhalt a:hover{border-color:var(--accent)}
+section{margin:2.4rem 0}
+section>h2{font-size:1.45rem;display:flex;gap:.6rem;align-items:baseline;border-bottom:1px solid var(--rule);padding-bottom:.4rem}
+section>h2 .n{font:800 1.6rem/1 Archivo,Arial,sans-serif;color:var(--accent)}
+.hinweis{font-size:.95rem;color:var(--muted)}
+.tabwrap{overflow-x:auto;border:1px solid var(--rule);border-radius:8px;background:var(--surface)}
+table.plan{border-collapse:collapse;width:100%;min-width:42rem;font-size:.95rem}
+table.plan th{font:600 .72rem/1.2 "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);text-align:left;padding:.6rem .7rem;border-bottom:1px solid var(--rule);background:var(--surface-2)}
+table.plan td{padding:.6rem .7rem;border-bottom:1px solid var(--rule);vertical-align:top}
+table.plan td:first-child{font:600 .85rem/1.4 "IBM Plex Mono",monospace;white-space:nowrap;color:var(--accent)}
+table.plan td.ph{font-family:Archivo,Arial,sans-serif;font-weight:700;width:9.5rem}
+table.plan td.sf{font-size:.85rem;color:var(--muted);width:9rem}
+.box{border:1px solid var(--rule);border-radius:8px;background:var(--surface);padding:.9rem 1.1rem;margin:1rem 0}
+.box h3{margin:.1rem 0 .5rem;font-size:1.05rem}
+.box ul,.box ol{margin:.3rem 0;padding-left:1.2rem}
+.box li{margin:.2rem 0}
+
+/* Screenshot-Karten: bewusst immer hell */
+.karten{display:grid;gap:1.4rem}
+.kartenlabel{font:600 .72rem/1.2 "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 .35rem}
+.karte{--kb:#fffdf8;--ki:#1d1f24;--km:#5d6068;--kr:#ddd6c8;--ka:#4a3f8f;--kas:#ece9f7;
+  color-scheme:light;background:var(--kb);color:var(--ki);border:1px solid var(--kr);border-top:6px solid var(--ka);border-radius:10px;
+  padding:1.1rem 1.3rem 1.2rem;max-width:48rem;box-shadow:0 2px 10px rgba(0,0,0,.06);font-size:1.02rem}
+.karte.r{--ka:#9b3b2a;--kas:#f6e5e0}.karte.l{--ka:#2f6f8f;--kas:#e0eef5}.karte.i{--ka:#4c7a34;--kas:#e5f0dd}
+.karte .kk{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.3rem 1rem;font:600 .72rem/1.3 "IBM Plex Mono",monospace;letter-spacing:.05em;text-transform:uppercase;color:var(--ka);margin-bottom:.35rem}
+.karte h3{font:800 1.35rem/1.2 Archivo,Arial,sans-serif;margin:0 0 .6rem;color:var(--ki)}
+.karte .lf{background:var(--kas);border-radius:6px;padding:.6rem .8rem;font:700 1.05rem/1.35 Archivo,Arial,sans-serif;margin:.2rem 0 .8rem}
+.karte .lf small{display:block;font:600 .68rem/1 "IBM Plex Mono",monospace;letter-spacing:.07em;text-transform:uppercase;color:var(--ka);margin-bottom:.3rem}
+.karte ol.schritte{list-style:none;padding:0;margin:.2rem 0;display:grid;gap:.65rem}
+.karte ol.schritte>li{display:grid;grid-template-columns:1.6rem minmax(0,1fr);gap:.1rem .5rem}
+.karte .nr{font:800 1rem/1.5 Archivo,Arial,sans-serif;color:var(--ka)}
+.badges{display:flex;flex-wrap:wrap;gap:.3rem;margin-bottom:.2rem}
+.b{display:inline-block;font:600 .68rem/1 "IBM Plex Mono",monospace;padding:.28rem .42rem;border-radius:4px;border:1px solid var(--kr);background:#fff;color:var(--ki)}
+.b.sc{background:var(--ki);color:#fff;border-color:var(--ki)}
+.b.mu{border-style:dashed}
+.b.zeit{color:var(--km)}
+.b.pa{background:var(--kas);border-color:var(--ka)}
+.mk{display:inline-block;color:#1b1b1b;font:700 .76rem/1 Archivo,Arial,sans-serif;padding:.26rem .45rem;border-radius:4px;vertical-align:.08em}
+.kuerzel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.35rem .9rem;margin:.5rem 0;padding:.7rem .8rem;border:1px dashed var(--kr);border-radius:6px;background:#fffaf0}
+.kuerzel div{display:grid;grid-template-columns:2.6rem minmax(0,1fr);gap:.4rem;font-size:.93rem;line-height:1.35}
+.kuerzel b{font:800 .95rem/1.35 "IBM Plex Mono",monospace;color:var(--ka)}
+.karte .klein{font-size:.88rem;color:var(--km);font-style:italic;margin:.5rem 0 0}
+.thesen{display:grid;gap:.5rem;margin:.4rem 0}
+.thesen div{border-left:4px solid var(--ka);background:var(--kas);padding:.45rem .7rem;font:700 1rem/1.35 Archivo,Arial,sans-serif;border-radius:0 6px 6px 0}
+.ki-liste{counter-reset:k;list-style:none;padding:0;margin:.4rem 0;display:grid;gap:.35rem}
+.ki-liste li{counter-increment:k;display:grid;grid-template-columns:1.8rem minmax(0,1fr);gap:.4rem;border-bottom:1px solid var(--kr);padding:.35rem 0}
+.ki-liste li::before{content:counter(k) ".";font:700 .95rem/1.5 Archivo,Arial,sans-serif;color:var(--ka)}
+.ki-tab{width:100%;border-collapse:collapse;font-size:.9rem;margin-top:.5rem}
+.ki-tab th,.ki-tab td{border:1px solid var(--kr);padding:.35rem .5rem;text-align:left}
+.ki-tab th{font:600 .7rem/1.2 "IBM Plex Mono",monospace;text-transform:uppercase;background:#f5f2ea}
+.ki-tab td{height:2rem}
+
+/* Lehrerteil */
+.schalterzeile{display:flex;flex-wrap:wrap;gap:.3rem 1.3rem;margin:.6rem 0 1rem}
+.schalter{display:inline-flex;align-items:center;gap:.55rem;border:0;background:transparent;cursor:pointer;font:600 .9rem/1 Archivo,Arial,sans-serif;color:var(--ink);min-height:44px;padding:0}
+.schalter .bahn{width:2.6rem;height:1.45rem;border-radius:999px;background:var(--rule);position:relative;transition:background .2s;flex:none}
+.schalter .bahn::after{content:"";position:absolute;top:.16rem;left:.18rem;width:1.13rem;height:1.13rem;border-radius:50%;background:var(--surface);box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .2s}
+.schalter[aria-checked="true"] .bahn{background:var(--ok)}
+.schalter[aria-checked="true"] .bahn::after{transform:translateX(1.15rem)}
+table.loes{border-collapse:collapse;width:100%;min-width:40rem;font-size:.93rem}
+table.loes th,table.loes td{padding:.5rem .65rem;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+table.loes th{font:600 .72rem/1.2 "IBM Plex Mono",monospace;text-transform:uppercase;color:var(--muted);background:var(--surface-2)}
+.rf{font:700 .8rem/1 Archivo,Arial,sans-serif;padding:.25rem .45rem;border-radius:4px;white-space:nowrap}
+.rf.ja{background:var(--ok-soft);color:var(--ok)} .rf.nein{background:var(--bad-soft);color:var(--bad)}
+.verdeckt[hidden]{display:none!important}
+
+/* Kreidetafel */
+.kreide{--k-bg:#24392f;--k-ink:#f1efe6;--k-gelb:#f5e27d;--k-r:#f4a99a;--k-l:#a6d8f2;--k-i:#bfe8a0;--k-line:rgba(241,239,230,.5);
+  position:relative;border:14px solid #7a5434;border-radius:6px;box-shadow:inset 0 0 0 2px #5c3e25,0 6px 18px rgba(0,0,0,.25);
+  background-color:var(--k-bg);
+  background-image:radial-gradient(ellipse at 20% 15%,rgba(255,255,255,.07),transparent 55%),radial-gradient(ellipse at 80% 85%,rgba(255,255,255,.05),transparent 50%),radial-gradient(ellipse at 60% 40%,rgba(255,255,255,.035),transparent 40%);
+  color:var(--k-ink);padding:1.3rem clamp(.8rem,2.5vw,1.6rem) 1.5rem;
+  font:400 1.02rem/1.4 Kalam,"Chalkboard SE","Segoe Print","Bradley Hand","Comic Sans MS",cursive;text-shadow:0 0 1px rgba(241,239,230,.45)}
+.kreide::after{content:"";position:absolute;left:12%;right:12%;bottom:-14px;height:8px;background:#5c3e25;border-radius:2px 2px 0 0}
+.k-titel{font:700 clamp(1.2rem,2.8vw,1.7rem)/1.25 "Cabin Sketch",Chalkduster,Kalam,"Chalkboard SE",cursive;color:var(--k-gelb);text-align:center;margin:0 0 1rem;text-wrap:balance}
+.k-raster{display:grid;grid-template-columns:minmax(6.2rem,.55fr) repeat(3,minmax(0,1fr));border-top:2px solid var(--k-line)}
+.k-raster>div{padding:.5rem .6rem;border-bottom:2px solid var(--k-line);min-width:0}
+.k-raster .sp{border-left:2px solid var(--k-line)}
+.k-kopf{font:700 1.2rem/1.2 "Cabin Sketch",Chalkduster,Kalam,cursive}
+.k-kopf.r{color:var(--k-r)}.k-kopf.l{color:var(--k-l)}.k-kopf.i{color:var(--k-i)}
+.k-label{color:var(--k-gelb);font-weight:700}
+.k-label small{display:block;font-weight:400;opacity:.8;font-size:.85rem}
+.z{font-size:.82rem;opacity:.75;white-space:nowrap}
+.k-zelle .k-inhalt{display:block}
+.k-zelle .k-leer{display:block;opacity:.25;letter-spacing:.3em}
+.k-zelle .k-inhalt[hidden],.k-zelle .k-leer[hidden]{display:none!important}
+.k-inhalt.neu{animation:schreiben .9s ease-out both}
+@keyframes schreiben{from{clip-path:inset(0 100% 0 0);opacity:.3}to{clip-path:inset(0 0 0 0);opacity:1}}
+@media (prefers-reduced-motion:reduce){.k-inhalt.neu{animation:none}}
+.k-fazit{margin-top:1rem;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;text-align:center;font-size:1.1rem}
+.k-fazit .k-zelle{border:2px dashed var(--k-line);border-radius:6px;padding:.5rem}
+.k-fazit b{font-family:"Cabin Sketch",Chalkduster,Kalam,cursive}
+@media (max-width:760px){
+  .kuerzel{grid-template-columns:minmax(0,1fr)}
+  .k-raster{grid-template-columns:minmax(0,1fr)}
+  .k-raster .sp{border-left:0}
+  .k-raster .ecke,.k-raster .k-kopf{display:none}
+  .k-label{padding-top:.9rem!important;border-bottom:1px dashed var(--k-line)!important}
+  .k-zelle[data-col]::before{content:attr(data-col);display:block;font:700 1rem/1.2 "Cabin Sketch",Chalkduster,Kalam,cursive}
+  .k-zelle[data-col="Realismus"]::before{color:var(--k-r)}
+  .k-zelle[data-col="Liberalismus"]::before{color:var(--k-l)}
+  .k-zelle[data-col="Institutionalismus"]::before{color:var(--k-i)}
+  .k-fazit{grid-template-columns:minmax(0,1fr)}
+}
+footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--rule);font-size:.85rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="kicker"><span>Sozialwissenschaften · Q2 GK</span><span>IF 7 · Fokussierung Realismus &amp; Institutionalismus</span><span>Mi 2.12.2026 · 45 Min.</span><span class="privat">Lehrerseite – nicht weitergeben</span></div>
+  <h1>3. Theorien der internationalen Beziehungen</h1>
+  <p class="unter">Realismus · Liberalismus · Institutionalismus – Gruppenpuzzle mit Textbelegen</p>
+  <nav class="inhalt" aria-label="Inhalt">
+    <a href="#plan">1 Verlaufsplan</a><a href="#karten">2 Karten für OneNote</a><a href="#erwartung">3 Erwartungen</a><a href="#tafel">4 Tafelbild</a>
+  </nav>
+</header>
+
+<!-- 1 VERLAUFSPLAN -->
+<section id="plan">
+  <h2><span class="n">1</span>Verlaufsplan</h2>
+  <div class="tabwrap"><table class="plan">
+    <thead><tr><th>Zeit</th><th>Phase</th><th>Was passiert</th><th>Sozialform</th></tr></thead>
+    <tbody>
+      <tr><td>0–6</td><td class="ph">Einstieg</td><td>Leitfrage aus dem letzten Tafelbild an die Tafel. Du liest die <strong>Kernfrage aus M13 (Z. 9–15)</strong> vor: Kann die internationale Anarchie überwunden oder abgeschwächt werden? <strong>Positionslinie</strong> zu These 1 und These 2 aus M11 (Karte 1): kurz aufstellen, zwei oder drei Stimmen, <em>nicht auflösen</em>.</td><td class="sf">Plenum, mündlich</td></tr>
+      <tr><td>6–16</td><td class="ph">Expertenphase I</td><td>Rollen A/B/C (Karten 2–4): Text lesen, Stellen zu den sechs Fragen <span class="mk" style="background:#fff36b">gelb</span> markieren und das Kürzel an den Rand schreiben.</td><td class="sf">Einzelarbeit, lesen &amp; markieren in OneNote</td></tr>
+      <tr><td>16–20</td><td class="ph">Expertenphase II</td><td>Mit einer Person derselben Rolle Markierungen vergleichen. Gemeinsam <strong>drei Zitate</strong> auswählen und <span class="mk" style="background:#ef5fc0">pink</span> markieren, mit denen sie die Theorie in der Stammgruppe erklären.</td><td class="sf">Partnerarbeit, mündlich</td></tr>
+      <tr><td>20–35</td><td class="ph">Stammgruppen</td><td>Je ca. 3,5 Min. Vortrag (A → B → C), dabei die pinken Zitate mit Zeilenangabe vorlesen. Direkt nach jedem Vortrag wählt jede zuhörende Person eine Erklärung aus und liest die angegebene Zeile nach (<strong>Zeilen-Check</strong>). Letzte 4 Min.: gemeinsame Notiz in OneNote (Karte 5).</td><td class="sf">Gruppe zu dritt, mündlich, dann schriftlich</td></tr>
+      <tr><td>35–42</td><td class="ph">Zurück zur Positionslinie</td><td>Wie würden die drei Theorien die Thesen 1 und 2 beurteilen? Begründung immer mit Zeilenangabe. Erwartungen: Abschnitt 3.</td><td class="sf">Plenum, mündlich</td></tr>
+      <tr><td>42–45</td><td class="ph">Hausaufgabe</td><td>KI-Check (Karte 6). Ausblick: Zu Beginn der nächsten Stunde Sicherung im Tafelbild (Abschnitt 4), danach Besprechung des KI-Checks.</td><td class="sf">Plenum</td></tr>
+    </tbody>
+  </table></div>
+  <div class="box">
+    <h3>Organisation</h3>
+    <ul>
+      <li><strong>Stammgruppen zu dritt</strong>, eine Person pro Rolle. Bei Rest: Rolle C doppelt besetzen, ihr Text ist der kürzeste.</li>
+      <li><strong>Expertenpaare</strong> für die Phase II bilden sich aus zwei benachbarten Stammgruppen (A mit A usw.).</li>
+      <li>Nicht genutzt aus dem Buch: Aufgabe 1 / M12 (Rosert, Ukraine) – gut für die spätere Anwendung im Fallbeispiel. Aufgabe 3 (KI-Fragen) ersetzt der KI-Check.</li>
+      <li>Wenn die Zeit knapp wird: Phase „Zurück zur Positionslinie“ an den Anfang der nächsten Stunde verschieben.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 2 KARTEN -->
+<section id="karten">
+  <h2><span class="n">2</span>Karten für OneNote</h2>
+  <p class="hinweis">Die Karten sind bewusst immer hell gestaltet – auch im Dunkelmodus –, damit die Screenshots in OneNote einheitlich aussehen. Jede Karte einzeln abfotografieren.</p>
+  <div class="karten">
+
+    <div>
+      <p class="kartenlabel">Karte 1 · Einstieg</p>
+      <div class="karte">
+        <div class="kk"><span>3. Theorien der internationalen Beziehungen</span><span>Einstieg · M11, M13</span></div>
+        <h3>Frieden ohne Schiedsrichter?</h3>
+        <div class="lf"><small>Leitfrage</small>Wie können Staaten in einer Welt ohne übergeordnete Instanz – in der Anarchie – Frieden sichern?</div>
+        <div class="badges"><span class="b">im Plenum</span><span class="b mu">mündlich</span><span class="b zeit">5 Min.</span></div>
+        <p style="margin:.2rem 0 .4rem"><strong>Positionslinie:</strong> Stell dich zu jeder These auf – von „stimme voll zu“ bis „stimme gar nicht zu“. Begründe deine Position in einem Satz.</p>
+        <div class="thesen">
+          <div>These 1: „Demokratische Staaten führen keine Kriege gegeneinander.“</div>
+          <div>These 2: „Aufrüstung schafft internationale Stabilität, nicht Unsicherheit.“</div>
+        </div>
+        <p class="klein">Am Ende der Stunde kommen wir auf die Thesen zurück – dann mit den Theorien.</p>
+      </div>
+    </div>
+
+    <div>
+      <p class="kartenlabel">Karte 2 · Rolle A</p>
+      <div class="karte r">
+        <div class="kk"><span>Gruppenpuzzle · Rolle A</span><span>Text 1 · Realismus</span></div>
+        <h3>A · Unsicherheit und Macht: der Realismus</h3>
+        <ol class="schritte">
+          <li><span class="nr">1</span><div><div class="badges"><span class="b">Einzelarbeit</span><span class="b">lesen &amp; markieren in OneNote</span><span class="b zeit">10 Min.</span></div>Lies Text 1, <strong>Z. 1–67</strong> gründlich (Z. 68–90 nur überfliegen). Markiere <span class="mk" style="background:#fff36b">gelb</span> alle Stellen, die eine der sechs Fragen beantworten, und schreib das Kürzel mit dem Pencil an den Rand.</div></li>
+          <li><span class="nr">2</span><div><div class="badges"><span class="b pa">Partnerarbeit</span><span class="b mu">mündlich</span><span class="b zeit">4 Min.</span></div>Vergleiche mit einer zweiten Person der Rolle A. Wählt gemeinsam <strong>drei Zitate</strong> aus, mit denen du den Realismus erklärst, und markiere sie <span class="mk" style="background:#ef5fc0">pink</span>.</div></li>
+        </ol>
+        <div class="kuerzel">
+          <div><b>AK</b><span><strong>Akteure:</strong> Wer handelt in der internationalen Politik?</span></div>
+          <div><b>ST</b><span><strong>Staaten:</strong> Wie handeln Staaten – was wollen sie?</span></div>
+          <div><b>AN</b><span><strong>Anarchie:</strong> Was folgt daraus, dass es keine übergeordnete Instanz gibt?</span></div>
+          <div><b>MA</b><span><strong>Macht:</strong> Welche Rolle spielt (militärische) Macht?</span></div>
+          <div><b>KO</b><span><strong>Kooperation:</strong> Ist Zusammenarbeit möglich – unter welchen Bedingungen?</span></div>
+          <div><b>FR</b><span><strong>Frieden:</strong> Wodurch entsteht Frieden oder Stabilität?</span></div>
+        </div>
+        <p class="klein">Nicht jeder Text äußert sich zu jeder Frage gleich ausführlich – auch das ist ein Ergebnis, das du in der Stammgruppe nennen kannst.</p>
+      </div>
+    </div>
+
+    <div>
+      <p class="kartenlabel">Karte 3 · Rolle B</p>
+      <div class="karte l">
+        <div class="kk"><span>Gruppenpuzzle · Rolle B</span><span>Text 2 · Liberalismus</span></div>
+        <h3>B · Staat und Gesellschaft: der Liberalismus</h3>
+        <ol class="schritte">
+          <li><span class="nr">1</span><div><div class="badges"><span class="b">Einzelarbeit</span><span class="b">lesen &amp; markieren in OneNote</span><span class="b zeit">10 Min.</span></div>Lies Text 2 (<strong>Z. 1–83</strong>). Markiere <span class="mk" style="background:#fff36b">gelb</span> alle Stellen, die eine der sechs Fragen beantworten, und schreib das Kürzel mit dem Pencil an den Rand.</div></li>
+          <li><span class="nr">2</span><div><div class="badges"><span class="b pa">Partnerarbeit</span><span class="b mu">mündlich</span><span class="b zeit">4 Min.</span></div>Vergleiche mit einer zweiten Person der Rolle B. Wählt gemeinsam <strong>drei Zitate</strong> aus, mit denen du den Liberalismus erklärst, und markiere sie <span class="mk" style="background:#ef5fc0">pink</span>.</div></li>
+        </ol>
+        <div class="kuerzel">
+          <div><b>AK</b><span><strong>Akteure:</strong> Wer handelt in der internationalen Politik?</span></div>
+          <div><b>ST</b><span><strong>Staaten:</strong> Wie handeln Staaten – was wollen sie?</span></div>
+          <div><b>AN</b><span><strong>Anarchie:</strong> Was folgt daraus, dass es keine übergeordnete Instanz gibt?</span></div>
+          <div><b>MA</b><span><strong>Macht:</strong> Welche Rolle spielt (militärische) Macht?</span></div>
+          <div><b>KO</b><span><strong>Kooperation:</strong> Ist Zusammenarbeit möglich – unter welchen Bedingungen?</span></div>
+          <div><b>FR</b><span><strong>Frieden:</strong> Wodurch entsteht Frieden oder Stabilität?</span></div>
+        </div>
+        <p class="klein">Nicht jeder Text äußert sich zu jeder Frage gleich ausführlich – auch das ist ein Ergebnis, das du in der Stammgruppe nennen kannst.</p>
+      </div>
+    </div>
+
+    <div>
+      <p class="kartenlabel">Karte 4 · Rolle C</p>
+      <div class="karte i">
+        <div class="kk"><span>Gruppenpuzzle · Rolle C</span><span>Text 3 · Institutionalismus</span></div>
+        <h3>C · Interdependenz und Regime: der Institutionalismus</h3>
+        <ol class="schritte">
+          <li><span class="nr">1</span><div><div class="badges"><span class="b">Einzelarbeit</span><span class="b">lesen &amp; markieren in OneNote</span><span class="b zeit">10 Min.</span></div>Lies Text 3 (<strong>Z. 1–48</strong>) und den Kasten „Wert militärischer Macht schwindet“. Markiere <span class="mk" style="background:#fff36b">gelb</span> alle Stellen, die eine der sechs Fragen beantworten, und schreib das Kürzel mit dem Pencil an den Rand.</div></li>
+          <li><span class="nr">2</span><div><div class="badges"><span class="b pa">Partnerarbeit</span><span class="b mu">mündlich</span><span class="b zeit">4 Min.</span></div>Vergleiche mit einer zweiten Person der Rolle C. Wählt gemeinsam <strong>drei Zitate</strong> aus, mit denen du den Institutionalismus erklärst, und markiere sie <span class="mk" style="background:#ef5fc0">pink</span>.</div></li>
+        </ol>
+        <div class="kuerzel">
+          <div><b>AK</b><span><strong>Akteure:</strong> Wer handelt in der internationalen Politik?</span></div>
+          <div><b>ST</b><span><strong>Staaten:</strong> Wie handeln Staaten – was wollen sie?</span></div>
+          <div><b>AN</b><span><strong>Anarchie:</strong> Was folgt daraus, dass es keine übergeordnete Instanz gibt?</span></div>
+          <div><b>MA</b><span><strong>Macht:</strong> Welche Rolle spielt (militärische) Macht?</span></div>
+          <div><b>KO</b><span><strong>Kooperation:</strong> Ist Zusammenarbeit möglich – unter welchen Bedingungen?</span></div>
+          <div><b>FR</b><span><strong>Frieden:</strong> Wodurch entsteht Frieden oder Stabilität?</span></div>
+        </div>
+        <p class="klein">Tipp: Der Institutionalismus grenzt sich ausdrücklich vom Realismus ab (Z. 1–9). Achte darauf, worin er ihm zustimmt und worin nicht.</p>
+      </div>
+    </div>
+
+    <div>
+      <p class="kartenlabel">Karte 5 · Stammgruppe</p>
+      <div class="karte">
+        <div class="kk"><span>Gruppenpuzzle · Stammgruppe</span><span>Texte 1–3</span></div>
+        <h3>Drei Theorien – drei Antworten</h3>
+        <ol class="schritte">
+          <li><span class="nr">1</span><div><div class="badges"><span class="b pa">Gruppe zu dritt</span><span class="b mu">mündlich</span><span class="b zeit">je ca. 3,5 Min.</span></div>Stellt euch nacheinander eure Theorie vor (A → B → C). Lies dabei deine <strong>drei pinken Zitate mit Zeilenangabe</strong> vor und erkläre sie in eigenen Worten.</div></li>
+          <li><span class="nr">2</span><div><div class="badges"><span class="b pa">Zuhörende</span><span class="b mu">mündlich</span><span class="b zeit">direkt nach jedem Vortrag</span></div><strong>Zeilen-Check:</strong> Wähle eine Erklärung des Experten aus und lies die angegebene Zeile im Text nach. Gib eine kurze Rückmeldung: Passt die Erklärung zur Textstelle – oder fehlt etwas? Jede zuhörende Person prüft nur eine Stelle.</div></li>
+          <li><span class="nr">3</span><div><div class="badges"><span class="b pa">Gruppe zu dritt</span><span class="b sc">schriftlich in OneNote</span><span class="b zeit">4 Min.</span></div>Haltet gemeinsam fest: <strong>Wie beantwortet jede Theorie die Leitfrage?</strong> Je ein Satz mit einer Zeilenangabe.</div></li>
+        </ol>
+        <div class="lf" style="margin-top:.8rem"><small>Leitfrage</small>Wie können Staaten in einer Welt ohne übergeordnete Instanz – in der Anarchie – Frieden sichern?</div>
+      </div>
+    </div>
+
+    <div>
+      <p class="kartenlabel">Karte 6 · Hausaufgabe</p>
+      <div class="karte">
+        <div class="kk"><span>Hausaufgabe</span><span>Texte 1–3</span></div>
+        <h3>KI-Check: Stimmt diese Zusammenfassung?</h3>
+        <p style="margin:.1rem 0 .5rem">Ein KI-Tool hat die drei Theorien zusammengefasst. Die Sätze klingen plausibel – aber stimmen sie mit unseren Texten überein? Entscheide bei jedem Satz <strong>richtig oder falsch</strong>, belege mit der <strong>Zeile</strong> und korrigiere falsche Sätze.</p>
+        <div class="badges"><span class="b">Einzelarbeit</span><span class="b sc">schriftlich in OneNote</span></div>
+        <ol class="ki-liste" id="kiListe"></ol>
+        <table class="ki-tab" aria-label="Vorlage">
+          <thead><tr><th style="width:3rem">Nr.</th><th style="width:7rem">r / f</th><th style="width:7rem">Text, Zeile</th><th>Korrektur (falls falsch)</th></tr></thead>
+          <tbody><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 ERWARTUNGEN -->
+<section id="erwartung">
+  <h2><span class="n">3</span>Erwartungen für dich</h2>
+  <div class="box">
+    <h3>Positionslinie: Wie würden die Theorien urteilen?</h3>
+    <div class="tabwrap" style="border:0"><table class="loes">
+      <thead><tr><th></th><th>These 1: Demokratien führen keine Kriege gegeneinander</th><th>These 2: Aufrüstung schafft Stabilität</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Realismus</strong></td><td>Eher nein: Der Staatstyp spielt keine Rolle, alle Staaten sind „einheitliche, zweckrationale und egoistische Akteure“ (Z. 9–11) in der Anarchie.</td><td>Ambivalent: Das Machtgleichgewicht bremst offensive Staaten (Z. 53–56). Aber das Sicherheitsdilemma führt selbst unter defensiven Staaten zu Rüstungswettläufen und Kriegen (Z. 33–45).</td></tr>
+        <tr><td><strong>Liberalismus</strong></td><td>Ja: Demokratien nehmen sich „gegenseitig als friedlich, transparent, kompromissbereit und regeltreu wahr“ (Z. 63–67); die liberale Demokratie ist der „Generalschlüssel“ (Z. 73–75).</td><td>Eher nein: Entscheidend sind die inneren Strukturen, nicht die Rüstung (Z. 76–83). Gegenüber Nicht-Demokratien besteht allerdings Misstrauen (Z. 67–72).</td></tr>
+        <tr><td><strong>Institutionalismus</strong></td><td>Keine direkte Aussage. Frieden entsteht durch Interdependenz und Regime – unabhängig vom Staatstyp (Z. 44–48).</td><td>Nein: Der Wert militärischer Macht schwindet (Kasten, Z. 1–3, 10–16). Stabilität schaffen Regime, die Vertrauen herstellen (Z. 31–44).</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="box">
+    <h3>Wo finden sich die sechs Fragen in den Texten?</h3>
+    <p style="margin:.2rem 0">Zu allen sechs Kürzeln gibt es in jedem Text Stellen – aber unterschiedlich ausführlich. Zwei Lücken sind selbst ein gutes Gesprächsthema:</p>
+    <ul>
+      <li><strong>Text 3, AK:</strong> Der Institutionalismus nennt keine anderen Akteure als Staaten. Neu sind nicht die Akteure, sondern die <em>Regime</em> als zwischenstaatliche Regelwerke (Z. 26–30).</li>
+      <li><strong>Text 2, MA:</strong> Der Liberalismus sagt kaum etwas über militärische Macht – nur, dass bestimmte Staaten „nichtmilitärische außenpolitische Ziele“ verfolgen (Z. 25–30). Schon das zeigt den anderen Blickwinkel.</li>
+      <li><strong>Gemeinsamkeit Realismus–Institutionalismus:</strong> Auch der Institutionalismus geht davon aus, dass Staaten um ihre Sicherheit fürchten und Angst haben, betrogen zu werden (Text 3, Z. 21–26; vgl. Text 1, Z. 45–52). Er zieht daraus aber eine andere Konsequenz.</li>
+    </ul>
+  </div>
+
+  <div class="box">
+    <h3>KI-Check: Lösung</h3>
+    <div class="schalterzeile"><button class="schalter" type="button" role="switch" aria-checked="false" id="kiSchalter"><span class="bahn" aria-hidden="true"></span><span>Lösung zeigen</span></button></div>
+    <div class="tabwrap verdeckt" id="kiLoesung" hidden style="border:0"><table class="loes">
+      <thead><tr><th>Nr.</th><th>Aussage</th><th>r/f</th><th>Beleg und Korrektur</th></tr></thead>
+      <tbody id="kiLoesBody"></tbody>
+    </table></div>
+    <p class="hinweis" style="margin-top:.6rem">Die Reihenfolge auf Karte 6 wird bei jedem Laden der Seite neu gemischt; die Nummern in der Lösung passen immer zur gerade angezeigten Karte.</p>
+  </div>
+</section>
+
+<!-- 4 TAFELBILD -->
+<section id="tafel">
+  <h2><span class="n">4</span>Tafelbild für die Sicherung</h2>
+  <p class="hinweis">Für den Beginn der nächsten Stunde. Erst die Schülerinnen und Schüler ihre Zitate nennen lassen, dann die Spalte aufdecken. Realismus und Institutionalismus ausführlich, Liberalismus knapp – entsprechend der Fokussierung für den Grundkurs.</p>
+  <div class="schalterzeile" id="tafelSteuer"></div>
+
+  <div class="kreide" id="kreide">
+    <p class="k-titel">Frieden ohne Schiedsrichter – wie können Staaten in der Anarchie Frieden sichern?</p>
+    <div class="k-raster">
+      <div class="ecke"></div>
+      <div class="k-kopf r sp">Realismus</div>
+      <div class="k-kopf l sp">Liberalismus</div>
+      <div class="k-kopf i sp">Institutionalismus</div>
+
+      <div class="k-label">Akteure<small>AK</small></div>
+      <div class="k-zelle sp" data-col="Realismus" data-teil="r"><span class="k-inhalt">nur Staaten – „die einzig relevanten Akteure“ <span class="z">(Z. 7–9)</span></span></div>
+      <div class="k-zelle sp" data-col="Liberalismus" data-teil="l"><span class="k-inhalt">Gesellschaft: viele innerstaatliche Akteure; Staat = „Handlungsorgan der Gesellschaft“ <span class="z">(Z. 7–13)</span></span></div>
+      <div class="k-zelle sp" data-col="Institutionalismus" data-teil="i"><span class="k-inhalt">Staaten – eingebunden in internationale Regime <span class="z">(Z. 26–30)</span></span></div>
+
+      <div class="k-label">Staaten<small>ST</small></div>
+      <div class="k-zelle sp" data-col="Realismus" data-teil="r"><span class="k-inhalt">„einheitliche, zweckrationale und egoistische Akteure“ <span class="z">(Z. 9–11)</span></span></div>
+      <div class="k-zelle sp" data-col="Liberalismus" data-teil="l"><span class="k-inhalt">übertragen ihren inneren „Politikstil“ nach außen; Demokratie ≠ Diktatur <span class="z">(Z. 21–25, 35–38)</span></span></div>
+      <div class="k-zelle sp" data-col="Institutionalismus" data-teil="i"><span class="k-inhalt">wollen Sicherheit, fürchten, betrogen zu werden <span class="z">(Z. 21–26)</span></span></div>
+
+      <div class="k-label">Anarchie<small>AN</small></div>
+      <div class="k-zelle sp" data-col="Realismus" data-teil="r"><span class="k-inhalt">„fundamentale Unsicherheit“ → Überleben sichern <span class="z">(Z. 14–18)</span></span></div>
+      <div class="k-zelle sp" data-col="Liberalismus" data-teil="l"><span class="k-inhalt">nicht die Anarchie „an sich“ ist das Problem <span class="z">(Z. 79–83)</span></span></div>
+      <div class="k-zelle sp" data-col="Institutionalismus" data-teil="i"><span class="k-inhalt">wird nicht überwunden, aber „zivilisiert“ <span class="z">(Z. 5–9)</span></span></div>
+
+      <div class="k-label">Macht<small>MA</small></div>
+      <div class="k-zelle sp" data-col="Realismus" data-teil="r"><span class="k-inhalt">v. a. militärisch, „immer relativ“ → Machtkonkurrenz, Sicherheitsdilemma <span class="z">(Z. 18–45)</span></span></div>
+      <div class="k-zelle sp" data-col="Liberalismus" data-teil="l"><span class="k-inhalt">kaum Thema – Demokratien verfolgen „nichtmilitärische“ Ziele <span class="z">(Z. 25–30)</span></span></div>
+      <div class="k-zelle sp" data-col="Institutionalismus" data-teil="i"><span class="k-inhalt">Wert militärischer Macht „schwindet“ <span class="z">(Kasten, Z. 1–16)</span></span></div>
+
+      <div class="k-label">Kooperation<small>KO</small></div>
+      <div class="k-zelle sp" data-col="Realismus" data-teil="r"><span class="k-inhalt">„nur zögerlich“ – Angst vor Betrug und relativen Verlusten <span class="z">(Z. 45–52)</span></span></div>
+      <div class="k-zelle sp" data-col="Liberalismus" data-teil="l"><span class="k-inhalt">leicht zwischen Staaten mit regelgeleitetem Politikstil <span class="z">(Z. 30–34)</span></span></div>
+      <div class="k-zelle sp" data-col="Institutionalismus" data-teil="i"><span class="k-inhalt">Interdependenz → Bedarf; Regime schaffen Vertrauen <span class="z">(Z. 10–21, 31–44)</span></span></div>
+
+      <div class="k-label">Frieden durch …<small>FR</small></div>
+      <div class="k-zelle sp" data-col="Realismus" data-teil="r"><span class="k-inhalt">Machtgleichgewicht, Bündnisse; Hegemonie nur vorübergehend <span class="z">(Z. 53–67, 76–84)</span></span></div>
+      <div class="k-zelle sp" data-col="Liberalismus" data-teil="l"><span class="k-inhalt">liberale Demokratie als „Generalschlüssel“ <span class="z">(Z. 73–75)</span></span></div>
+      <div class="k-zelle sp" data-col="Institutionalismus" data-teil="i"><span class="k-inhalt">Interdependenz + Regime = „stabiles Fundament“, auch ohne Hegemon <span class="z">(Z. 44–48)</span></span></div>
+    </div>
+    <div class="k-fazit">
+      <div class="k-zelle" data-teil="f"><span class="k-inhalt"><b style="color:var(--k-r)">Realismus</b><br>Frieden durch <u>Macht</u></span></div>
+      <div class="k-zelle" data-teil="f"><span class="k-inhalt"><b style="color:var(--k-l)">Liberalismus</b><br>Frieden durch <u>Demokratie</u></span></div>
+      <div class="k-zelle" data-teil="f"><span class="k-inhalt"><b style="color:var(--k-i)">Institutionalismus</b><br>Frieden durch <u>Regeln &amp; Verflechtung</u></span></div>
+    </div>
+  </div>
+</section>
+
+<footer>Grundlage: Schulbuch Kap. 14.3, M11, M13 (Schimmelfennig 2020, Texte 1–3 und Kasten) · Vorgaben Zentralabitur 2027 SW, Grundkurs IF 7: Fokussierung „Realismus und Institutionalismus“ · Zeilenangaben nach den Screenshots – bitte vor dem Einsatz kurz prüfen.</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  function $(id){ return document.getElementById(id); }
+  function el(t,c,h){ var n=document.createElement(t); if(c) n.className=c; if(h!=null) n.innerHTML=h; return n; }
+  function mischen(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var x=a[i]; a[i]=a[j]; a[j]=x; } return a; }
+
+  /* KI-Check */
+  var KI = [
+    ["Rüstungswettläufe entstehen laut Realismus vor allem durch aggressive, offensive Staaten.", false, "Text 1, Z. 33–45: Durch das Sicherheitsdilemma entstehen Rüstungswettläufe „selbst unter defensiven Staaten“."],
+    ["Macht ist für den Realismus immer relativ – entscheidend ist der Vergleich mit anderen Staaten.", true, "Text 1, Z. 23–27."],
+    ["Ein Hegemon garantiert aus realistischer Sicht dauerhaft Frieden.", false, "Text 1, Z. 82–84: Hegemonie ist wegen des Gleichgewichtsmechanismus „immer nur ein vorübergehender Zustand“."],
+    ["Multipolare Systeme mit mehreren Großmächten sind laut Realismus besonders stabil.", false, "Text 1, Z. 84–88: Sie sind „instabil und unübersichtlich“, mit häufigen Bündniswechseln und Kriegen."],
+    ["Für den Liberalismus ist die internationale Anarchie die Hauptursache der Probleme internationaler Politik.", false, "Text 2, Z. 79–83: Nicht die Anarchie an sich, sondern welche Staaten und Gesellschaften aufeinandertreffen, ist entscheidend."],
+    ["Demokratien nehmen sich laut Liberalismus gegenseitig als friedlich und regeltreu wahr.", true, "Text 2, Z. 63–67."],
+    ["Nach dem Institutionalismus überwinden internationale Regime die Anarchie.", false, "Text 3, Z. 5–7: Sie überwinden sie nicht, sondern „zivilisieren“ sie."],
+    ["Interdependenz erhöht laut Institutionalismus den Bedarf an internationaler Kooperation.", true, "Text 3, Z. 19–21."],
+    ["Internationale Regime funktionieren nur, wenn eine Großmacht ihre Einhaltung erzwingt.", false, "Text 3, Z. 44–47: Stabiles Fundament „auch in Abwesenheit von staatlicher oder hegemonialer Regeldurchsetzung“."],
+    ["Konventionelle militärische Mittel helfen laut Institutionalismus kaum beim Klimaschutz.", true, "Kasten, Z. 13–16."]
+  ];
+  var reihe = mischen(KI);
+  reihe.forEach(function(k, i){
+    $("kiListe").appendChild(el("li","",k[0]));
+    var tr = document.createElement("tr");
+    tr.innerHTML = "<td>"+(i+1)+"</td><td>"+k[0]+"</td><td><span class='rf "+(k[1]?"ja":"nein")+"'>"+(k[1]?"richtig":"falsch")+"</span></td><td>"+k[2]+"</td>";
+    $("kiLoesBody").appendChild(tr);
+  });
+  $("kiSchalter").addEventListener("click", function(){
+    var an = this.getAttribute("aria-checked") !== "true";
+    this.setAttribute("aria-checked", an ? "true" : "false");
+    $("kiLoesung").hidden = !an;
+  });
+
+  /* Tafelbild */
+  var TEILE = [["r","Realismus"],["l","Liberalismus"],["i","Institutionalismus"],["f","Fazit"]];
+  var an = [], zuletzt = null;
+  function render(){
+    var st = $("tafelSteuer"); st.innerHTML = "";
+    TEILE.forEach(function(t){
+      var on = an.indexOf(t[0]) > -1;
+      var b = el("button","schalter",'<span class="bahn" aria-hidden="true"></span><span>'+t[1]+'</span>');
+      b.type = "button"; b.setAttribute("role","switch"); b.setAttribute("aria-checked", on ? "true" : "false");
+      b.addEventListener("click", function(){
+        var k = an.indexOf(t[0]);
+        if (k > -1) { an.splice(k,1); zuletzt = null; } else { an.push(t[0]); zuletzt = t[0]; }
+        render();
+      });
+      st.appendChild(b);
+    });
+    document.querySelectorAll("#kreide .k-zelle").forEach(function(z){
+      var teil = z.getAttribute("data-teil"), on = an.indexOf(teil) > -1;
+      var inh = z.querySelector(".k-inhalt"), leer = z.querySelector(".k-leer");
+      if (!leer) { leer = el("span","k-leer","· · ·"); leer.setAttribute("aria-hidden","true"); z.appendChild(leer); }
+      inh.hidden = !on; leer.hidden = on;
+      inh.classList.toggle("neu", on && teil === zuletzt);
+    });
+  }
+  render();
+})();
+</script>
+</body>
+</html>
