@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>4. UN und Theorien – Lehrerseite</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@500;600&family=Fredericka+the+Great&family=Schoolbell&display=swap">
+<style>
+:root{
+  --bg:#f5f2ef; --surface:#fffdfb; --surface-2:#f8f3f2; --ink:#1f1d22; --muted:#5f5a62; --rule:#e1d8d9;
+  --accent:#9c2a6b; --accent-soft:#f5e4ee; --un:#3b82c4; --un-soft:#e3eef9;
+  --ok:#2f7d4f; --ok-soft:#dff0e5;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#151317; --surface:#1e1b20; --surface-2:#252128; --ink:#ece7ea; --muted:#a69ea6; --rule:#3a333b;
+  --accent:#e58fbd; --accent-soft:#3a2131; --un:#7fb4e8; --un-soft:#1b2a3a; --ok:#6cc58f; --ok-soft:#1d3226; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#151317; --surface:#1e1b20; --surface-2:#252128; --ink:#ece7ea; --muted:#a69ea6; --rule:#3a333b;
+  --accent:#e58fbd; --accent-soft:#3a2131; --un:#7fb4e8; --un-soft:#1b2a3a; --ok:#6cc58f; --ok-soft:#1d3226; color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.02rem/1.6 "Source Serif 4",Georgia,serif;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3,h4{font-family:Archivo,Arial,sans-serif;line-height:1.2;text-wrap:balance}
+.wrap{max-width:62rem;margin:0 auto;padding-block:1.5rem 3rem}
+header.top{border-bottom:2px solid var(--ink);padding-bottom:1rem;margin-bottom:1.6rem}
+.kicker{display:flex;flex-wrap:wrap;gap:.3rem 1rem;font:600 .74rem/1.3 "IBM Plex Mono",monospace;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.kicker .privat{color:var(--accent)}
+h1{font-size:clamp(1.6rem,4vw,2.3rem);margin:.5rem 0 .3rem;font-weight:800}
+.unter{margin:0;color:var(--muted);font-style:italic}
+nav.inhalt{display:flex;flex-wrap:wrap;gap:.4rem;margin:1rem 0 0}
+nav.inhalt a{font:600 .85rem/1 Archivo,Arial,sans-serif;color:var(--ink);text-decoration:none;border:1px solid var(--rule);background:var(--surface);border-radius:999px;padding:.5rem .8rem}
+nav.inhalt a:hover{border-color:var(--accent)}
+section{margin:2.4rem 0}
+section>h2{font-size:1.45rem;display:flex;gap:.6rem;align-items:baseline;border-bottom:1px solid var(--rule);padding-bottom:.4rem}
+section>h2 .n{font:800 1.6rem/1 Archivo,Arial,sans-serif;color:var(--accent)}
+.hinweis{font-size:.95rem;color:var(--muted)}
+.tabwrap{overflow-x:auto;border:1px solid var(--rule);border-radius:8px;background:var(--surface)}
+table.plan{border-collapse:collapse;width:100%;min-width:42rem;font-size:.95rem}
+table.plan th{font:600 .72rem/1.2 "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);text-align:left;padding:.6rem .7rem;border-bottom:1px solid var(--rule);background:var(--surface-2)}
+table.plan td{padding:.6rem .7rem;border-bottom:1px solid var(--rule);vertical-align:top}
+table.plan td:first-child{font:600 .85rem/1.4 "IBM Plex Mono",monospace;white-space:nowrap;color:var(--accent)}
+table.plan td.ph{font-family:Archivo,Arial,sans-serif;font-weight:700;width:9.5rem}
+table.plan td.sf{font-size:.85rem;color:var(--muted);width:9rem}
+table.plan tr.teil td{background:var(--accent-soft);font:700 .85rem/1.3 Archivo,Arial,sans-serif;color:var(--ink)}
+.box{border:1px solid var(--rule);border-radius:8px;background:var(--surface);padding:.9rem 1.1rem;margin:1rem 0}
+.box h3{margin:.1rem 0 .5rem;font-size:1.05rem}
+.box ul,.box ol{margin:.3rem 0;padding-left:1.2rem}
+.box li{margin:.2rem 0}
+.box.abi{border-left:5px solid var(--un)}
+.tag{display:inline-block;font:600 .7rem/1 "IBM Plex Mono",monospace;padding:.25rem .4rem;border-radius:4px;background:var(--un-soft);color:var(--ink);margin-right:.3rem}
+
+/* Karten – bewusst immer hell */
+.karten{display:grid;gap:1.4rem}
+.kartenlabel{font:600 .72rem/1.2 "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 .35rem}
+.karte{--kb:#fffdfb;--ki:#1f1d22;--km:#5f5a62;--kr:#e1d8d9;--ka:#9c2a6b;--kas:#f7e8f0;--kun:#3b82c4;--kuns:#e6f0fa;
+  color-scheme:light;background:var(--kb);color:var(--ki);border:1px solid var(--kr);border-top:6px solid var(--ka);border-radius:10px;
+  padding:1.1rem 1.3rem 1.2rem;max-width:48rem;box-shadow:0 2px 10px rgba(0,0,0,.06);font-size:1.02rem}
+.karte.blau{--ka:#3b82c4;--kas:#e6f0fa}
+.karte .kk{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.3rem 1rem;font:600 .72rem/1.3 "IBM Plex Mono",monospace;letter-spacing:.05em;text-transform:uppercase;color:var(--ka);margin-bottom:.35rem}
+.karte h3{font:800 1.35rem/1.2 Archivo,Arial,sans-serif;margin:0 0 .6rem;color:var(--ki)}
+.karte .lf{background:var(--kas);border-radius:6px;padding:.6rem .8rem;font:700 1.05rem/1.35 Archivo,Arial,sans-serif;margin:.2rem 0 .8rem}
+.karte .lf small{display:block;font:600 .68rem/1 "IBM Plex Mono",monospace;letter-spacing:.07em;text-transform:uppercase;color:var(--ka);margin-bottom:.3rem}
+.karte ol.schritte{list-style:none;padding:0;margin:.2rem 0;display:grid;gap:.7rem}
+.karte ol.schritte>li{display:grid;grid-template-columns:1.6rem minmax(0,1fr);gap:.1rem .5rem}
+.karte .nr{font:800 1rem/1.5 Archivo,Arial,sans-serif;color:var(--ka)}
+.karte ul.fragen{margin:.3rem 0 0;padding-left:1.15rem}
+.karte ul.fragen li{margin:.15rem 0}
+.badges{display:flex;flex-wrap:wrap;gap:.3rem;margin-bottom:.2rem}
+.b{display:inline-block;font:600 .68rem/1 "IBM Plex Mono",monospace;padding:.28rem .42rem;border-radius:4px;border:1px solid var(--kr);background:#fff;color:var(--ki)}
+.b.sc{background:var(--ki);color:#fff;border-color:var(--ki)}
+.b.mu{border-style:dashed}
+.b.zeit{color:var(--km)}
+.b.pa{background:var(--kas);border-color:var(--ka)}
+.b.buch{background:var(--kuns);border-color:var(--kun)}
+.mk{display:inline-block;color:#1b1b1b;font:700 .76rem/1 Archivo,Arial,sans-serif;padding:.26rem .45rem;border-radius:4px;vertical-align:.08em}
+.brillen{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;margin:.6rem 0}
+.brillen div{border:1px solid var(--kr);border-radius:6px;padding:.5rem .6rem;font-size:.92rem;line-height:1.4;background:#fffaf6}
+.brillen b{display:block;font:800 .95rem/1.3 Archivo,Arial,sans-serif;color:var(--ka);margin-bottom:.15rem}
+.karte .klein{font-size:.88rem;color:var(--km);font-style:italic;margin:.6rem 0 0}
+.satz{border-left:4px solid var(--ka);background:var(--kas);padding:.5rem .75rem;border-radius:0 6px 6px 0;font-size:.98rem;margin:.5rem 0}
+
+/* Lehrerteil */
+.schalterzeile{display:flex;flex-wrap:wrap;gap:.3rem 1.3rem;margin:.6rem 0 1rem}
+.schalter{display:inline-flex;align-items:center;gap:.55rem;border:0;background:transparent;cursor:pointer;font:600 .9rem/1 Archivo,Arial,sans-serif;color:var(--ink);min-height:44px;padding:0}
+.schalter .bahn{width:2.6rem;height:1.45rem;border-radius:999px;background:var(--rule);position:relative;transition:background .2s;flex:none}
+.schalter .bahn::after{content:"";position:absolute;top:.16rem;left:.18rem;width:1.13rem;height:1.13rem;border-radius:50%;background:var(--surface);box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .2s}
+.schalter[aria-checked="true"] .bahn{background:var(--accent)}
+.schalter[aria-checked="true"] .bahn::after{transform:translateX(1.15rem)}
+.aufdeck{border:1px dashed var(--rule);border-radius:8px;padding:.2rem .9rem .6rem;margin:.6rem 0;background:var(--surface-2)}
+.aufdeck>.schalterzeile{margin:.2rem 0}
+.aufdeck .inhalt[hidden]{display:none!important}
+table.loes{border-collapse:collapse;width:100%;min-width:38rem;font-size:.93rem}
+table.loes th,table.loes td{padding:.5rem .65rem;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+table.loes th{font:600 .72rem/1.2 "IBM Plex Mono",monospace;text-transform:uppercase;color:var(--muted);background:var(--surface-2)}
+
+/* Schwarze Tafel, weiße Kreide */
+.tafel{position:relative;border:14px solid #6b4a2f;border-radius:6px;box-shadow:inset 0 0 0 2px #4d3420,0 6px 18px rgba(0,0,0,.3);
+  background-color:#1b1c1e;
+  background-image:
+    radial-gradient(ellipse at 18% 20%,rgba(255,255,255,.06),transparent 50%),
+    radial-gradient(ellipse at 75% 70%,rgba(255,255,255,.05),transparent 55%),
+    radial-gradient(ellipse at 50% 100%,rgba(255,255,255,.04),transparent 40%),
+    repeating-linear-gradient(100deg,rgba(255,255,255,.018) 0 2px,transparent 2px 9px);
+  color:#fbfbf8;text-shadow:0 0 1px rgba(255,255,255,.55);padding:1.4rem clamp(.8rem,3vw,1.8rem) 1.6rem;color-scheme:dark}
+.tafel::after{content:"";position:absolute;left:10%;right:10%;bottom:-14px;height:8px;background:#4d3420;border-radius:2px 2px 0 0}
+.kreide{filter:url(#kreidefilter);font:400 1.18rem/1.42 Schoolbell,"Chalkboard SE",Chalkduster,"Segoe Print","Comic Sans MS",cursive;letter-spacing:.01em}
+.t-titel{font:400 clamp(1.35rem,3vw,1.95rem)/1.25 "Fredericka the Great",Chalkduster,"Chalkboard SE",Schoolbell,cursive;text-align:center;margin:0 0 1.1rem;text-wrap:balance}
+.t-h{font:400 1.25rem/1.2 "Fredericka the Great",Chalkduster,"Chalkboard SE",Schoolbell,cursive;margin:0 0 .35rem;text-decoration:underline;text-underline-offset:.22em;text-decoration-thickness:1.5px}
+.t-feld{border-top:2px solid rgba(243,242,238,.45);padding:.7rem 0 .8rem}
+.t-feld:first-of-type{border-top:0}
+.t-zwei{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 1.6rem}
+.t-drei{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 1.2rem}
+.t-drei>div{min-width:0}
+.t-zwei>div{min-width:0}
+.kreide ul{margin:.1rem 0;padding-left:1.15rem}
+.kreide li{margin:.12rem 0}
+.kreide .z{font-size:.85rem;opacity:.75;white-space:nowrap}
+.kreide .kasten{border:2px solid rgba(243,242,238,.75);border-radius:8px 14px 10px 12px;padding:.5rem .8rem;text-align:center;font-size:1.25rem;margin:.3rem auto 0;max-width:40rem}
+.t-teil .t-leer{display:block;opacity:.22;letter-spacing:.3em;padding:.3rem 0}
+.t-teil .t-inhalt[hidden],.t-teil .t-leer[hidden]{display:none!important}
+.t-inhalt{display:block}
+.t-inhalt.neu{animation:schreiben 1s ease-out both}
+@keyframes schreiben{from{clip-path:inset(0 100% 0 0);opacity:.3}to{clip-path:inset(0 0 0 0);opacity:1}}
+@media (prefers-reduced-motion:reduce){.t-inhalt.neu{animation:none}}
+
+@media (max-width:760px){
+  .brillen,.t-zwei,.t-drei{grid-template-columns:minmax(0,1fr)}
+  .t-drei>div+div,.t-zwei>div+div{margin-top:.6rem}
+  .tafel{border-width:9px}
+}
+footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--rule);font-size:.85rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <filter id="kreidefilter" x="-2%" y="-2%" width="104%" height="104%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="7" result="rauschen"/>
+    <feColorMatrix in="rauschen" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -0.75 1.2" result="maske"/>
+    <feComposite in="SourceGraphic" in2="maske" operator="in" result="koernig"/>
+    <feTurbulence type="turbulence" baseFrequency="0.035" numOctaves="1" seed="3" result="welle"/>
+    <feDisplacementMap in="koernig" in2="welle" scale="1.6" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+
+<div class="wrap">
+<header class="top">
+  <div class="kicker"><span>Sozialwissenschaften · Q2 GK</span><span>IF 7 · Beitrag der UN zur Friedenssicherung</span><span>Fr 4.12.2026 · Doppelstunde</span><span class="privat">Lehrerseite – nicht weitergeben</span></div>
+  <h1>4. Die Vereinten Nationen durch die Theorie-Brillen</h1>
+  <p class="unter">Sicherung der Theorien der IB · Erstkontakt mit den UN: Entstehung, Ziele, Grundsätze – und welche Theorie in ihnen steckt</p>
+  <nav class="inhalt" aria-label="Inhalt">
+    <a href="#plan">1 Verlaufsplan</a><a href="#abi">2 Bezug KLP &amp; Abitur</a><a href="#karten">3 Karten für OneNote</a><a href="#erwartung">4 Erwartungen</a><a href="#tafel">5 Tafelbild</a>
+  </nav>
+</header>
+
+<!-- 1 VERLAUFSPLAN -->
+<section id="plan">
+  <h2><span class="n">1</span>Verlaufsplan</h2>
+  <div class="tabwrap"><table class="plan">
+    <thead><tr><th>Zeit</th><th>Phase</th><th>Was passiert</th><th>Sozialform</th></tr></thead>
+    <tbody>
+      <tr class="teil"><td colspan="4">Teil 1 · Theorien der IB abschließen (Lehrerseite „3. Theorien“)</td></tr>
+      <tr><td>0–15</td><td class="ph">Stammgruppen fertig</td><td>Restliche Vorträge mit Zeilen-Check; Schritt 3 (je ein Satz pro Theorie zur Leitfrage) schriftlich.</td><td class="sf">Gruppe zu dritt (alte Stammgruppen)</td></tr>
+      <tr><td>15–35</td><td class="ph">Sicherung Theorien</td><td>Tafelbild der Seite „3. Theorien“ Zeile für Zeile: erst Zitate der Schülerinnen und Schüler, dann aufdecken. Danach Screenshot in OneNote.</td><td class="sf">Plenum</td></tr>
+      <tr class="teil"><td colspan="4">Teil 2 · Die UN durch die Theorie-Brillen (diese Seite)</td></tr>
+      <tr><td>35–42</td><td class="ph">Einstieg</td><td>Auftaktfoto Kap. 15 (Festnahme Maduros, Schulbuch S. 464 f.). Leitfrage = Kapiteltitel. Impulse auf Karte 1.</td><td class="sf">Plenum, mündlich</td></tr>
+      <tr><td>42–55</td><td class="ph">Die UN kennenlernen</td><td>M2a und M2b lesen und in drei Farben markieren (Karte 2): Entstehung und Entwicklung, Ziele, Grundsätze.</td><td class="sf">Einzelarbeit, lesen &amp; markieren</td></tr>
+      <tr><td>55–72</td><td class="ph">Theorie-Brillen</td><td><strong>Neue Dreiergruppen</strong> (Karte 3). Jede Person übernimmt eine Theorie, für die sie in der letzten Stunde <em>nicht</em> Expertin war, sucht zwei Belege in M2 und erklärt sie. Danach gemeinsamer Satz in OneNote.</td><td class="sf">Einzelarbeit, dann Gruppe zu dritt</td></tr>
+      <tr><td>72–87</td><td class="ph">Sicherung</td><td>Tafelbild in vier Schritten (Abschnitt 5): Entstehung → Ziele &amp; Grundsätze → Theorie-Spuren → Fazit. Rückbezug auf das Einstiegsfoto.</td><td class="sf">Plenum, Abschrift</td></tr>
+      <tr><td>87–90</td><td class="ph">Ausblick</td><td>Die Spannung zwischen Regeln und Großmachtinteressen führt zur Frage nach dem <strong>Aufbau</strong> der UN (Sicherheitsrat, Veto) und nach ihrer <strong>Legitimität und Effektivität</strong>.</td><td class="sf">Plenum</td></tr>
+    </tbody>
+  </table></div>
+  <div class="box">
+    <h3>Organisation der neuen Dreiergruppen</h3>
+    <ul>
+      <li>Einfachste Lösung: Die alten Stammgruppen zählen <strong>A, B, C</strong> durch (wer in der letzten Stunde Realismus war, Liberalismus, Institutionalismus); dann bilden sich neue Gruppen aus drei <em>verschiedenen</em> alten Stammgruppen.</li>
+      <li>In der neuen Gruppe wählt jede Person eine Brille, die nicht ihre alte Expertentheorie ist. So wird jede Theorie noch einmal von jemand anderem angewendet – eine gute Probe, ob die Sicherung angekommen ist.</li>
+      <li>Bei Rest: Zweiergruppe, eine Person übernimmt zwei Brillen.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 2 ABI -->
+<section id="abi">
+  <h2><span class="n">2</span>Bezug zu Kernlehrplan und Abitur</h2>
+  <div class="box abi">
+    <ul>
+      <li><span class="tag">Vorgaben 2027</span>GK, IF 7: Schwerpunkt <strong>„Beitrag der UN zur Konfliktbewältigung und Friedenssicherung“</strong> (ohne Fokussierung, also im Rahmen des KLP).</li>
+      <li><span class="tag">KLP SK</span>fallbezogen <strong>Zielsetzung, Aufbau und Arbeitsweise der Hauptorgane</strong> der UN erläutern. Heute: Zielsetzung (Art. 1) und Grundsätze (Art. 2); Aufbau folgt.</li>
+      <li><span class="tag">KLP UK</span>Struktur der UN an einem Beispiel nach <strong>Legitimität und Effektivität</strong> beurteilen. Heute angebahnt über die Spannung Regeln ↔ Macht.</li>
+      <li><span class="tag">Abitur</span>Die <strong>Ziele der UN</strong> waren zweimal Darstellungswissen in Aufgabe 1: SW GK 2016 HT 2 („beschreibt drei Ziele der UNO“, 8 P.) und SW bilingual-englisch 2019 (drei Ziele laut Charta, dazu zwei Hauptorgane). Deshalb stehen sie heute vollständig im Tafelbild.</li>
+      <li><span class="tag">Abitur</span>2016 HT 2 verlangte außerdem, „Bezüge zum Multilateralismus … im Kontext der Theorie des Idealismus/Institutionalismus“ zu erläutern – genau die Denkbewegung von Phase „Theorie-Brillen“.</li>
+      <li><span class="tag">Rückbezug</span>M2a, Z. 37–45: Die UN beanspruchen mehr als „eine bloße Abwesenheit von Krieg“ – Anknüpfung an Galtungs positiven Frieden und Senghaas.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 3 KARTEN -->
+<section id="karten">
+  <h2><span class="n">3</span>Karten für OneNote</h2>
+  <p class="hinweis">Immer hell gestaltet, damit die Screenshots einheitlich aussehen. Jede Karte einzeln abfotografieren.</p>
+  <div class="karten">
+
+    <div>
+      <p class="kartenlabel">Karte 1 · Einstieg</p>
+      <div class="karte">
+        <div class="kk"><span>4. Die Vereinten Nationen</span><span>Einstieg · Schulbuch S. 464 f.</span></div>
+        <h3>Ein Foto von Anfang 2026</h3>
+        <div class="lf"><small>Leitfrage</small>Die Vereinten Nationen – hat die regelbasierte Weltordnung noch eine Zukunft?</div>
+        <div class="badges"><span class="b">im Plenum</span><span class="b mu">mündlich</span><span class="b buch">Schulbuch S. 464 f.</span><span class="b zeit">7 Min.</span></div>
+        <ul class="fragen">
+          <li>Beschreibe kurz, was auf dem Foto zu sehen ist (Bildunterschrift).</li>
+          <li>Viele Beobachter werten das Vorgehen der USA als Bruch des Völkerrechts. Wie würde eine <strong>Realistin</strong>, wie ein <strong>Institutionalist</strong> den Fall deuten?</li>
+          <li>Was müsste eine „regelbasierte Weltordnung“ leisten – und wer sorgt dafür, dass die Regeln gelten?</li>
+        </ul>
+      </div>
+    </div>
+
+    <div>
+      <p class="kartenlabel">Karte 2 · Die UN kennenlernen</p>
+      <div class="karte blau">
+        <div class="kk"><span>4. Die Vereinten Nationen</span><span>M2a + M2b · Schulbuch S. 467 f.</span></div>
+        <h3>Die UN kennenlernen</h3>
+        <ol class="schritte">
+          <li><span class="nr">1</span><div><div class="badges"><span class="b">Einzelarbeit</span><span class="b">lesen &amp; markieren in OneNote</span><span class="b buch">M2a, M2b</span><span class="b zeit">13 Min.</span></div>
+            Lies M2a (Entstehung und Entwicklung) und M2b (Artikel 1 und 2 der UN-Charta). Markiere mit den OneNote-Markern:
+            <ul class="fragen">
+              <li><span class="mk" style="background:#fff36b">Gelb</span> Entstehung und Entwicklung: <em>Wann, wo und warum</em> wurden die UN gegründet? Was hat sich seitdem verändert?</li>
+              <li><span class="mk" style="background:#8ef0fb">Hellblau</span> die <strong>Ziele</strong> der UN (Art. 1)</li>
+              <li><span class="mk" style="background:#a8f56d">Grün</span> die <strong>Grundsätze</strong> (Art. 2) – welcher gilt als „zentrale Norm“?</li>
+            </ul></div></li>
+          <li><span class="nr">2</span><div><div class="badges"><span class="b">Einzelarbeit</span><span class="b mu">gedanklich</span></div>
+            Welches <strong>Verständnis von Frieden</strong> liegt den UN zugrunde? Erinnere dich an Galtung (M2a, Z. 37–45).</div></li>
+        </ol>
+        <p class="klein">Pink brauchst du gleich noch – für die Theorie-Brillen.</p>
+      </div>
+    </div>
+
+    <div>
+      <p class="kartenlabel">Karte 3 · Theorie-Brillen</p>
+      <div class="karte">
+        <div class="kk"><span>4. Die Vereinten Nationen</span><span>M2a + M2b · neue Dreiergruppen</span></div>
+        <h3>Welche Theorie steckt in den UN?</h3>
+        <ol class="schritte">
+          <li><span class="nr">1</span><div><div class="badges"><span class="b pa">neue Dreiergruppe</span><span class="b zeit">1 Min.</span></div>
+            Setzt euch in neuen Dreiergruppen zusammen. Jede Person übernimmt eine <strong>Theorie-Brille</strong> – und zwar <em>nicht</em> die Theorie, für die sie in der letzten Stunde Expertin oder Experte war.</div></li>
+          <li><span class="nr">2</span><div><div class="badges"><span class="b">Einzelarbeit</span><span class="b">markieren in OneNote</span><span class="b zeit">5 Min.</span></div>
+            Suche in M2a oder M2b <strong>zwei Stellen</strong> (Zeile oder Artikel), die zu deiner Theorie passen, und markiere sie <span class="mk" style="background:#ef5fc0">pink</span>.</div></li>
+          <li><span class="nr">3</span><div><div class="badges"><span class="b pa">Gruppe zu dritt</span><span class="b mu">mündlich</span><span class="b zeit">6 Min.</span></div>
+            Erklärt euch eure Stellen gegenseitig: Was an dieser Stelle passt zu deiner Theorie – und warum?</div></li>
+          <li><span class="nr">4</span><div><div class="badges"><span class="b pa">Gruppe zu dritt</span><span class="b sc">schriftlich in OneNote</span><span class="b zeit">5 Min.</span></div>
+            Vervollständigt gemeinsam den Satz mit Belegen:
+            <div class="satz">„Die UN sind vor allem ein Projekt des …, weil … (M2…, Z./Art. …). Zugleich zeigen sich Spuren des …, denn …“</div></div></li>
+        </ol>
+        <div class="brillen">
+          <div><b>Realismus</b>Wo bleiben Staaten souverän und mächtig? Wo setzen sich Interessen durch?</div>
+          <div><b>Liberalismus</b>Wo geht es um Menschenrechte, Demokratie, Selbstbestimmung der Völker?</div>
+          <div><b>Institutionalismus</b>Wo schaffen Regeln, Verträge und Zusammenarbeit Ordnung und Vertrauen?</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 ERWARTUNGEN -->
+<section id="erwartung">
+  <h2><span class="n">4</span>Erwartungen für dich</h2>
+
+  <div class="box">
+    <h3>Einstieg: Deutung des Maduro-Falls</h3>
+    <div class="aufdeck">
+      <div class="schalterzeile"><button class="schalter" type="button" role="switch" aria-checked="false" data-ziel="e1"><span class="bahn" aria-hidden="true"></span><span>aufdecken</span></button></div>
+      <div class="inhalt" id="e1" hidden>
+        <ul>
+          <li><strong>Realismus:</strong> Eine Großmacht setzt ihre Interessen mit Macht durch; in der Anarchie gibt es keinen „Schiedsrichter“, der sie daran hindert. Regelbruch durch Starke ist erwartbar.</li>
+          <li><strong>Institutionalismus:</strong> Der Regelbruch beschädigt Vertrauen und Verlässlichkeit der Regeln (Text 3, Z. 31–44). Dass er weithin als Völkerrechtsbruch <em>kritisiert</em> wird, zeigt aber: Die Regeln sind der gemeinsame Maßstab.</li>
+          <li><strong>Liberalismus</strong> (wenn genannt): Eine Demokratie geht gegen ein autoritäres Regime vor – Demokratien hegen Misstrauen gegenüber Nicht-Demokratien (Text 2, Z. 67–72).</li>
+          <li><strong>Zur dritten Frage:</strong> Regeln brauchen jemanden, der sie durchsetzt – international fehlt der „Schiedsrichter“ (Pfetsch, M2 aus „1. Lagebild“) bzw. das Gewaltmonopol (Senghaas). Hier setzen die UN an.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="box">
+    <h3>Theorie-Spuren in M2a und M2b</h3>
+    <div class="aufdeck">
+      <div class="schalterzeile"><button class="schalter" type="button" role="switch" aria-checked="false" data-ziel="e2"><span class="bahn" aria-hidden="true"></span><span>aufdecken</span></button></div>
+      <div class="inhalt" id="e2" hidden>
+        <div class="tabwrap" style="border:0"><table class="loes">
+          <thead><tr><th>Theorie</th><th>Belege</th><th>Deutung</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Institutionalismus</strong></td><td>Charta als „völkerrechtlicher Vertrag“ (M2a, Z. 9–11); allgemeines Gewaltverbot als „zentrale Norm“ (Z. 31–36; Art. 2 Nr. 4); friedliche Streitbeilegung (Art. 2 Nr. 3); internationale Zusammenarbeit, UN als „Mittelpunkt“ der Abstimmung (Art. 1 Nr. 3, 4)</td><td>Ein Regelwerk für alle Staaten, das Kooperation ermöglicht und Gewalt einhegt – ein „Regime“ im Sinne von Text 3.</td></tr>
+            <tr><td><strong>Liberalismus</strong></td><td>Achtung der Menschenrechte und Grundfreiheiten (Art. 1 Nr. 3); Selbstbestimmung der Völker (Art. 1 Nr. 2); Ordnung, die „grundlegende Menschenrechte“ garantiert (M2a, Z. 37–45)</td><td>Frieden hängt auch vom Inneren der Staaten ab – vom Umgang mit den eigenen Bürgern.</td></tr>
+            <tr><td><strong>Realismus</strong></td><td>„souveräne Gleichheit“ (Art. 2 Nr. 1); keine Einmischung in innere Angelegenheiten (Art. 2 Nr. 7); Aufnahme Kosovos und Palästinas scheitert am Widerstand Russlands, Chinas bzw. der USA (M2a, Z. 49–51); Taiwan wegen Chinas „Ein-China-Prinzip“ (Z. 51–58)</td><td>Staaten bleiben die Hauptakteure; die UN sind keine Weltregierung. Großmächte bestimmen mit, wer dazugehört. <em>Ergänzung (nicht in M2):</em> Vetorecht der fünf ständigen Mitglieder im Sicherheitsrat.</td></tr>
+          </tbody>
+        </table></div>
+        <p class="hinweis" style="margin:.6rem 0 0">Gut, wenn Gruppen dieselbe Stelle unterschiedlich deuten – etwa Art. 2 Nr. 7: realistisch (Souveränität) oder institutionalistisch (Ausnahme bei Zwangsmaßnahmen nach Kap. VII als Regel für den Ernstfall).</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="box">
+    <h3>Mögliche Gruppensätze</h3>
+    <div class="aufdeck">
+      <div class="schalterzeile"><button class="schalter" type="button" role="switch" aria-checked="false" data-ziel="e3"><span class="bahn" aria-hidden="true"></span><span>aufdecken</span></button></div>
+      <div class="inhalt" id="e3" hidden>
+        <p style="margin:.3rem 0">„Die UN sind vor allem ein Projekt des <strong>Institutionalismus</strong>, weil die Charta als völkerrechtlicher Vertrag allen Staaten Gewalt verbietet (M2a, Z. 31–36; Art. 2 Nr. 4) und internationale Zusammenarbeit organisiert (Art. 1 Nr. 3). Zugleich zeigen sich Spuren des <strong>Realismus</strong>, denn die Staaten bleiben souverän und gleich (Art. 2 Nr. 1), und Großmächte können verhindern, dass neue Mitglieder aufgenommen werden (M2a, Z. 49–51).“</p>
+        <p class="hinweis" style="margin:.3rem 0 0">Auch eine liberale Lesart ist vertretbar, wenn sie mit Art. 1 Nr. 3 und M2a, Z. 37–45 belegt wird.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 TAFELBILD -->
+<section id="tafel">
+  <h2><span class="n">5</span>Tafelbild</h2>
+  <p class="hinweis">Vier Teile, einzeln aufzudecken. Teil 1 und 2 decken das Darstellungswissen ab (Entstehung, Ziele, Grundsätze), Teil 3 und 4 die Anwendung der Theorien.</p>
+  <div class="schalterzeile" id="tafelSteuer"></div>
+
+  <div class="tafel">
+    <div class="kreide">
+      <p class="t-titel">Die Vereinten Nationen – hat die regelbasierte Weltordnung noch eine Zukunft?</p>
+
+      <div class="t-feld t-teil" data-teil="1">
+        <p class="t-h">1 · Entstehung und Entwicklung</p>
+        <div class="t-inhalt">
+          <div class="t-zwei">
+            <div><ul>
+              <li>Charta 1945 in San Francisco ausgehandelt, 50 (+1) Gründungsstaaten; in Kraft am 24.10.1945 <span class="z">(M2a, Z. 9–16)</span></li>
+              <li>heute 193 Mitglieder – fast vervierfacht <span class="z">(Z. 1–5, 46–48)</span></li>
+            </ul></div>
+            <div><ul>
+              <li>Hintergrund: 2. Weltkrieg, Holocaust, Verbrechen gegen die Menschlichkeit → Gewalt verbieten, Frieden einer starken internationalen Organisation anvertrauen <span class="z">(Z. 17–31)</span></li>
+              <li>Frieden = mehr als „bloße Abwesenheit von Krieg“ → Menschenrechte, Entwicklung <span class="z">(Z. 37–45)</span> → <u>positiver Frieden</u> (Galtung)</li>
+            </ul></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="t-feld t-teil" data-teil="2">
+        <p class="t-h">2 · Ziele (Art. 1) und Grundsätze (Art. 2)</p>
+        <div class="t-inhalt">
+          <div class="t-zwei">
+            <div><p style="margin:0 0 .15rem">Ziele:</p><ul>
+              <li>Weltfrieden und internationale Sicherheit wahren</li>
+              <li>freundschaftliche Beziehungen – Gleichberechtigung und Selbstbestimmung der Völker</li>
+              <li>internationale Zusammenarbeit; Menschenrechte fördern</li>
+              <li>Mittelpunkt der Abstimmung zwischen den Staaten</li>
+            </ul></div>
+            <div><p style="margin:0 0 .15rem">Grundsätze:</p><ul>
+              <li>souveräne Gleichheit aller Mitglieder <span class="z">(Nr. 1)</span></li>
+              <li>friedliche Beilegung von Streitigkeiten <span class="z">(Nr. 3)</span></li>
+              <li><u>Gewaltverbot</u> = „zentrale Norm“ <span class="z">(Nr. 4)</span></li>
+              <li>keine Einmischung in innere Angelegenheiten – außer Zwangsmaßnahmen nach Kap. VII <span class="z">(Nr. 7)</span></li>
+            </ul></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="t-feld t-teil" data-teil="3">
+        <p class="t-h">3 · Welche Theorie steckt in den UN?</p>
+        <div class="t-inhalt">
+          <div class="t-drei">
+            <div><p style="margin:0 0 .15rem"><u>Institutionalismus</u></p><ul>
+              <li>Charta = Regelwerk für alle</li>
+              <li>Gewaltverbot, friedliche Streitbeilegung</li>
+              <li>Zusammenarbeit, „Mittelpunkt“ der Abstimmung</li>
+            </ul></div>
+            <div><p style="margin:0 0 .15rem"><u>Liberalismus</u></p><ul>
+              <li>Menschenrechte und Grundfreiheiten</li>
+              <li>Selbstbestimmung der Völker</li>
+            </ul></div>
+            <div><p style="margin:0 0 .15rem"><u>Realismus</u></p><ul>
+              <li>Staaten bleiben souverän – keine Weltregierung</li>
+              <li>Großmächte blockieren (Kosovo, Palästina)</li>
+              <li>Veto im Sicherheitsrat</li>
+            </ul></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="t-feld t-teil" data-teil="4">
+        <div class="t-inhalt">
+          <p class="kasten">UN = institutionalistisches Projekt mit realistischen Sicherungen</p>
+          <p style="text-align:center;margin:.6rem 0 0">→ Regeln gelten – aber wer setzt sie gegen eine Großmacht durch? (Maduro, Ukraine)<br>→ Wie <u>legitim</u> und wie <u>effektiv</u> sind die UN?</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>Grundlage: Schulbuch Kap. 15, S. 464–468 (Auftaktfoto, M2a: Gareis, izpb 363, 2/2025; M2b: UN-Charta Art. 1 und 2) · Vorgaben Zentralabitur 2027 SW GK, IF 7 · Kernlehrplan SW GK IF 7 · EWH SW GK 2016 HT 2 und SW bilingual-englisch 2019 HT 2 · Zeilenangaben nach den Screenshots – bitte kurz prüfen.</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  function $(id){ return document.getElementById(id); }
+
+  /* Aufdecken in den Erwartungen */
+  document.querySelectorAll(".aufdeck .schalter").forEach(function(b){
+    b.addEventListener("click", function(){
+      var an = b.getAttribute("aria-checked") !== "true";
+      b.setAttribute("aria-checked", an ? "true" : "false");
+      b.querySelector("span:last-child").textContent = an ? "zudecken" : "aufdecken";
+      $(b.getAttribute("data-ziel")).hidden = !an;
+    });
+  });
+
+  /* Tafelbild */
+  var TEILE = [["1","Entstehung"],["2","Ziele & Grundsätze"],["3","Theorie-Spuren"],["4","Fazit"]];
+  var an = [], zuletzt = null;
+  function render(){
+    var st = $("tafelSteuer"); st.innerHTML = "";
+    TEILE.forEach(function(t){
+      var on = an.indexOf(t[0]) > -1;
+      var b = document.createElement("button");
+      b.className = "schalter"; b.type = "button"; b.setAttribute("role","switch"); b.setAttribute("aria-checked", on ? "true" : "false");
+      b.innerHTML = '<span class="bahn" aria-hidden="true"></span><span>' + t[0] + " · " + t[1] + "</span>";
+      b.addEventListener("click", function(){
+        var k = an.indexOf(t[0]);
+        if (k > -1) { an.splice(k,1); zuletzt = null; } else { an.push(t[0]); zuletzt = t[0]; }
+        render();
+      });
+      st.appendChild(b);
+    });
+    document.querySelectorAll(".tafel .t-teil").forEach(function(f){
+      var teil = f.getAttribute("data-teil"), on = an.indexOf(teil) > -1;
+      var inh = f.querySelector(".t-inhalt"), leer = f.querySelector(".t-leer");
+      if (!leer) { leer = document.createElement("span"); leer.className = "t-leer"; leer.textContent = "· · · · · ·"; leer.setAttribute("aria-hidden","true"); f.appendChild(leer); }
+      inh.hidden = !on; leer.hidden = on;
+      inh.classList.toggle("neu", on && teil === zuletzt);
+    });
+  }
+  render();
+})();
+</script>
+</body>
+</html>
