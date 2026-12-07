@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Debatte 9e2 · Seenotrettung</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=IBM+Plex+Sans+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: wie die KI-Debatte der 9e2 – ruhiges Arbeitsblatt, gleiche Bausteine
+   IDEA: Debattenmappe mit Fall, Ablauf, Rollenkarten und Paragrafen-Jokern
+   PICTURE: die Rollenkarten selbst; Joker als kleine Karten zum Ausspielen
+   COLOUR and TYPE: Literata + IBM Plex Sans Condensed; Pro grün, Contra rot, Joker gold
+   LAYOUT: Kopf, vier Reiter, Blatt mit Seitenspalte */
+:root{
+  --paper:#eceef1; --sheet:#ffffff; --ink:#1a2029; --muted:#5d6672; --rule:#d7dbe1; --tint:#f3f4f7;
+  --accent:#1f5577; --accent-ink:#ffffff;
+  --pro:#2e7a55; --pro-bg:rgba(46,122,85,.10);
+  --contra:#a8432f; --contra-bg:rgba(168,67,47,.10);
+  --gold:#8a6a12; --gold-bg:rgba(138,106,18,.09); --blue:#1f4e8c; --blue-bg:rgba(31,78,140,.10); --warn:#a8432f;
+  --serif:"Literata", Georgia, "Times New Roman", serif;
+  --sans:"IBM Plex Sans Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#15181d; --sheet:#1d2128; --ink:#e4e7eb; --muted:#9ba3ad; --rule:#343a44; --tint:#252a32;
+    --accent:#8cc3e6; --accent-ink:#0f1a22; --pro:#7fcca3; --pro-bg:rgba(127,204,163,.12);
+    --contra:#ee9a8b; --contra-bg:rgba(238,154,139,.12); --gold:#e2c063; --gold-bg:rgba(226,192,99,.10); --blue:#8fb4ea; --blue-bg:rgba(143,180,234,.12); --warn:#ee9a8b; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#15181d; --sheet:#1d2128; --ink:#e4e7eb; --muted:#9ba3ad; --rule:#343a44; --tint:#252a32;
+  --accent:#8cc3e6; --accent-ink:#0f1a22; --pro:#7fcca3; --pro-bg:rgba(127,204,163,.12);
+  --contra:#ee9a8b; --contra-bg:rgba(238,154,139,.12); --gold:#e2c063; --gold-bg:rgba(226,192,99,.10); --blue:#8fb4ea; --blue-bg:rgba(143,180,234,.12); --warn:#ee9a8b; color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:1.02rem;line-height:1.5;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.wrap{max-width:74rem;margin:0 auto;padding-block:1.4rem 3.5rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+[hidden]{display:none!important}
+.kopf{border-bottom:2px solid var(--ink);padding-bottom:1rem}
+.eyebrow{font-weight:700;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 .35rem}
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(1.65rem,4vw,2.4rem);line-height:1.15;margin:0 0 .5rem}
+.kopf p{margin:0;color:var(--muted);max-width:54rem}
+nav.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--accent);background:var(--sheet);margin:1.25rem 0 1.4rem}
+nav.steps button{border:0;border-right:1px solid var(--rule);background:transparent;text-align:left;padding:.65rem .8rem .7rem;cursor:pointer;color:var(--muted);min-width:0;min-height:44px}
+nav.steps button:last-child{border-right:0}
+nav.steps .n{display:block;font-family:var(--serif);font-size:1.4rem;line-height:1;color:var(--ink);margin-bottom:.2rem}
+nav.steps .t{display:block;font-weight:600;font-size:.92rem;line-height:1.2;color:var(--ink)}
+nav.steps .p{display:block;font-size:.76rem;margin-top:.15rem}
+nav.steps button[aria-selected="true"]{background:var(--accent);color:var(--accent-ink)}
+nav.steps button[aria-selected="true"] .n,nav.steps button[aria-selected="true"] .t{color:var(--accent-ink)}
+@media (max-width:44rem){nav.steps{grid-template-columns:repeat(2,minmax(0,1fr))}nav.steps button:nth-child(2){border-right:0}nav.steps button:nth-child(-n+2){border-bottom:1px solid var(--rule)}}
+.haupt{display:grid;grid-template-columns:minmax(0,1fr) 20rem;gap:1.4rem;align-items:start}
+@media (max-width:58rem){.haupt{grid-template-columns:1fr}.seite.vorn{order:-1}}
+.blatt{background:var(--sheet);padding:1.3rem 1.4rem 1.5rem;box-shadow:0 1px 2px rgba(20,24,30,.05),0 10px 28px rgba(20,24,30,.09);min-width:0}
+.seite{display:grid;gap:1.2rem}
+.rubrik{font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+h2{font-family:var(--serif);font-weight:600;font-size:1.45rem;line-height:1.25;margin:.2rem 0 .5rem}
+h3{font-size:1.02rem;margin:1.1rem 0 .4rem}
+.hinweis{font-size:.9rem;color:var(--muted);margin:0 0 1rem}
+.fall{font-family:var(--serif);font-size:1.1rem;line-height:1.7;max-width:62ch}
+.erfunden{font-size:.84rem;color:var(--muted);margin:-.3rem 0 1rem}
+.fakten{border:1px solid var(--rule);background:var(--tint);padding:.8rem 1rem;margin:1rem 0}
+.fakten ul{margin:.2rem 0 0;padding-left:1.15rem}.fakten li{margin:.35rem 0}
+.fakten .q{font-size:.8rem;color:var(--muted);margin:.5rem 0 0}
+.blasen{display:grid;grid-template-columns:repeat(auto-fill,minmax(14rem,1fr));gap:.8rem;margin:1rem 0}
+.blase{background:var(--tint);border-radius:14px 14px 14px 2px;padding:.7rem .9rem;font-family:var(--serif);font-style:italic}
+.blase small{display:block;font-style:normal;font-family:var(--sans);color:var(--muted);margin-top:.3rem;font-size:.8rem}
+.karte{background:var(--sheet);border:1px solid var(--rule);border-top:3px solid var(--accent);padding:1rem 1.1rem}
+.karte h3{font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 .7rem;padding-bottom:.5rem;border-bottom:1px solid var(--rule)}
+.karte .frage,.frage{font-family:var(--serif);font-size:1.25rem;line-height:1.35;font-weight:600;margin:0}
+.karte p{margin:0 0 .6rem;font-size:.92rem}.karte p:last-child{margin-bottom:0}
+.linie{display:flex;justify-content:space-between;gap:.5rem;font-weight:600;font-size:.85rem;border-top:3px solid var(--ink);padding-top:.4rem;margin-top:.6rem}
+.linie span:first-child{color:var(--pro)}.linie span:last-child{color:var(--contra);text-align:right}
+.phase{border-left:4px solid var(--accent);padding:.2rem 0 .2rem 1rem;margin:0 0 1.4rem}
+.phase h3{margin:0 0 .3rem;display:flex;gap:.6rem;align-items:baseline;flex-wrap:wrap}
+.zeit{font-weight:500;font-size:.85rem;color:var(--muted)}
+.phase ol,.phase ul{margin:.3rem 0 0;padding-left:1.2rem}
+.phase li{margin:.4rem 0}
+.regel{background:var(--tint);border:1px solid var(--rule);padding:.8rem 1rem;margin:.8rem 0}
+.regel b.kl{display:block;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:.2rem}
+.regel.j{background:var(--gold-bg);border-color:var(--gold)}
+.summe{font-size:.86rem;color:var(--muted);border-top:1px solid var(--rule);padding-top:.6rem;margin-top:.4rem}
+.rollen{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+@media (max-width:52rem){.rollen{grid-template-columns:1fr}}
+.rolle{background:var(--sheet);border:1px solid var(--rule);border-top:4px solid var(--rc);padding:1rem 1.15rem 1.15rem;min-width:0}
+.rolle.pro{--rc:var(--pro);--rb:var(--pro-bg)}
+.rolle.contra{--rc:var(--contra);--rb:var(--contra-bg)}
+.rolle .tag{font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--rc)}
+.rolle h3{font-family:var(--serif);font-size:1.25rem;margin:.15rem 0 .5rem}
+.rolle p{margin:0 0 .6rem}
+.rolle .lf{font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:.8rem 0 .2rem}
+.rolle ol{margin:0;padding-left:1.2rem}
+.rolle ol li{margin:.3rem 0}
+.joker{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:.3rem}
+@media (max-width:30rem){.joker{grid-template-columns:1fr}}
+.jk{border:1.5px solid var(--gold);background:var(--gold-bg);border-radius:8px;padding:.55rem .7rem;font-size:.9rem;line-height:1.4}
+.jk b{display:block;color:var(--gold);font-size:.78rem;letter-spacing:.06em;margin-bottom:.2rem}
+.jk q{font-family:var(--serif);font-style:italic;quotes:"„" "“"}
+.code{margin-top:1rem;padding-top:.8rem;border-top:1px dashed var(--rule)}
+.code .zu{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;font-size:.88rem;color:var(--muted)}
+.code input{width:6.5rem;min-height:40px;border:1px solid var(--rule);background:var(--sheet);padding:.35rem .5rem;letter-spacing:.25em;text-align:center;font-size:16px}
+.code button{border:0;background:var(--rc);color:#fff;padding:.4rem .9rem;min-height:40px;cursor:pointer;font-weight:600}
+.code .msg{font-size:.84rem;color:var(--warn);min-height:1.2em;margin:.35rem 0 0}
+.muster{background:var(--rb);border-left:3px solid var(--rc);padding:.7rem .9rem;margin-top:.6rem}
+.muster h4{margin:0 0 .4rem;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--rc)}
+.muster ul{margin:0;padding-left:1.1rem}.muster li{margin:.45rem 0}
+.muster .gg{margin-top:.6rem;padding-top:.5rem;border-top:1px dashed var(--rule)}
+.formules{display:grid;grid-template-columns:repeat(auto-fill,minmax(16rem,1fr));gap:1rem}
+.fg{background:var(--sheet);border:1px solid var(--rule);padding:.9rem 1rem}
+.fg.recht{border-color:var(--gold);background:var(--gold-bg)}
+.fg h3{margin:0 0 .5rem;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.fg.recht h3{color:var(--gold)}
+.fg ul{list-style:none;margin:0;padding:0}
+.fg li{padding:.32rem 0;border-bottom:1px dotted var(--rule);font-family:var(--serif)}
+.fg li:last-child{border-bottom:0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="kopf">
+<p class="eyebrow">Klasse 9e2 · Politik · Debatte</p>
+<h1>Seenotrettung im Mittelmeer: Soll die EU selbst retten?</h1>
+<p>Eishockey-Debatte mit vier Rollen und Paragrafen-Jokern. Arbeitet die Reiter der Reihe nach durch.</p>
+</header>
+
+<nav class="steps" role="tablist" aria-label="Seiten">
+<button role="tab" data-tab="0" aria-selected="true"><span class="n">1</span><span class="t">Der Fall</span><span class="p">Worum geht es?</span></button>
+<button role="tab" data-tab="1" aria-selected="false"><span class="n">2</span><span class="t">Aufgabenstellung</span><span class="p">Ablauf und Regeln</span></button>
+<button role="tab" data-tab="2" aria-selected="false"><span class="n">3</span><span class="t">Die Rollen</span><span class="p">Vier Rollenkarten mit Jokern</span></button>
+<button role="tab" data-tab="3" aria-selected="false"><span class="n">4</span><span class="t">Formulierungshilfen</span><span class="p">Für die Debatte</span></button>
+</nav>
+
+<!-- 1 · DER FALL -->
+<section class="tabpanel" data-panel="0">
+<div class="haupt">
+<article class="blatt">
+<div class="rubrik">Der Fall</div>
+<h2>Vier Tage bis Ravenna</h2>
+<p class="fall">Mittwoch, sechs Uhr morgens, rund 40 Seemeilen vor der libyschen Küste: Die Crew des Rettungsschiffs „Aurora“ entdeckt ein überfülltes Schlauchboot. 70 Menschen sind an Bord, darunter zwölf Kinder. Die Crew nimmt alle an Bord. Die italienischen Behörden weisen der „Aurora“ den Hafen von <b>Ravenna</b> zu, vier Tage Fahrt entfernt.</p>
+<p class="fall">Am zweiten Tag meldet ein Aufklärungsflugzeug ein weiteres Boot in Seenot. Die „Aurora“ ist schon zu weit weg. Ein staatliches Rettungsschiff gibt es in der Gegend nicht.</p>
+<p class="erfunden">Der Fall ist erfunden. Solche Abläufe beschreiben Rettungsorganisationen aber immer wieder: Italien weist ihren Schiffen oft Häfen in Mittel- und Norditalien zu, etwa Ancona, Genua oder Ravenna.</p>
+<p class="fall">Nach solchen Fällen fordern manche Politikerinnen und Politiker: <b>Die Europäische Union soll eine eigene, staatliche Seenotrettungsmission im Mittelmeer aufbauen.</b> Andere lehnen das ab. Stellt euch vor: Das Europäische Parlament berät über einen solchen Antrag. Vorher gibt es eine öffentliche Debatte.</p>
+
+<div class="fakten">
+<b>Zahlen und Fakten</b>
+<ul>
+<li>Bis Anfang Juni 2026 sind im Mittelmeer mehr als <b>1.300 Menschen</b> gestorben oder werden vermisst.</li>
+<li>Ende Juni 2026 waren im zentralen Mittelmeer <b>26 Rettungsschiffe und Aufklärungsflugzeuge</b> von Nichtregierungsorganisationen im Einsatz.</li>
+<li>Seit 2015 haben zivile Rettungsorganisationen nach eigenen Angaben mehr als <b>175.000 Menschen</b> aus dem Mittelmeer gerettet.</li>
+<li>Italien hat zivile Rettungsschiffe seit Ende 2022 insgesamt <b>1.075 Tage festgesetzt</b> (Angaben der Rettungsorganisationen, Stand Juni 2026).</li>
+<li>Deutschland hat zivile Seenotretter jahrelang mit rund <b>zwei Millionen Euro pro Jahr</b> gefördert. Seit dem Frühjahr 2025 gibt es diese Förderung nicht mehr.</li>
+<li>2013 und 2014 betrieb Italien die staatliche Rettungsmission <b>„Mare Nostrum“</b>. Italien trug die Kosten weitgehend allein; nach einem Jahr wurde die Mission beendet.</li>
+</ul>
+<p class="q">Quellen: IOM-Projekt Missing Migrants (nach bpb, Juni 2026); EU-Agentur für Grundrechte (Stand 30.06.2026); Angaben der Seenotrettungsorganisationen (epd, ORF); Deutscher Bundestag (hib 232/2026).</p>
+</div>
+
+<h3>Stimmen aus der Klasse und von zu Hause</h3>
+<div class="blasen">
+<div class="blase">„Ob jemand gerettet wird, darf doch nicht vom Spendenkonto eines Vereins abhängen.“<small>Jonas, 9. Klasse</small></div>
+<div class="blase">„Wer die Menschen rettet, muss sie auch aufnehmen. Darüber streiten die EU-Staaten seit Jahren.“<small>ein Vater beim Elternabend</small></div>
+<div class="blase">„Retten ja. Aber sollte die EU nicht lieber verhindern, dass Menschen überhaupt in die Boote steigen?“<small>Mira, 10. Klasse</small></div>
+<div class="blase">„Ich habe gehört, dass Rettungsschiffe Menschen anlocken. Stimmt das überhaupt?“<small>Tarek, 9. Klasse</small></div>
+</div>
+<p class="erfunden">Die Stimmen sind erfunden.</p>
+<h3>Eure erste Meinung</h3>
+<p>Stellt euch auf der Meinungslinie im Raum auf: Wie steht ihr <b>jetzt</b> zu dem Vorschlag? Zwei oder drei von euch begründen kurz ihren Platz. Merkt euch, wo ihr steht. Nach der Debatte stellt ihr euch noch einmal auf.</p>
+<div class="linie"><span>Ja, unbedingt</span><span>teils, teils</span><span>Nein, auf keinen Fall</span></div>
+</article>
+<aside class="seite vorn">
+<div class="karte"><h3>Die Debattenfrage</h3><p class="frage">Soll die Europäische Union eine eigene staatliche Seenotrettungsmission im Mittelmeer aufbauen?</p></div>
+<div class="karte"><h3>Was hieße das?</h3><p>Schiffe und Flugzeuge der EU-Staaten suchen gezielt nach Booten in Seenot, retten die Menschen und bringen sie in einen sicheren Hafen in der EU. Bezahlt wird die Mission gemeinsam von der EU.</p></div>
+<div class="karte"><h3>Wichtig</h3><p>Es geht nicht darum, <b>ob</b> Menschen in Seenot gerettet werden müssen. Das schreibt das Seerecht vor (M10). Es geht darum, <b>wer</b> diese Aufgabe übernehmen soll und welche Folgen das hat.</p></div>
+</aside>
+</div>
+</section>
+
+<!-- 2 · AUFGABENSTELLUNG -->
+<section class="tabpanel" data-panel="1" hidden>
+<div class="haupt">
+<article class="blatt">
+<div class="rubrik">Aufgabenstellung · 45 Minuten</div>
+<h2>Die Eishockey-Debatte</h2>
+<p class="hinweis">Die Klasse wird in vier Gruppen eingeteilt: Zwei Gruppen sind für den Vorschlag (pro), zwei dagegen (contra).</p>
+<div class="phase"><h3>Phase 1 · Einstieg <span class="zeit">7 Min.</span></h3><p>Lest den Fall im Reiter 1 und stellt euch auf der Meinungslinie auf.</p></div>
+<div class="phase"><h3>Phase 2 · Gruppen bilden <span class="zeit">3 Min.</span></h3><p>Findet euch in euren vier Gruppen zusammen.</p>
+<div class="regel"><b class="kl">Wichtig</b>In der Debatte muss <b>jede und jeder</b> mindestens einmal aufs Eis. Bereitet euch deshalb alle so vor, dass ihr eure Position selbst vertreten könnt.</div></div>
+<div class="phase"><h3>Phase 3 · Argumente erarbeiten <span class="zeit">12 Min.</span></h3>
+<ol>
+<li><b>Aufgabe 1:</b> Erstellt einen Screenshot eurer Rollenkarte mit den beiden Jokern (Reiter 3) und fügt ihn in OneNote ein. Neben oder unter dem Screenshot macht ihr eure Notizen.</li>
+<li><b>Aufgabe 2:</b> Beantwortet die Leitfragen eurer Rolle und notiert mindestens drei Argumente. Belegt jedes Argument mit einer Stelle aus M10, aus dem Text zur Sea-Watch 3 oder aus unseren Rechtsquellen.</li>
+<li><b>Aufgabe 3:</b> Überlegt, was die Gegenseite sagen wird, und notiert eine Antwort darauf.</li>
+<li><b>Aufgabe 4:</b> Erst jetzt: Gebt den Code ein, den ihr von der Lehrkraft erhaltet, und vergleicht eure Argumente mit den Beispielen. Ergänzt, was euch fehlt.</li>
+<li><b>Aufgabe 5:</b> Bestimmt, wer zu Beginn der Debatte für eure Gruppe auf dem Eis sitzt, und überlegt, an welcher Stelle ihr eure Joker spielen wollt.</li>
+</ol></div>
+<div class="phase"><h3>Phase 4 · Eishockey-Debatte <span class="zeit">15 Min.</span></h3>
+<ul>
+<li><b>Aufstellung:</b> In der Mitte stehen vier Stühle, das ist das Eis. Auf jedem sitzt eine Person aus einer der vier Gruppen. Die übrigen Gruppenmitglieder sitzen auf der Bank, direkt hinter ihrem Spieler oder ihrer Spielerin.</li>
+<li><b>Fliegender Wechsel:</b> Wie im Eishockey kann jederzeit gewechselt werden, und das ist ausdrücklich erwünscht. Wer aufs Eis möchte, tippt der eigenen Person auf dem Stuhl leise auf die Schulter. Diese steht sofort auf, und ihr übernehmt den Platz. Der Wechsel geschieht leise, ohne Kommentar und ohne die Debatte zu unterbrechen. Gewechselt wird nur innerhalb der eigenen Gruppe.</li>
+<li><b>Alle aufs Eis:</b> Jede und jeder muss mindestens einmal aufs Eis und dort mindestens eine Wortmeldung machen. Ein zweites Mal darf jemand erst aufs Eis, wenn alle aus der eigenen Gruppe schon einmal dran waren.</li>
+</ul>
+<div class="regel j"><b class="kl">Paragrafen-Joker</b>Jede Gruppe hat zwei Joker auf ihrer Rollenkarte. Wer auf dem Eis einen Joker spielt, sagt „Joker!“, liest den Artikel vor und erklärt in einem Satz, was er für eure Position bedeutet. <b>Jede Gruppe muss mindestens einen Joker spielen.</b> Jeder Joker darf nur einmal gespielt werden.</div>
+<div class="regel"><b class="kl">Fairplay-Regel</b>Wer spricht, geht auf das Gesagte der Person davor ein (zustimmen, widersprechen oder nachfragen). Hilfen findet ihr im Reiter 4.</div></div>
+<div class="phase"><h3>Phase 5 · Auswertung <span class="zeit">8 Min.</span></h3>
+<ol>
+<li>Stellt euch noch einmal auf der Meinungslinie auf. Hat sich euer Platz verändert? Warum?</li>
+<li>Welches Argument hat euch am meisten überzeugt? Welcher Joker hatte das größte Gewicht?</li>
+<li>Gibt es einen Kompromiss, dem alle vier Gruppen zustimmen könnten? Denkt zum Beispiel an: Wer bezahlt? Wer nimmt die Geretteten auf? Gibt es Lösungen ohne eigene EU-Mission?</li>
+</ol></div>
+<p class="summe">Zeitplan: 7 Min. Einstieg · 3 Min. Gruppen · 12 Min. Erarbeitung · 15 Min. Debatte · 8 Min. Auswertung = 45 Min.</p>
+</article>
+<aside class="seite">
+<div class="karte"><h3>Die Debattenfrage</h3><p class="frage">Soll die Europäische Union eine eigene staatliche Seenotrettungsmission im Mittelmeer aufbauen?</p></div>
+<div class="karte"><h3>Die Gruppen</h3>
+<p><b style="color:var(--pro)">Pro A</b> · Kapitänin eines Rettungsschiffs</p>
+<p><b style="color:var(--pro)">Pro B</b> · Menschenrechtsanwältin</p>
+<p><b style="color:var(--contra)">Contra C</b> · Innenministerium eines Küstenstaats</p>
+<p><b style="color:var(--contra)">Contra D</b> · Abgeordnete im Europäischen Parlament</p></div>
+<div class="karte"><h3>Euer Material</h3><p>M10 „Zivile Seenotrettung im Mittelmeer“, der Text zum Fall Sea-Watch 3 und die Rechtsquellen aus der letzten Stunde: Allgemeine Erklärung der Menschenrechte, Genfer Flüchtlingskonvention, Charta der Grundrechte der EU.</p></div>
+</aside>
+</div>
+</section>
+
+<!-- 3 · ROLLEN -->
+<section class="tabpanel" data-panel="2" hidden>
+<p class="hinweis">Jede Gruppe bearbeitet nur ihre eigene Karte. Erstellt zuerst einen Screenshot eurer Karte mit den Jokern und fügt ihn in OneNote ein. Die Beispielargumente erscheinen erst nach Eingabe des Codes eurer Gruppe. Alle Rollen sind erfunden.</p>
+<div class="rollen"><article class="rolle pro">
+<div class="tag">Pro · Gruppe A</div>
+<h3>Die Kapitänin eines Rettungsschiffs</h3>
+<p>Ihr seid Kapitänin und Crew der „Aurora“. Seit Jahren rettet ihr Menschen im Mittelmeer, mit Spendengeld und vielen Ehrenamtlichen. Ihr fordert: Die Staaten müssen diese Aufgabe endlich selbst übernehmen.</p>
+<p class="lf">Leitfragen</p>
+<ol><li>Was erlebt ihr, nachdem ihr Menschen gerettet habt (Hafenzuweisung, Wartezeiten, Festsetzungen)?</li><li>Warum können private Organisationen diese Aufgabe auf Dauer nicht allein erfüllen?</li><li>Was würde sich für Menschen in Seenot ändern, wenn die EU selbst rettet?</li></ol>
+<p class="lf">Eure Paragrafen-Joker</p>
+<div class="joker">
+<div class="jk"><b>Joker 1 · Seerecht (M10, Z. 4–12)</b>Nach Seerecht ist <q>jeder Kapitän und jede Kapitänin auf hoher See […] verpflichtet, […] bei Seenot unverzüglich Hilfe zu leisten.</q> Die Geretteten müssen in einen sicheren Hafen gebracht werden.</div>
+<div class="jk"><b>Joker 2 · EU-Grundrechtecharta, Art. 2</b><q>Jede Person hat das Recht auf Leben.</q></div>
+</div>
+<div class="code" data-role="A"><div class="zu"><label for="cA">Code der Gruppe A</label><input id="cA" inputmode="numeric" maxlength="4" autocomplete="off"><button type="button">Freischalten</button></div><p class="msg" aria-live="polite"></p><div class="muster" hidden></div></div>
+</article><article class="rolle pro">
+<div class="tag">Pro · Gruppe B</div>
+<h3>Eine Menschenrechtsanwältin</h3>
+<p>Ihr seid eine Anwältin und ihr Team. Ihr beratet Organisationen im Flüchtlingsrecht. Ihr meint: Menschenleben zu schützen ist eine Pflicht der Staaten, nicht von Freiwilligen.</p>
+<p class="lf">Leitfragen</p>
+<ol><li>Welche Pflichten haben Staaten nach dem Seerecht und nach den Menschenrechten?</li><li>Warum dürfen Gerettete nicht nach Libyen zurückgebracht werden? (Text zur Sea-Watch 3)</li><li>Warum reicht es nicht, wenn Privatleute diese Pflichten erfüllen?</li></ol>
+<p class="lf">Eure Paragrafen-Joker</p>
+<div class="joker">
+<div class="jk"><b>Joker 1 · Genfer Flüchtlingskonvention, Art. 33</b>Kein Staat darf einen Flüchtling in ein Gebiet zurückweisen, in dem sein Leben oder seine Freiheit bedroht ist <i>(Non-Refoulement, vereinfacht)</i>.</div>
+<div class="jk"><b>Joker 2 · Allgemeine Erklärung der Menschenrechte, Art. 14</b><q>Jeder hat das Recht, in anderen Ländern vor Verfolgung Asyl zu suchen und zu genießen.</q></div>
+</div>
+<div class="code" data-role="B"><div class="zu"><label for="cB">Code der Gruppe B</label><input id="cB" inputmode="numeric" maxlength="4" autocomplete="off"><button type="button">Freischalten</button></div><p class="msg" aria-live="polite"></p><div class="muster" hidden></div></div>
+</article><article class="rolle contra">
+<div class="tag">Contra · Gruppe C</div>
+<h3>Das Innenministerium eines Küstenstaats</h3>
+<p>Ihr arbeitet im Innenministerium eines Mittelmeerstaats, an dessen Küsten viele Boote ankommen, zum Beispiel Italien oder Malta. Ihr fürchtet: Eine EU-Mission rettet zwar gemeinsam, aber die Folgen tragt ihr allein.</p>
+<p class="lf">Leitfragen</p>
+<ol><li>Wer ist für die Geretteten zuständig, wenn sie an Land sind, und wer bezahlt Unterkunft und Asylverfahren?</li><li>Was bedeuten Küstenmeer und Hoheitsgewalt für eure Entscheidungen? (M10, Z. 12–19)</li><li>Unter welchen Bedingungen könntet ihr einer EU-Mission vielleicht doch zustimmen?</li></ol>
+<p class="lf">Eure Paragrafen-Joker</p>
+<div class="joker">
+<div class="jk"><b>Joker 1 · Seerecht (M10, Z. 12–15)</b><q>Aus der Rettungspflicht folgt keine Pflicht der Küstenstaaten, ihre Häfen zu öffnen und die in Seenot Geratenen aufzunehmen.</q></div>
+<div class="jk"><b>Joker 2 · Hoheitsgewalt (M10, Z. 16–19)</b><q>Das Küstenmeer und die Hafenzufahrten sind Staatsgebiet des Küstenlandes und stehen damit unter dessen alleiniger Hoheitsgewalt.</q></div>
+</div>
+<div class="code" data-role="C"><div class="zu"><label for="cC">Code der Gruppe C</label><input id="cC" inputmode="numeric" maxlength="4" autocomplete="off"><button type="button">Freischalten</button></div><p class="msg" aria-live="polite"></p><div class="muster" hidden></div></div>
+</article><article class="rolle contra">
+<div class="tag">Contra · Gruppe D</div>
+<h3>Eine Abgeordnete im Europäischen Parlament</h3>
+<p>Ihr sitzt im Europäischen Parlament. Für euch ist klar: Wer in Seenot ist, muss gerettet werden. Aber eine eigene EU-Mission löst aus eurer Sicht das eigentliche Problem nicht und kostet viel Geld.</p>
+<p class="lf">Leitfragen</p>
+<ol><li>Warum steigen Menschen überhaupt in die Boote, und wo könnte die EU stattdessen ansetzen?</li><li>Wie könnte die EU das Geschäft der Schlepper bekämpfen?</li><li>Welche Folgen einer EU-Mission bedenken die Befürworter vielleicht nicht?</li></ol>
+<p class="lf">Eure Paragrafen-Joker</p>
+<div class="joker">
+<div class="jk"><b>Joker 1 · Allgemeine Erklärung der Menschenrechte, Art. 13</b>Jeder darf sich innerhalb seines Staates frei bewegen und jedes Land verlassen. Ein Recht, in ein <b>anderes</b> Land einzureisen, steht dort nicht.</div>
+<div class="jk"><b>Joker 2 · Genfer Flüchtlingskonvention, Art. 1A</b>Flüchtling ist, wer begründete Furcht vor Verfolgung hat: wegen Rasse, Religion, Nationalität, Zugehörigkeit zu einer sozialen Gruppe oder politischer Überzeugung <i>(vereinfacht)</i>.</div>
+</div>
+<div class="code" data-role="D"><div class="zu"><label for="cD">Code der Gruppe D</label><input id="cD" inputmode="numeric" maxlength="4" autocomplete="off"><button type="button">Freischalten</button></div><p class="msg" aria-live="polite"></p><div class="muster" hidden></div></div>
+</article></div>
+</section>
+
+<!-- 4 · FORMULIERUNGSHILFEN -->
+<section class="tabpanel" data-panel="3" hidden>
+<p class="hinweis">Nutzt diese Satzanfänge, um in der Debatte auf andere einzugehen.</p>
+<div class="formules">
+<div class="fg"><h3>Meinung sagen</h3><ul><li>Ich bin der Meinung, dass …</li><li>Aus unserer Sicht …</li><li>Für uns ist besonders wichtig, dass …</li></ul></div>
+<div class="fg"><h3>Zustimmen</h3><ul><li>Da hast du recht, …</li><li>Ich stimme dir zu, weil …</li><li>Das sehen wir genauso.</li></ul></div>
+<div class="fg"><h3>Widersprechen</h3><ul><li>Das sehe ich anders, denn …</li><li>Da muss ich widersprechen: …</li><li>Das stimmt so nicht, weil …</li></ul></div>
+<div class="fg"><h3>Nachfragen</h3><ul><li>Wie meinst du das genau?</li><li>Kannst du ein Beispiel nennen?</li><li>Woher weißt du das? Gibt es dafür Belege?</li></ul></div>
+<div class="fg"><h3>Begründen</h3><ul><li>Das zeigt sich zum Beispiel daran, dass …</li><li>Im Text M10 steht, dass …</li><li>Nach Angaben von … waren es …</li></ul></div>
+<div class="fg recht"><h3>Sich auf Recht berufen</h3><ul><li>Joker! Laut Artikel … steht jedem Menschen … zu.</li><li>Das Seerecht verpflichtet …, aber es verpflichtet nicht …</li><li>Dieser Artikel zeigt, dass …</li><li>Das gilt aber nur, wenn …</li></ul></div>
+<div class="fg"><h3>Kompromiss suchen</h3><ul><li>Einerseits …, andererseits …</li><li>Wie wäre es, wenn …?</li><li>Darauf könnten wir uns einigen: …</li></ul></div>
+</div>
+</section>
+</div>
+
+<script>
+(function(){
+var tabs=[].slice.call(document.querySelectorAll('nav.steps button')),panels=[].slice.call(document.querySelectorAll('.tabpanel'));
+function zeige(n){tabs.forEach(function(b){b.setAttribute('aria-selected',String(b.dataset.tab===String(n)));});panels.forEach(function(p){p.hidden=p.dataset.panel!==String(n);});try{localStorage.setItem('see9e2_tab',String(n));}catch(e){}}
+tabs.forEach(function(b){b.addEventListener('click',function(){zeige(b.dataset.tab);window.scrollTo({top:0});});});
+var st='0';try{st=localStorage.getItem('see9e2_tab')||'0';}catch(e){}zeige(st);
+var DATA={"A": "fXBDcCZjZSoPGgT07+r/wdDM2tHbqb+9+iFQ1KaNbDBTJzBEGgkHPSZtXVgKBk284LXL9fuH53sGoKyx9raQhNKBiixpZXTrtQkLayRxcyURSwgVHPOr8//KyZTFy6Kxpre2j4aSiChld3JWBkpGMi07jPg3FAgQH/Cnx/P6zd/Gydq4uqK1j5mAjndyan4AT05HThJnLzE/QykzOQyj4+Ly+sDL2Zuso7b3gYibgGNqbmZ4e0lPXRoRKDg6OkNYP0pPoK7NtYibilVEVf3hyczLqT9aa2dsOkZOWhZsMzU8PzoCHRQT4ez1t8XT3J/gq7i7/LqGmNi9ZmV9c2sDRVxZWjsvNDMcRE9Y6O+xmZzOwpGA3PmcsajDkJGEm2Z+Mnl6REdZXy04J21YSQ1NoMv/7vD3wsWYzaaup6L/lp6B24hpZ2M7TURHUSE0IScFQiOs2Bji5bjg1omU8t6tvvKotoKK14xheDNjRUFKXyEsLG8yNwQDDFrq6rTT9s3D08/Fq6u1so2e39d3aS9kSUcLS1VbZ6nYxCISBhkN4nISB7/Fw5f9qaa/+cSojpBoIkphe39FTlYaJyImdg0GBAYOEev9+OnPy93et6e7uo+MjoHciXJ5fH9NB11eTSZwATg3BQgRHqj59v7QhurdpKfr/ezs1cuRlHBgcWV+TkQSChF8eWJ7PAsUEqTg6uDUxc7c2cq9v/bmzIudyPU/fHslI04QYFI6ajs2BgMBU/r3q/j58M7MmP2mq7Ds48ySzNusaWdjO0xPXhcCNIzvCAgKBw5etbuqr4PBdwDNp7Wgr/+Nm5STKE52YlBVTFssIyUrfCQOHREW5qfH8/rN38bJ2ri6sqnIhJqUbHIvfkVKWQEccSVrPTMNRycVF+r29Lv+2d3beGy/taPIxocwpGxsezxoSEUYaTMiOjI6DVATGVGwofvylqCP263487HeqI6Lmd5Uf210R0IUTPznOD4vZVBBFUWoSQ/1wdTJcHyup7u5/rSIkJZicnd+MgNFXF8fBCE7IQoFHAPhpqfekZKHj+aQ5/nvOGN0xs7WI3hzd2tJQBdULj5zOQ0FBweg7urh+/uJi/3TraL0pauCkYaXlm9mcjtlQ0BELSkhcw0LH08RG+/5uMnAz93Q2aa+8q6xiM6xl31taXJRQUpdYDWI6y47RxgbEu3i+Pr60ZDE1M3sgaWvxtbcm204BS8PV0cRAFouPXg5DwYHBUKh9/W5oZDMif+hr/OQgYGKnXNnYnt5PlRKX05jMT0zMw8VGxgX+LSrtMqUk1VEWJ22lJaegZuNdGhwc0VBURZTLDM5PjFMIxIV++n78sqGzt3uIEtT4LyV1cSYPUrXoHhPWVFTWmwPOS8fBQEDvrqg8Z6C7sbS2+eYrK+HjpHWlm0wdn5tDGhWWCAwNj4QFQwb8uvt+7x8JzXr2aqiuqK2hZmR261pfnhpXFnRt9hmZ2FQUFhGXBjm5fy6yMLd2NrjmLu1qImHhJ4kKnd2V1UPYSU2PzoyOQIFWAD2p/nz99GQcSfdqbyxuoCYh5JqJmnQnEpZSlIQZw42LhAEHBMW5/X8/7/fy97epuqYuIqAg5prdm4jPFBGX01IKCYgNywXAh0LF+ngt+7GzpPEsKOmtIWMj4rcsmJpfXRQSl1CSyY8Iik6BR0SW+Hks/PByI/7pbCgurK4k5iUOadpcHNtTR4OFFslOGk=", "B": "d3w/dDxnYSYVBgjw5e77/drAxtWhrbuxwB1c0KyJaCxaKwxAAA0DMTxxUVwAAklA6rnf/cbGwZSz3KMTYK+diZbXantgM0xQUU5PMy0+MTsJBRZCuKztqoDbysOc6aKvsKPDiYGV30h1bX5ODFhDWSAzczEKQwsR8l/K/PD8wsHd3q2tuvOalpuDOKR+fnl7CENWSmQOKjoTPAMVEgni7/Djxoic8s2w/u/oycyemZgobn04QEZdFAVqZhM0OhUYGVeryebnsYSChpXgiKKy/LuTkplwZmE0SH5JVVIbFC8wPgUOEV9fwvz6/NrJ3tDZ6LK9vMSkiphk0StDdX4HSPuLMS4xPX8AGQoI5azK4vrPxtHd5K2mt4iry7aOnm57cXtPQVNWUWST8zkFHgcWD/vi/baYjMPd/rX3vLXl247GvGZhenY/dvOTWCs7Lj4vHQkUQris7aqA08LSxd6p7LGkl8iflpZqMO2bvl9CVFQtNTYqRCwdAGL/F7D6WBvemPCmrrgQY4eYm550aSs/SE1fRxg+Nj10MzoKXSsa8+/wt5CElOmR5OYtW3PVwtncRmZwcARiXUBuH3hjfD8CHlgw5uby9u2E9sN4fK+jo7CBiZSLb2xhYkVxX1lTVWcom+sRDhEdX8P1/f7U2M7D2eipuruMl8+Qb41/eHV1B1ZNRYD0Nzg4ARIdGuPk/7frzdXX3art75GJsY7Qua4qQXFkUEFbXR8pk/MoExgOVxjh4uD914P90aPXv/C5somEmZt3bXozakpUD0yD8DkzOUgCAFj36uz81P3KwpzWpq+wso3GyNyTbS4FJ0xFFQtedgIhKxBDHRH0C+7+sLvDzdbZ47imEGOClYHBPCNpKTxnRRNSIS4uOgR/KgMFF6fu/fzMxdnHk+S1oa+Tj4OSlWxiZzhBSkEUMlooOCgoFBgZFvfk/fD3wcOP7aW+rba0moKd2GVtL1hBcU8cHFUuLzAjQwwVAF/J9erpjoz80s7ooqGsloqBn3TTK3t9dUkMU1IqJnQSLB0cTxbl5Pm3793E292q4+eVkqvF0M3PLiIkOE9BCjkDKDlxZwJSLBsd/eXkWxjRy92n1K65qPuDiYrXRl0uLzBGDg9/KSlrEglIBRYK8eX7tNP2yNic0qnssb+RjYbTuHZlYX9SSUhfSC0kOzkWFw5U4QrtsNH+yd/b36amoxBjlpSK23Vibzd4SVQTaiEgJyBAPh4WXDfi7v35jYjj1tGq8LyyhcymkpJ7ZHt9SgNZWzIfIjguPglMM7Q/++D28YTV3c+ypaW8uYbHnzugcHxgDD9dVU5XLikqI0MbHRZf5f6v3MzN3tXLC3uhvI2EhJFpiyUsM3dOEjILbD04bWMAGRlb4+Dq5O+VhdTf5v3ztt6bgpXcvGJrfXlQTV1HWmQjLjwUTB0eGeTr9vHHy9uO/JCp7vw5Z3K9hCNvfXFrBFtKUi5sBjIyGwQbHerx6vfI64vRyd3nibG5kY2dgJoq8o+HHE5ZCQAqeR6b0gQDHeMX7rDd9dPb18W38uj8vdrQq5pzLHhjdUVKRxhsAj0gTn9aQ1VVp879/oPM0cGflrW7r5WCjNebbW9nOEFQD1UiWjlwMjIEBAxX9uW01vbKwsrSs6nn96+HiZeddm0vYU1sC/OgWSI+NDIBDRpdX9H+67vh39LbnLKy86uRgIeRbt9iY2g7QkVWFw4tOiA8DBUBCeXv4+OylIjX0bL9", "C": "fHY7eidtXSAOHAwO7vT3+9HKwtvap6e3+ydYzrRuZX5hfAdlExYrdnVpKjJZe0cW6rOr9KH+2sCboKG6pIKDj5qZYmgv2p9ATkcfSykiPihDPgMXHv3g9f7HxsvD+/flsePHrSxFcHZue3J7QkMbTy0pdx6czRUXFaX8+vLJzsSTyKmyqqvDl4WGmoxiYzt7T0FSX1EgNDc1RScBH+Ti/uD6wtHO1bfi45ju7svRodQjPCH0n7oCCxJrbw8iEksOFg+n1Ort19fF0szOob2yuYuZ15CQZXRmO05KR1kkaxo1MQ4FBw2vou/8+r7vch/cpqP3rKrJMESdY2FreQEDcB0ddnSt2fBTXlxRQqj98qSpkdvfgfWx7J+Mis6xbmdtdnMHUl1YJCcldSg3FVEaFu/o/villZzQheWOu7SJy52Wk2kma3BGAm5gH0wiJS8/F0FXHRDk/vf1hcvH0uGGr72uhI6KlyNrZTVWakZdUl8tYXcbPgUHE1vq6+vlgezY2tikrqq3j4OFkd+faT87T01ZUkRUPD00L0lPOBLz+OXh+tLIyJm2rK/1nq2enY2fcWt2fm1MXRJZIDUvPw0OBFMZ7uOv0mAe2MHa0LSluruXiJnY30J/d3JLSg5+LzgvPzNHEQYco87q+O/7w8TI2+O+vri7yYCRk2tqYnsB6JZRWDUqLioXBx9bQ1Hr+KWQn8HeiIOr7YG4jYOLlGl/bzNYVUBOUTE3JTJlYkgTRVrO5OO2fSkt/9q3qu6ZjpiegYhq5I+FA0pKQR93MzA3MwYDV0RPuKC9qZWempeyqKK8s8eDhpduY2c1bGpGUE9WKi4/djgMARcP8er6t9TFzpPZrqPvkoyRn5CR3nB0cm5ESF9TUS1zMzcJCgcZoezv5+/GwcrX7eKFtLy2x5SSlGZgN1x+QUESTDA9KjJBDwMWXcrv/OrKzcWV3duiv7+/l8PL2ZNgLRgnSUYQCyN1DyEuE0YLEOai3fDt6sLY18+tqve9sypXgJ5rNTI4QxUK8KElIz15BgsFEF8z7uLo88zDl93ep73ytoSBzpJzeH4zb0JCSldvYjwwMTBHAhIZ6632+vPMk/fu6Jy6toCfj53dcWN9e0pMT1lWXS9xPzsRDAIQX+z6/PLCysCb4byvof2Dj4rZRGd5cGtqQkVeVGMsIjAxAB4fD6uzofvIlaCPkrKq8eWHi53VnJJmYmgnAUpQFAF1MWwfDApOMOTs7/3uws/b3OOxqrKr/pGYnpZvaH51d10JDhQncW614fU9sNnv9Or3x4LC3c2etKWpv4qZkoLTKXZgb1dGQFwkJWoeOAkVDBHm7KV3HwKb08mE/6/pmxxflJ6SZmdrN2BFXkRSNTJ1ZUwAVVUoF/Wx9/vQ3tLYn6e6t7aEgYqSbytvYWlVT0FSJixxdR4rBBlbD+3+8uT6idbb3KChq/eqKFaAiWJoeHhASk4VTVszJT4uQyASGAzq+/f1i4/v1aS56ra0iYPPtGpxeHxwcAdeU1QmbTAzLQwQGg/gr9jy09/P2tGyqKj5lYeZhpyWbnR5bgNJVkUfGSE9OQkKA1fv/viz/MmG2tewp7mw/5UkTYiOZmM5KjBNWkQF", "D": "enI5dTlhXycIGA7x4Oj1/NfOwNSkq6Ww/SNa0bqSZ3lneAVtDRopcXNtKA1XZ0UR7Lep+5/ww8bcoqW0t/2amZSNcSlCbExVWV5QJHNxdj9bSTgc7/by/fjPjdfV1KylsLfFn56HIU5/eHhGBQ1vWDcvOjUGEB8SUaHM4/To3Y3A16HptbCPxauekWZsYzl5QFoVci0sPDQqAAMVHBH6o7XdxNqR8qSpqfG7IlWf2ZhsZ3A5bExCRlQuI3Euns0fEFnn7OLmxNeN2NPhgaS1u4DJnJchYXR7PWlIQ1JIJyshKkhJBBvlpcPw/snLzMvRBm27vYSXn9WUb3t0amlASEdNa3V+OQhbZ00R6Lex+6P2yt3VpLWhsK/Bj5SSPq1gZX9ARwsJbidzcRkIDE0qHu3l8OnRwMOVy6S/tbC4h4ib2WRnMXFEVw1WWCeK6TEvCQAWEeTrsVYBw8jD39yhv6H5zaTAxS0lVz89ExAEFx0BIDB5JDBRBhLt4eX8vcDFx5mCrKK2iSZJl4khc2hrbkZBWVgmID91KA8JURQU/a3B68THwty1trmwvJWMg9mHcHp0dExAX1RPIyg4LTgHQVUd5OT44YHCzMOdr6CusanFjIeKdSViej1XRFRVWGkPOjYRDFEU4+no9vjPh5GW0az33+WNjM/Jnz9DeHp1XQ1fXCEsI3UIFhlRO+1KMfr10cXc16b/7fq/382/mJ5hLXF8Vwl2UC8jKCN9JwWuxR7t/fnwz8LC3tKvu7S3qYCCm9ktSGNhDwUccBRhISwtfQscB1nA6+Ll79TO2ZncvKv1ioaBhIF7KS1meFMJW1xPIyY5PhVFBhwP5aOxzvjbjdvMt+mwoJLFmpiPdXpucXxDXVlQIi00O30mH7LFE+3o+7nOxtzYtenttK+JKkmViSVicHBPBXBGRC1jcRw0BwhVNOz64vzOy41yGa+tqKupxYecmmlxYjV5QF9QVxFpKTQqFkkHHOTp6LHaxNvIzcmgvbD5kpUyUYlkfzFjaFvuiVouIjQ9EwADURBCNf7q+MuHiZatrO/f4Y2Ez8WfN0DWr0JFWFYpIG0QMxMMBAMK7Pv+7M/Ci4mSo/PxlLyHjp2cJWt0c+KZX1JVNSwjdX0BCAYKoeD4+/iB4NjKzqCiu/mBgIOQanEtZ3JTCUlcT2UCluUSERRVGejosVoBy8jH36Sho6HBloSSlWR7aGs9QFtGWikgODs4D00dutn6/uG50MfVlZKmpb24kZmIi91rZnZxAVZSXVEkLjktOBsIVTvq5uXwgcnCws6ioaS6toCH1dHjhY9FaE1BHH9cIjk6K4fp7Vyvpczy9dXcw96H5Y28vJKA0aGVZH50OXRaWRVMKDolJwgRGRQTr6nI8PPAiebNtKG4sP2Xgp/Zzzk/JjlDSF9RYS4oODMEB00KEunq/fzPhfTT26SmpeL9op+cjWxidGcBR0hLSiQgKzwxC0kcEfPgsdj41cXe3djn8fq1jNf7yS5wYS8hRUBbGV4pKCYqXEcWEl+/sfOn2cDIlf6grrS7koCEhZghemx+aQVfXFwtKTQ8PgkZS0VS67O1eyU399m0pqWlqJOajJqVYGc1Y1QFU1BWguk8KTsMA1Ud5Pz059WF59DVs7OosbORjNvZQ2xiNXlARVhXHSw/ISsMBxoQ76XA9PPSysXc0+srVUXdh4PLwWMzXNqrTkFcWi0scRQPERoeD/Wzsbb/m4nx0KTlg7CplZifno55a3lwRkFFFSYsISV9FgwEDRj3qfNaHdeR1NGtqPGKvoGEk59gKWR7RQVm8oEyPSg3LhEIFA3k67+1ysjfkc7SpaGwt8WamJAha2RydVUJTFtOJiE0PwcAH1ld9uTjufXIwcHcq+m/oJPFiJiTZClocHpAR1AZBBB8GDQSHhgWE6nrViXXidXQr+WrsLGSioWckyVecH4PGR5RVDdz"};
+function dec(b64,code){try{var bin=atob(b64),k=new TextEncoder().encode(code),o=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)o[i]=bin.charCodeAt(i)^((k[i%k.length]+i*7)&255);var s=new TextDecoder('utf-8').decode(o);return s.indexOf('OK|')===0?s.slice(3):null;}catch(e){return null;}}
+[].slice.call(document.querySelectorAll('.code')).forEach(function(box){
+  var r=box.dataset.role,inp=box.querySelector('input'),msg=box.querySelector('.msg'),mu=box.querySelector('.muster');
+  function los(){var c=(inp.value||'').trim(),h=c.length===4?dec(DATA[r],c):null;
+    if(h){mu.innerHTML=h;mu.hidden=false;msg.textContent='';box.querySelector('.zu').hidden=true;}else msg.textContent='Dieser Code passt nicht zu eurer Gruppe.';}
+  box.querySelector('button').addEventListener('click',los);inp.addEventListener('keydown',function(e){if(e.key==='Enter')los();});
+});
+})();
+</script>
+</body>
+</html>
