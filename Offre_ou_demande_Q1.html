@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Offre ou demande ?</title>
+<meta name="claude:search" content="Page d'exercices en français pour un cours de sciences sociales : neuf cas courts à classer entre politique de l'offre et politique de la demande, avec critère décisif, cartes d'aide et correction immédiate. Onglets par niveau de difficulté et une tâche de changement de perspective. Fiche interactive bleu nuit et ocre.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* Layout wie die Keynes-Seite; Farben: Nachtblau + Ocker. */
+:root{
+  --bg:#eef0f4; --surface:#ffffff; --ink:#1a2233; --muted:#59627a; --rule:#d3d8e2; --tint:#f4f5f9;
+  --main:#1f2f4d; --acc:#8a6410; --acc-soft:#f3ead4; --on-main:#f3f5fa;
+  --good:#3d7a3a; --good-soft:#e3efe0; --bad:#b4441f; --bad-soft:#f7e4dc;
+  --display:"Zilla Slab",Rockwell,Georgia,serif;
+  --body:"Source Sans 3","Helvetica Neue",Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#11151f; --surface:#1a2030; --ink:#e4e8f2; --muted:#a0a9bf; --rule:#2d3548; --tint:#222a3c;
+    --main:#1f2f4d; --acc:#d9ad52; --acc-soft:#352c17; --on-main:#f3f5fa;
+    --good:#8cc685; --good-soft:#1f3320; --bad:#e58a63; --bad-soft:#3a2219; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#11151f; --surface:#1a2030; --ink:#e4e8f2; --muted:#a0a9bf; --rule:#2d3548; --tint:#222a3c;
+  --main:#1f2f4d; --acc:#d9ad52; --acc-soft:#352c17; --on-main:#f3f5fa;
+  --good:#8cc685; --good-soft:#1f3320; --bad:#e58a63; --bad-soft:#3a2219; color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:1.05rem;line-height:1.55}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.hero{background:var(--main);color:var(--on-main);margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.2rem);padding-bottom:1.8rem}
+.in{max-width:54rem;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.eyebrow{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;opacity:.75;margin:0 0 .6rem}
+h1{font-family:var(--display);font-weight:500;font-size:clamp(2.1rem,6vw,3.4rem);line-height:1.08;margin:0;text-wrap:balance}
+.who{margin:.7rem 0 0;opacity:.85}
+.start{margin:1.1rem 0 0;border-left:3px solid #e2bd6b;padding:.2rem 0 .2rem .8rem;max-width:44rem}
+.start b{display:block;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;opacity:.75}
+.start ol{margin:.3rem 0 0;padding-left:1.2rem}
+.start li{margin:.1rem 0}
+
+/* Reiter */
+.tabwrap{position:sticky;top:0;z-index:5;background:var(--bg);padding-top:.9rem;padding-bottom:.5rem;border-bottom:1px solid var(--rule)}
+nav.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--main);background:var(--surface)}
+:root[data-theme="dark"] nav.tabs{border-color:var(--rule)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) nav.tabs{border-color:var(--rule)}}
+nav.tabs button{border:0;border-right:1px solid var(--rule);background:transparent;text-align:left;padding:.55rem .75rem .6rem;cursor:pointer;min-width:0;position:relative}
+nav.tabs button:last-child{border-right:0}
+nav.tabs .n{display:block;font-family:var(--display);font-size:1.3rem;line-height:1;color:var(--acc);font-weight:700;letter-spacing:.05em}
+nav.tabs .t{display:block;font-weight:600;font-size:.9rem;line-height:1.2;margin-top:.15rem}
+nav.tabs .done{position:absolute;top:.45rem;right:.6rem;font-size:.78rem;font-weight:700;color:var(--good)}
+nav.tabs button[aria-selected="true"]{background:var(--main);color:var(--on-main)}
+nav.tabs button[aria-selected="true"] .n{color:#e2bd6b}
+nav.tabs button[aria-selected="true"] .done{color:#a6dca0}
+@media (max-width:40rem){nav.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}nav.tabs button:nth-child(2){border-right:0}nav.tabs button:nth-child(-n+2){border-bottom:1px solid var(--rule)}}
+
+main.in{padding-block:1.3rem 3rem}
+.panel{display:flex;flex-direction:column;gap:1.1rem}
+.panel[hidden]{display:none}
+section{background:var(--surface);border:1px solid var(--rule);border-radius:4px;padding:1.1rem 1.2rem}
+h2{font-family:var(--display);font-weight:700;font-size:1.5rem;margin:0 0 .3rem;line-height:1.2}
+h2 .n{font-family:var(--body);font-size:.8rem;font-weight:700;color:var(--acc);letter-spacing:.08em;display:block;text-transform:uppercase}
+h3{font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:1rem 0 .2rem}
+p{margin:.3rem 0 .7rem}
+.consigne{background:var(--acc-soft);border-left:4px solid var(--acc);padding:.6rem .8rem;border-radius:0 3px 3px 0;margin:.6rem 0 0}
+.de{font-size:.92rem;color:var(--muted)}
+.de b{font-size:.66rem;letter-spacing:.08em;border:1px solid var(--rule);padding:0 .25rem;margin-right:.3rem;font-weight:600}
+.note{font-size:.9rem;color:var(--muted)}
+
+/* Hilfekarten */
+details.aide{background:var(--surface);border:1px solid var(--rule);border-radius:4px}
+details.aide>summary{list-style:none;cursor:pointer;padding:.75rem 1.1rem;display:flex;align-items:baseline;gap:.7rem;flex-wrap:wrap}
+details.aide>summary::-webkit-details-marker{display:none}
+details.aide>summary::before{content:"+";font-weight:700;color:var(--acc);width:1rem;flex:none}
+details.aide[open]>summary::before{content:"–"}
+details.aide>summary .k{font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
+details.aide>summary .t{font-family:var(--display);font-weight:700;font-size:1.15rem}
+details.aide>summary .s{font-size:.88rem;color:var(--muted);margin-left:auto}
+details.aide .body{padding:.2rem 1.1rem 1rem;border-top:1px solid var(--rule)}
+.crit{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:.5rem;margin-top:.7rem}
+.crit div{background:var(--tint);border-radius:3px;padding:.5rem .7rem}
+.crit b{display:block;font-family:var(--display);font-size:1.05rem}
+.crit span{font-size:.93rem}
+ul.frames{margin:.4rem 0 0;padding-left:1.2rem}
+ul.frames li{margin:.2rem 0}
+
+/* Fallkarten */
+.case{background:var(--surface);border:1px solid var(--rule);border-left:5px solid var(--main);border-radius:4px;padding:1rem 1.2rem}
+:root[data-theme="dark"] .case{border-left-color:var(--acc)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .case{border-left-color:var(--acc)}}
+.case.solved{border-left-color:var(--good)}
+.case .head{display:flex;justify-content:space-between;align-items:baseline;gap:.6rem;flex-wrap:wrap}
+.case .lab{font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
+.case .stars{font-size:.85rem;color:var(--muted)}
+.case h2{font-size:1.3rem;margin:.1rem 0 .4rem}
+.case .txt{font-size:1.1rem;margin:.2rem 0 .8rem}
+.case .txt q{font-style:italic}
+.step{display:grid;grid-template-columns:11.5rem minmax(0,1fr);gap:.4rem .8rem;align-items:center;padding:.45rem 0;border-top:1px solid var(--rule)}
+.step .q{font-weight:600;font-size:.95rem}
+@media (max-width:36rem){.step{grid-template-columns:1fr}}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--rule);border-radius:3px;overflow:hidden;width:max-content;max-width:100%}
+.seg button{border:0;background:var(--surface);padding:.4rem .9rem;cursor:pointer;font-weight:600}
+.seg button+button{border-left:1px solid var(--rule)}
+.seg button[aria-pressed="true"]{background:var(--main);color:var(--on-main)}
+:root[data-theme="dark"] .seg button[aria-pressed="true"]{background:var(--acc);color:#1a1404}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .seg button[aria-pressed="true"]{background:var(--acc);color:#1a1404}}
+select.cr{border:1px solid var(--rule);background:var(--surface);padding:.4rem .5rem;border-radius:3px;max-width:100%}
+.mark-ok{box-shadow:0 0 0 2px var(--good)}
+.mark-no{box-shadow:0 0 0 2px var(--bad)}
+.row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-top:.8rem}
+.row[hidden]{display:none}
+.btn{border:1px solid var(--main);background:var(--main);color:var(--on-main);padding:.45rem .9rem;border-radius:3px;cursor:pointer;font-weight:600}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--rule)}
+.hbtn{border:1px solid var(--acc);background:transparent;color:var(--ink);padding:.3rem .8rem;border-radius:99px;cursor:pointer;font-size:.9rem;font-weight:600}
+.hint{margin:.5rem 0 0;padding:.45rem .7rem;background:var(--acc-soft);border-radius:3px;font-size:.97rem}
+.hint b{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);margin-right:.4rem}
+.fb{margin-top:.7rem;border-radius:3px;padding:.6rem .8rem;font-size:.98rem}
+.fb.good{background:var(--good-soft);border-left:4px solid var(--good)}
+.fb.badc{background:var(--bad-soft);border-left:4px solid var(--bad)}
+.fb p{margin:.2rem 0}
+.fb .real{margin-top:.5rem;padding-top:.45rem;border-top:1px dashed var(--rule);font-size:.93rem}
+.fb .real b{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);margin-right:.3rem}
+.write{margin-top:.7rem;font-size:.95rem;color:var(--muted)}
+.write i{color:var(--ink)}
+.next{align-self:flex-end}
+
+/* À vous */
+.situ{border:2px solid var(--main);border-radius:6px;padding:.8rem 1rem;margin-top:.5rem}
+:root[data-theme="dark"] .situ{border-color:var(--acc)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .situ{border-color:var(--acc)}}
+.situ ul{margin:.3rem 0 0;padding-left:1.2rem}
+.bank{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.6rem}
+.bank span{border:1px dashed var(--muted);border-radius:4px;padding:.35rem .65rem;font-size:.95rem}
+.lock input{width:7rem;border:1px solid var(--rule);background:var(--surface);padding:.4rem .6rem;border-radius:3px;letter-spacing:.2em}
+.msg{color:var(--bad);font-size:.9rem}
+.tw{overflow-x:auto;margin-top:.6rem}
+table.cmp{border-collapse:collapse;width:100%;min-width:30rem;font-size:.97rem}
+table.cmp th,table.cmp td{border:1px solid var(--rule);padding:.45rem .6rem;text-align:left;vertical-align:top}
+table.cmp thead th{background:var(--main);color:var(--on-main);font-family:var(--display);font-size:1.05rem}
+table.cmp ul{margin:0;padding-left:1.1rem}
+.model{border:2px solid var(--main);border-radius:6px;padding:.8rem 1rem;margin-top:.8rem}
+:root[data-theme="dark"] .model{border-color:var(--acc)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .model{border-color:var(--acc)}}
+.model p{margin:.25rem 0 .55rem}
+footer{font-size:.82rem;color:var(--muted);margin-top:1.6rem}
+</style>
+</head>
+<body>
+
+<header class="hero"><div class="in">
+  <p class="eyebrow">Sciences sociales bilingues · Q1 · Le rôle de l'État dans l'économie</p>
+  <h1>Politique de l'offre ou politique de la demande ?</h1>
+  <p class="who">Neuf cas à classer, du plus simple au plus difficile</p>
+  <div class="start"><b>Comment faire ?</b>
+    <ol>
+      <li>Lisez le cas.</li>
+      <li>Offre ou demande ? Choisissez.</li>
+      <li>Choisissez le critère décisif de votre tableau, puis vérifiez.</li>
+      <li>Dans OneNote : justifiez en une ou deux phrases.</li>
+    </ol>
+  </div>
+</div></header>
+
+<div class="tabwrap"><div class="in">
+  <nav class="tabs" role="tablist" aria-label="Niveaux">
+    <button role="tab" id="tab-n1" aria-controls="n1" aria-selected="true"><span class="n">★</span><span class="t">Les bases</span><span class="done" data-done="n1"></span></button>
+    <button role="tab" id="tab-n2" aria-controls="n2" aria-selected="false" tabindex="-1"><span class="n">★★</span><span class="t">Salaires et emploi</span><span class="done" data-done="n2"></span></button>
+    <button role="tab" id="tab-n3" aria-controls="n3" aria-selected="false" tabindex="-1"><span class="n">★★★</span><span class="t">Les pièges</span><span class="done" data-done="n3"></span></button>
+    <button role="tab" id="tab-av" aria-controls="av" aria-selected="false" tabindex="-1"><span class="n">→</span><span class="t">À vous !</span></button>
+  </nav>
+</div></div>
+
+<main class="in">
+  <div class="panel" id="n1" role="tabpanel" aria-labelledby="tab-n1"></div>
+  <div class="panel" id="n2" role="tabpanel" aria-labelledby="tab-n2" hidden></div>
+  <div class="panel" id="n3" role="tabpanel" aria-labelledby="tab-n3" hidden></div>
+
+  <div class="panel" id="av" role="tabpanel" aria-labelledby="tab-av" hidden>
+    <section>
+      <h2><span class="n">Changement de perspective</span>Que feriez-vous ?</h2>
+      <div class="situ">
+        <p><b>Le pays Économia est en récession :</b></p>
+        <ul>
+          <li>Le chômage monte à 9 %.</li>
+          <li>Les entreprises investissent très peu.</li>
+          <li>Les ménages sont inquiets et achètent moins.</li>
+        </ul>
+      </div>
+      <div class="consigne">Dans OneNote :<br>a) Proposez deux mesures du point de vue de la <b>politique de l'offre</b>.<br>b) Proposez deux mesures du point de vue de la <b>politique de la demande</b>.<br>Pour chaque mesure, expliquez en une phrase comment elle doit aider l'économie (<i>… pour que … / … afin de …</i>).</div>
+    </section>
+    <details class="aide"><summary><span class="k">Carte d'aide</span><span class="t">Une banque de mesures</span><span class="s">Ideen zum Auswählen</span></summary><div class="body">
+      <p>Vous n'avez pas d'idée ? Choisissez dans cette liste. Attention : les mesures sont mélangées.</p>
+      <div class="bank">
+        <span>baisser les impôts sur les bénéfices</span><span>verser une prime aux ménages</span><span>construire des écoles et des routes</span><span>supprimer des réglementations</span><span>augmenter le salaire minimum</span><span>baisser les cotisations sociales des employeurs</span><span>embaucher dans le secteur public</span><span>baisser la TVA</span>
+      </div>
+    </div></details>
+    <section>
+      <h2><span class="n">Pour aller plus loin</span>Et vous, que choisiriez-vous ?</h2>
+      <p>Quelle politique conseilleriez-vous à Économia ? Donnez votre avis en trois ou quatre phrases et utilisez au moins un critère : <i>l'efficacité, la rapidité, la dette publique, la justice sociale</i>.</p>
+    </section>
+    <section>
+      <h2><span class="n">Solution possible</span>Comparez</h2>
+      <div><form class="lock row" data-code="3486"><span>Code de l'enseignant :</span><input type="password" inputmode="numeric" autocomplete="off" maxlength="8" aria-label="Code"><button class="btn" type="submit">Afficher</button><span class="msg"></span></form></div>
+    </section>
+  </div>
+
+  <footer>Les cas sont inventés. Les exemples « Dans la réalité » sont simplifiés : dans la réalité, les gouvernements combinent souvent les deux politiques.</footer>
+</main>
+
+<template id="avTpl">
+  <div class="tw"><table class="cmp">
+    <thead><tr><th scope="col">Politique de l'offre</th><th scope="col">Politique de la demande</th></tr></thead>
+    <tbody><tr>
+      <td><ul>
+        <li>Baisser les impôts sur les bénéfices : les entreprises gagnent plus et investissent davantage.</li>
+        <li>Baisser les cotisations sociales des employeurs : le travail coûte moins cher, les entreprises embauchent.</li>
+        <li>Supprimer des réglementations : les entreprises produisent plus facilement.</li>
+      </ul></td>
+      <td><ul>
+        <li>Construire des écoles et des routes (à crédit) : l'État crée lui-même de la demande et des emplois.</li>
+        <li>Verser une prime aux ménages ou baisser la TVA : les ménages consomment plus.</li>
+        <li>Augmenter le salaire minimum : les salariés ont plus d'argent pour consommer.</li>
+      </ul></td>
+    </tr></tbody>
+  </table></div>
+  <div class="model">
+    <p><b>Idée centrale</b></p>
+    <p>La politique de l'offre aide d'abord les <b>entreprises</b> : si elles produisent dans de bonnes conditions, les emplois et les revenus suivent. L'État se retire.</p>
+    <p>La politique de la demande aide d'abord les <b>ménages et la consommation</b> : si la demande repart, les entreprises investissent à nouveau. L'État agit activement, de manière contra-cyclique.</p>
+  </div>
+</template>
+
+<script>
+(function(){
+  const CRIT=["Idée de base","Acteurs économiques","Marché libre","Conception de l'État","Vision des salaires"];
+  const LV={
+    n1:{title:"Niveau ★ : les bases",intro:"Trois cas assez clairs pour commencer.",cases:[
+      {t:"Moins d'impôts pour les entreprises",
+       txt:"Le gouvernement baisse l'impôt sur les bénéfices des entreprises de 30 % à 25 %. Objectif : que les entreprises gagnent plus et investissent davantage.",
+       a:"O",cr:[0,3],
+       h:["Qui reçoit de l'argent en premier : les entreprises ou les ménages ?","Denk an die Grundidee: Unternehmen sollen gute Renditen erzielen können."],
+       ex:"Les entreprises doivent pouvoir réaliser de bons rendements. L'État prélève moins et intervient moins : il crée de bonnes conditions pour l'offre.",
+       real:"France, 2018–2022 : l'impôt sur les sociétés baisse progressivement de 33,3 % à 25 %."},
+      {t:"De grands travaux en pleine crise",
+       txt:"En pleine récession, l'État construit des écoles, des routes et des lignes de train. Il emprunte de l'argent pour financer ces travaux.",
+       a:"D",cr:[0,3],
+       h:["Quand l'État agit-il ? Et que se passe-t-il pour les entreprises du bâtiment ?","Der Staat gleicht die fehlende Nachfrage aus – und zwar genau in der Krise."],
+       ex:"L'État est actif : il remplace la demande défaillante par ses propres dépenses, et cela de manière contra-cyclique, à crédit. Les entreprises reçoivent des commandes et embauchent.",
+       real:"États-Unis, années 1930 : avec le New Deal, le président Roosevelt finance de grands travaux (barrages, routes, ponts)."},
+      {t:"Privatiser et simplifier",
+       txt:"L'État vend ses parts dans la compagnie nationale de chemins de fer. En même temps, il supprime de nombreuses règles pour les entreprises.",
+       a:"O",cr:[3,2],
+       h:["L'État devient-il plus actif ou plus passif ?","Weniger Staatseigentum, weniger Regeln: Der Markt soll sich selbst regulieren."],
+       ex:"L'État se retire : moins de propriété aux mains de l'État, moins de réglementations. Selon la politique de l'offre, le marché libre trouve son équilibre tout seul et l'État ne doit pas le perturber.",
+       real:"Royaume-Uni, années 1980 : le gouvernement de Margaret Thatcher privatise de grandes entreprises publiques, par exemple le téléphone et le gaz."}
+    ]},
+    n2:{title:"Niveau ★★ : salaires et emploi",intro:"Ici, il faut bien regarder la ligne « Vision des salaires » de votre tableau.",cases:[
+      {t:"Un salaire minimum plus élevé",
+       txt:"Le salaire minimum passe de 10 à 12 euros de l'heure. La ministre du Travail explique : « Les salariés auront plus d'argent pour consommer. »",
+       a:"D",cr:[4],
+       h:["Pour la ministre, le salaire est-il surtout un coût ou surtout un revenu ?","Löhne als Nachfragefaktor: Wer mehr verdient, kann mehr kaufen."],
+       ex:"Ici, les salaires sont vus comme un facteur de la demande : avec plus de revenus, les ménages consomment plus, et les entreprises vendent plus.",
+       real:"Allemagne, octobre 2022 : le salaire minimum passe de 10,45 € à 12 € de l'heure."},
+      {t:"Le travail doit coûter moins cher",
+       txt:"Pour réduire le coût du travail, l'État baisse les cotisations sociales que les employeurs paient sur chaque salaire.",
+       a:"O",cr:[4,0],
+       h:["Le cas parle aussi des salaires. Mais de quel point de vue : celui des entreprises ou celui des ménages ?","Löhne als Kostenfaktor: Sinken die Kosten, steigen Gewinne und Investitionen."],
+       ex:"Ici, les salaires sont vus comme un facteur de coût. Si le travail coûte moins cher, les bénéfices augmentent, et les entreprises peuvent investir et embaucher.",
+       real:"France, depuis 2013 : le crédit d'impôt CICE, puis la baisse des cotisations patronales (2019), doivent réduire le coût du travail."},
+      {t:"Réformer le marché du travail",
+       txt:"Le chômage augmente. Le gouvernement réduit la durée des allocations chômage et rend le marché du travail plus flexible : il devient plus facile d'embaucher et de licencier.",
+       a:"O",cr:[2,1,3],
+       h:["Le gouvernement veut-il plus de demande ? Ou veut-il que le marché du travail fonctionne « tout seul » ?","Die Arbeitslosen sollen schneller eine Stelle annehmen (Anreiz), der Arbeitsmarkt soll sich selbst ins Gleichgewicht bringen."],
+       ex:"Le marché du travail doit retrouver son équilibre tout seul, avec moins de règles. Les acteurs sont vus comme rationnels : avec moins d'allocations, les chômeurs acceptent plus vite un emploi. L'État ne crée pas d'emplois lui-même.",
+       real:"Allemagne, 2003–2005 : l'Agenda 2010 (réformes Hartz) réduit la durée des allocations chômage et flexibilise le marché du travail."}
+    ]},
+    n3:{title:"Niveau ★★★ : les pièges",intro:"Attention : ces cas ressemblent à l'autre politique. Lisez bien qui est aidé et pourquoi.",cases:[
+      {t:"Une baisse d'impôt … pour qui ?",
+       txt:"Le gouvernement baisse la TVA pendant six mois. Les produits deviennent moins chers dans les magasins, et les ménages doivent acheter plus.",
+       a:"D",cr:[0,3],
+       h:["Une baisse d'impôt, c'est toujours la politique de l'offre ? Regardez qui paie la TVA et quel est l'objectif.","Die Mehrwertsteuer zahlen die Verbraucher. Ziel ist mehr Konsum, und das nur vorübergehend in der Krise."],
+       ex:"Piège ! Toute baisse d'impôt n'est pas de la politique de l'offre. Ici, ce sont les ménages qui profitent, et l'objectif est d'augmenter la consommation pendant une crise : c'est une mesure contra-cyclique de l'État pour soutenir la demande.",
+       real:"Allemagne, 2e semestre 2020 : pendant la crise du Covid, la TVA passe de 19 % à 16 % pour soutenir la consommation."},
+      {t:"Plus d'impôts en plein boom",
+       txt:"L'économie est en plein boom et les prix montent fortement. L'État augmente les impôts et réduit ses dépenses. Avec cet argent, il rembourse les dettes de la dernière crise.",
+       a:"D",cr:[0,3],
+       h:["Relisez la fin du texte sur la politique de la demande : que doit faire l'État en période de boom ?","Antizyklisch heißt in beide Richtungen: in der Krise mehr ausgeben, im Boom bremsen und Schulden zurückzahlen."],
+       ex:"Piège ! Cela ressemble à une politique d'austérité, mais c'est la deuxième moitié de la politique contra-cyclique de Keynes : en période de boom, l'État freine la demande pour qu'elle n'augmente pas trop, et il rembourse la dette contractée pendant la récession. L'État reste actif.",
+       real:"Allemagne, 1967 : la loi sur la stabilité (Stabilitätsgesetz) demande à l'État une politique conjoncturelle contra-cyclique, dans les deux sens."},
+      {t:"Négociations salariales",
+       txt:"Un syndicat demande une hausse des salaires de 6 % : « Les voitures n'achètent pas de voitures ! » Le patronat refuse : « Des salaires trop élevés freinent l'investissement. »",
+       two:true,cr:[4],
+       h:["Ici, il y a deux acteurs. Pour chacun : le salaire est-il un coût ou un revenu qui crée de la demande ?","Gewerkschaft: Löhne = Kaufkraft. Arbeitgeber: Löhne = Kosten."],
+       ex:"Le syndicat argumente comme la politique de la demande : les salariés sont aussi des clients (la citation de Henry Ford dans votre texte). Le patronat argumente comme la politique de l'offre : les salaires sont un coût qui diminue les bénéfices et donc les investissements.",
+       real:"Chaque année, des négociations salariales (conventions collectives) ont lieu en Allemagne, par exemple dans la métallurgie. Les deux arguments reviennent toujours."}
+    ]}
+  };
+  const ORDER=["n1","n2","n3","av"];
+  const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+  const AN={O:"Politique de l'offre",D:"Politique de la demande"};
+
+  const helpCards=`
+    <details class="aide"><summary><span class="k">Carte d'aide 1</span><span class="t">Les bonnes questions</span><span class="s">Woran erkenne ich den Ansatz?</span></summary><div class="body">
+      <div class="crit">
+        <div><b>Qui est aidé en premier ?</b><span>Les entreprises → plutôt l'offre. Les ménages et la consommation → plutôt la demande.</span></div>
+        <div><b>Que fait l'État ?</b><span>Il se retire, baisse les impôts des entreprises, supprime des règles → offre. Il dépense, investit, crée des emplois → demande.</span></div>
+        <div><b>Les salaires sont …</b><span>… un coût → offre. … un revenu qui crée de la demande → demande.</span></div>
+        <div><b>Le marché …</b><span>… retrouve son équilibre tout seul → offre. … est instable, il faut l'aider → demande.</span></div>
+      </div>
+    </div></details>
+    <details class="aide"><summary><span class="k">Carte d'aide 2</span><span class="t">Formulations utiles</span><span class="s">Satzanfänge für OneNote</span></summary><div class="body">
+      <ul class="frames">
+        <li>Il s'agit d'une mesure de politique de l'offre / de la demande, car …</li>
+        <li>Cette mesure aide d'abord les entreprises / les ménages : …</li>
+        <li>Ici, l'État est actif / passif : il …</li>
+        <li>Dans ce cas, les salaires sont considérés comme un facteur de coût / de demande.</li>
+        <li>À première vue, on pourrait penser que … Mais en réalité, …</li>
+      </ul>
+    </div></details>`;
+
+  function build(id){
+    const L=LV[id], i=ORDER.indexOf(id);
+    const off=id==="n1"?0:id==="n2"?3:6;
+    let h=`<section><h2><span class="n">${L.title}</span>${L.intro}</h2><p class="de"><b>DE</b>Die Hilfekarten sind freiwillig. Öffne sie nur, wenn du nicht weiterkommst.</p></section>${helpCards}`;
+    L.cases.forEach((c,k)=>{
+      const key=id+"-"+k, num=off+k+1;
+      const steps=c.two
+        ? `<div class="step"><span class="q">Le syndicat ?</span><span class="seg" data-g="${key}-s"><button type="button" aria-pressed="false" data-v="O">Offre</button><button type="button" aria-pressed="false" data-v="D">Demande</button></span></div>
+           <div class="step"><span class="q">Le patronat ?</span><span class="seg" data-g="${key}-p"><button type="button" aria-pressed="false" data-v="O">Offre</button><button type="button" aria-pressed="false" data-v="D">Demande</button></span></div>`
+        : `<div class="step"><span class="q">Offre ou demande ?</span><span class="seg" data-g="${key}-a"><button type="button" aria-pressed="false" data-v="O">Offre</button><button type="button" aria-pressed="false" data-v="D">Demande</button></span></div>`;
+      h+=`<article class="case" id="c-${key}">
+        <div class="head"><span class="lab">Cas ${num}</span><span class="stars">${"★".repeat(i+1)}</span></div>
+        <h2>${c.t}</h2>
+        <p class="txt">${c.txt}</p>
+        ${steps}
+        <div class="step"><span class="q">Critère décisif ?</span><select class="cr" data-cr="${key}" aria-label="Critère décisif, cas ${num}"><option value="">— choisir —</option>${CRIT.map((x,j)=>`<option value="${j}">${x}</option>`).join('')}</select></div>
+        <div class="row"><button class="btn" type="button" data-check="${key}">Vérifier</button><button class="hbtn" type="button" data-hint="${key}">Carte d'aide pour ce cas</button></div>
+        <div data-hints="${key}"></div>
+        <div data-fb="${key}"></div>
+      </article>`;
+    });
+    h+=`<button class="btn next" type="button" data-go="${ORDER[i+1]}">${i<2?'Niveau suivant':'À vous !'} →</button>`;
+    document.getElementById(id).innerHTML=h;
+  }
+  ["n1","n2","n3"].forEach(build);
+
+  /* Reiter */
+  const tabs=[...document.querySelectorAll('nav.tabs [role=tab]')];
+  function show(id,focus){
+    tabs.forEach(t=>{const on=t.getAttribute('aria-controls')===id; t.setAttribute('aria-selected',on); t.tabIndex=on?0:-1; if(on&&focus)t.focus();});
+    ORDER.forEach(p=>document.getElementById(p).hidden=(p!==id));
+    try{localStorage.setItem('od-tab',id);}catch(e){}
+    const top=document.querySelector('.tabwrap').getBoundingClientRect().top+window.scrollY;
+    if(window.scrollY>top) window.scrollTo({top:top});
+  }
+  tabs.forEach((t,k)=>{
+    t.addEventListener('click',()=>show(t.getAttribute('aria-controls')));
+    t.addEventListener('keydown',e=>{ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){ const n=tabs[(k+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length]; show(n.getAttribute('aria-controls'),true);} });
+  });
+  try{const s=localStorage.getItem('od-tab'); if(s&&ORDER.includes(s)) show(s);}catch(e){}
+
+  const getCase=key=>{const [id,k]=key.split('-'); return LV[id].cases[+k];};
+  const val=g=>{const b=document.querySelector(`[data-g="${g}"] [aria-pressed="true"]`); return b?b.dataset.v:null;};
+  const TRIES={}, SOLVED={}, SOLS={};
+  function updDone(){
+    ["n1","n2","n3"].forEach(id=>{ const n=LV[id].cases.filter((c,k)=>SOLVED[id+'-'+k]).length; document.querySelector(`[data-done="${id}"]`).textContent=n?n+'/3'+(n===3?' ✓':''):''; });
+  }
+
+  document.addEventListener('click',e=>{
+    const b=e.target.closest('button'); if(!b) return;
+    const seg=b.closest('.seg');
+    if(seg&&b.dataset.v){ seg.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b)); seg.classList.remove('mark-ok','mark-no'); return; }
+    if(b.dataset.hint){ const key=b.dataset.hint, c=getCase(key), box=document.querySelector(`[data-hints="${key}"]`), n=box.children.length;
+      const p=document.createElement('p'); p.className='hint'; p.innerHTML=(n===0?'<b>Aide</b>':'<b>DE</b>')+esc(c.h[n]); box.appendChild(p);
+      if(n===0) b.textContent='Encore une aide (DE)'; else b.remove(); return; }
+    if(b.dataset.check){ check(b.dataset.check); return; }
+    if(b.dataset.go){ show(b.dataset.go); return; }
+    if(b.dataset.sol){ document.querySelector(`[data-fb="${b.dataset.sol}"]`).innerHTML=SOLS[b.dataset.sol]; return; }
+  });
+  document.addEventListener('change',e=>{ if(e.target.matches('select.cr')) e.target.classList.remove('mark-ok','mark-no'); });
+
+  function check(key){
+    const c=getCase(key), fb=document.querySelector(`[data-fb="${key}"]`);
+    const sel=document.querySelector(`[data-cr="${key}"]`), cr=sel.value;
+    let okA, parts=[];
+    if(c.two){
+      const s=val(key+'-s'), p=val(key+'-p');
+      if(!s||!p||cr===''){ fb.innerHTML='<div class="fb badc"><p>Répondez d\'abord aux trois questions.</p></div>'; return; }
+      okA=(s==='D'&&p==='O');
+      mark(key+'-s',s==='D'); mark(key+'-p',p==='O');
+    } else {
+      const a=val(key+'-a');
+      if(!a||cr===''){ fb.innerHTML='<div class="fb badc"><p>Choisissez d\'abord « offre » ou « demande » et un critère.</p></div>'; return; }
+      okA=(a===c.a); mark(key+'-a',okA);
+    }
+    const okC=c.cr.includes(+cr);
+    sel.classList.remove('mark-ok','mark-no'); sel.classList.add(okC?'mark-ok':'mark-no');
+    TRIES[key]=(TRIES[key]||0)+1;
+    const crText=c.cr.map(j=>'« '+CRIT[j]+' »').join(' ou ');
+    const sol=`<p>${esc(c.ex)}</p><p class="note">Critère(s) possible(s) : ${crText}.</p><p class="real"><b>Dans la réalité</b>${esc(c.real)}</p>`;
+    const write=c.two?`<p class="write">Dans OneNote : <i>Le syndicat argumente comme la politique de … , car … Le patronat, lui, …</i></p>`:`<p class="write">Dans OneNote : <i>Il s'agit d'une mesure de politique ${c.a==='O'?"de l'offre":"de la demande"}, car …</i></p>`;
+    if(okA&&okC){
+      SOLVED[key]=true; document.getElementById('c-'+key).classList.add('solved');
+      fb.innerHTML=`<div class="fb good"><p><b>Bravo !</b> ${c.two?'Le syndicat : demande. Le patronat : offre.':AN[c.a]+'.'}</p>${sol}</div>${write}`;
+      updDone();
+    } else {
+      const msg=okA?'<p><b>Le bon choix, mais un autre critère convient mieux.</b> Quelle ligne de votre tableau explique le mieux ce cas ?</p>':'<p><b>Pas encore.</b> Relisez le cas et ouvrez la carte d\'aide pour ce cas. Puis vérifiez à nouveau.</p>';
+      fb.innerHTML=`<div class="fb badc">${msg}</div>`+(TRIES[key]>=2?`<div class="row"><button class="btn ghost" type="button" data-sol="${key}">Voir la solution</button></div>`:'');
+      SOLS[key]=`<div class="fb good"><p><b>Solution :</b> ${c.two?'le syndicat argumente comme la politique de la demande, le patronat comme la politique de l\'offre.':AN[c.a]+'.'}</p>${sol}</div>${write}`;
+    }
+  }
+  function mark(g,ok){ const s=document.querySelector(`[data-g="${g}"]`); s.classList.remove('mark-ok','mark-no'); s.classList.add(ok?'mark-ok':'mark-no'); }
+
+  document.addEventListener('submit',e=>{
+    const f=e.target.closest('form.lock'); if(!f) return; e.preventDefault();
+    const inp=f.querySelector('input');
+    if(inp.value.trim()===f.dataset.code){ f.parentNode.innerHTML=document.getElementById('avTpl').innerHTML; }
+    else { f.querySelector('.msg').textContent='Code incorrect.'; inp.value=''; }
+  });
+})();
+</script>
+
+</body>
+</html>
