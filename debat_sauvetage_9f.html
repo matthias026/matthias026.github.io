@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Débat 9f · Sauvetage en mer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=IBM+Plex+Sans+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 9f-Fassung der 9e2-Debatte, bilingual – ruhiges Arbeitsblatt, gleiche Bausteine
+   IDEA: Debattenmappe mit Fall, Ablauf, Rollenkarten und Paragrafen-Jokern
+   PICTURE: die Rollenkarten selbst; Joker als kleine Karten zum Ausspielen
+   COLOUR and TYPE: Literata + IBM Plex Sans Condensed; Pro grün, Contra rot, Joker gold
+   LAYOUT: Kopf, vier Reiter, Blatt mit Seitenspalte */
+:root{
+  --paper:#eceef1; --sheet:#ffffff; --ink:#1a2029; --muted:#5d6672; --rule:#d7dbe1; --tint:#f3f4f7;
+  --accent:#1f5577; --accent-ink:#ffffff;
+  --pro:#2e7a55; --pro-bg:rgba(46,122,85,.10);
+  --contra:#a8432f; --contra-bg:rgba(168,67,47,.10);
+  --gold:#8a6a12; --gold-bg:rgba(138,106,18,.09); --blue:#1f4e8c; --blue-bg:rgba(31,78,140,.10); --warn:#a8432f;
+  --serif:"Literata", Georgia, "Times New Roman", serif;
+  --sans:"IBM Plex Sans Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#15181d; --sheet:#1d2128; --ink:#e4e7eb; --muted:#9ba3ad; --rule:#343a44; --tint:#252a32;
+    --accent:#8cc3e6; --accent-ink:#0f1a22; --pro:#7fcca3; --pro-bg:rgba(127,204,163,.12);
+    --contra:#ee9a8b; --contra-bg:rgba(238,154,139,.12); --gold:#e2c063; --gold-bg:rgba(226,192,99,.10); --blue:#8fb4ea; --blue-bg:rgba(143,180,234,.12); --warn:#ee9a8b; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#15181d; --sheet:#1d2128; --ink:#e4e7eb; --muted:#9ba3ad; --rule:#343a44; --tint:#252a32;
+  --accent:#8cc3e6; --accent-ink:#0f1a22; --pro:#7fcca3; --pro-bg:rgba(127,204,163,.12);
+  --contra:#ee9a8b; --contra-bg:rgba(238,154,139,.12); --gold:#e2c063; --gold-bg:rgba(226,192,99,.10); --blue:#8fb4ea; --blue-bg:rgba(143,180,234,.12); --warn:#ee9a8b; color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:1.02rem;line-height:1.5;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.wrap{max-width:74rem;margin:0 auto;padding-block:1.4rem 3.5rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+[hidden]{display:none!important}
+.kopf{border-bottom:2px solid var(--ink);padding-bottom:1rem}
+.eyebrow{font-weight:700;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 .35rem}
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(1.65rem,4vw,2.4rem);line-height:1.15;margin:0 0 .5rem}
+.kopf p{margin:0;color:var(--muted);max-width:54rem}
+nav.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--accent);background:var(--sheet);margin:1.25rem 0 1.4rem}
+nav.steps button{border:0;border-right:1px solid var(--rule);background:transparent;text-align:left;padding:.65rem .8rem .7rem;cursor:pointer;color:var(--muted);min-width:0;min-height:44px}
+nav.steps button:last-child{border-right:0}
+nav.steps .n{display:block;font-family:var(--serif);font-size:1.4rem;line-height:1;color:var(--ink);margin-bottom:.2rem}
+nav.steps .t{display:block;font-weight:600;font-size:.92rem;line-height:1.2;color:var(--ink)}
+nav.steps .p{display:block;font-size:.76rem;margin-top:.15rem}
+nav.steps button[aria-selected="true"]{background:var(--accent);color:var(--accent-ink)}
+nav.steps button[aria-selected="true"] .n,nav.steps button[aria-selected="true"] .t{color:var(--accent-ink)}
+@media (max-width:44rem){nav.steps{grid-template-columns:repeat(2,minmax(0,1fr))}nav.steps button:nth-child(2){border-right:0}nav.steps button:nth-child(-n+2){border-bottom:1px solid var(--rule)}}
+.haupt{display:grid;grid-template-columns:minmax(0,1fr) 20rem;gap:1.4rem;align-items:start}
+@media (max-width:58rem){.haupt{grid-template-columns:1fr}.seite.vorn{order:-1}}
+.blatt{background:var(--sheet);padding:1.3rem 1.4rem 1.5rem;box-shadow:0 1px 2px rgba(20,24,30,.05),0 10px 28px rgba(20,24,30,.09);min-width:0}
+.seite{display:grid;gap:1.2rem}
+.rubrik{font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+h2{font-family:var(--serif);font-weight:600;font-size:1.45rem;line-height:1.25;margin:.2rem 0 .5rem}
+h3{font-size:1.02rem;margin:1.1rem 0 .4rem}
+.hinweis{font-size:.9rem;color:var(--muted);margin:0 0 1rem}
+.fall{font-family:var(--serif);font-size:1.1rem;line-height:1.7;max-width:62ch}
+.erfunden{font-size:.84rem;color:var(--muted);margin:-.3rem 0 1rem}
+.fakten{border:1px solid var(--rule);background:var(--tint);padding:.8rem 1rem;margin:1rem 0}
+.fakten ul{margin:.2rem 0 0;padding-left:1.15rem}.fakten li{margin:.35rem 0}
+.fakten .q{font-size:.8rem;color:var(--muted);margin:.5rem 0 0}
+.blasen{display:grid;grid-template-columns:repeat(auto-fill,minmax(14rem,1fr));gap:.8rem;margin:1rem 0}
+.blase{background:var(--tint);border-radius:14px 14px 14px 2px;padding:.7rem .9rem;font-family:var(--serif);font-style:italic}
+.blase small{display:block;font-style:normal;font-family:var(--sans);color:var(--muted);margin-top:.3rem;font-size:.8rem}
+.karte{background:var(--sheet);border:1px solid var(--rule);border-top:3px solid var(--accent);padding:1rem 1.1rem}
+.karte h3{font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 .7rem;padding-bottom:.5rem;border-bottom:1px solid var(--rule)}
+.karte .frage,.frage{font-family:var(--serif);font-size:1.25rem;line-height:1.35;font-weight:600;margin:0}
+.karte p{margin:0 0 .6rem;font-size:.92rem}.karte p:last-child{margin-bottom:0}
+.linie{display:flex;justify-content:space-between;gap:.5rem;font-weight:600;font-size:.85rem;border-top:3px solid var(--ink);padding-top:.4rem;margin-top:.6rem}
+.linie span:first-child{color:var(--pro)}.linie span:last-child{color:var(--contra);text-align:right}
+.phase{border-left:4px solid var(--accent);padding:.2rem 0 .2rem 1rem;margin:0 0 1.4rem}
+.phase h3{margin:0 0 .3rem;display:flex;gap:.6rem;align-items:baseline;flex-wrap:wrap}
+.zeit{font-weight:500;font-size:.85rem;color:var(--muted)}
+.phase ol,.phase ul{margin:.3rem 0 0;padding-left:1.2rem}
+.phase li{margin:.4rem 0}
+.regel{background:var(--tint);border:1px solid var(--rule);padding:.8rem 1rem;margin:.8rem 0}
+.regel b.kl{display:block;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:.2rem}
+.regel.j{background:var(--gold-bg);border-color:var(--gold)}
+.summe{font-size:.86rem;color:var(--muted);border-top:1px solid var(--rule);padding-top:.6rem;margin-top:.4rem}
+.rollen{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+@media (max-width:52rem){.rollen{grid-template-columns:1fr}}
+.rolle{background:var(--sheet);border:1px solid var(--rule);border-top:4px solid var(--rc);padding:1rem 1.15rem 1.15rem;min-width:0}
+.rolle.pro{--rc:var(--pro);--rb:var(--pro-bg)}
+.rolle.contra{--rc:var(--contra);--rb:var(--contra-bg)}
+.rolle .tag{font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--rc)}
+.rolle h3{font-family:var(--serif);font-size:1.25rem;margin:.15rem 0 .5rem}
+.rolle p{margin:0 0 .6rem}
+.rolle .lf{font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:.8rem 0 .2rem}
+.rolle ol{margin:0;padding-left:1.2rem}
+.rolle ol li{margin:.3rem 0}
+.joker{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:.3rem}
+@media (max-width:30rem){.joker{grid-template-columns:1fr}}
+.jk{border:1.5px solid var(--gold);background:var(--gold-bg);border-radius:8px;padding:.55rem .7rem;font-size:.9rem;line-height:1.4}
+.jk b{display:block;color:var(--gold);font-size:.78rem;letter-spacing:.06em;margin-bottom:.2rem}
+.jk q{font-family:var(--serif);font-style:italic;quotes:"„" "“"}
+.code{margin-top:1rem;padding-top:.8rem;border-top:1px dashed var(--rule)}
+.code .zu{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;font-size:.88rem;color:var(--muted)}
+.code input{width:6.5rem;min-height:40px;border:1px solid var(--rule);background:var(--sheet);padding:.35rem .5rem;letter-spacing:.25em;text-align:center;font-size:16px}
+.code button{border:0;background:var(--rc);color:#fff;padding:.4rem .9rem;min-height:40px;cursor:pointer;font-weight:600}
+.code .msg{font-size:.84rem;color:var(--warn);min-height:1.2em;margin:.35rem 0 0}
+.muster{background:var(--rb);border-left:3px solid var(--rc);padding:.7rem .9rem;margin-top:.6rem}
+.muster h4{margin:0 0 .4rem;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--rc)}
+.muster ul{margin:0;padding-left:1.1rem}.muster li{margin:.45rem 0}
+.muster .gg{margin-top:.6rem;padding-top:.5rem;border-top:1px dashed var(--rule)}
+.formules{display:grid;grid-template-columns:repeat(auto-fill,minmax(16rem,1fr));gap:1rem}
+.fg{background:var(--sheet);border:1px solid var(--rule);padding:.9rem 1rem}
+.fg.recht{border-color:var(--gold);background:var(--gold-bg)}
+.fg h3{margin:0 0 .5rem;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.fg.recht h3{color:var(--gold)}
+.fg ul{list-style:none;margin:0;padding:0}
+.fg li{padding:.32rem 0;border-bottom:1px dotted var(--rule);font-family:var(--serif)}
+.fg li:last-child{border-bottom:0}
+
+.mots-inline{font-size:.88rem;color:var(--muted);margin:-.4rem 0 1rem;border-left:3px solid var(--rule);padding-left:.7rem}
+.de-sub{font-size:.88rem!important;color:var(--muted);margin-top:.5rem!important}
+.mots{list-style:none;margin:.2rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.4rem}
+.mots li{background:var(--tint);border:1px solid var(--rule);border-radius:6px;padding:.25rem .55rem;font-weight:600;font-size:.92rem}
+.mots li span{display:block;font-weight:400;font-size:.8rem;color:var(--muted)}
+.fg li span{display:block;font-family:var(--sans);font-size:.8rem;color:var(--muted)}
+.fg.sos{border-color:var(--accent)}
+.jk q{quotes:'« ' ' »'}
+.regel.s{background:var(--blue-bg);border-color:var(--blue)}
+.regel.s b.kl{color:var(--blue)}
+.stufen{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;margin:.5rem 0}
+.stufen div{background:var(--sheet);border:1px solid var(--rule);padding:.55rem .7rem;font-size:.92rem}
+.stufen div b{display:block;color:var(--blue)}
+.stufen div span{display:block;font-size:.78rem;color:var(--muted);margin-bottom:.2rem}
+@media (max-width:40rem){.stufen{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="kopf">
+<p class="eyebrow">Classe 9f · Politique bilingue · Débat</p>
+<h1>Le sauvetage en mer : l’UE doit-elle sauver elle-même ?</h1>
+<p>Eishockey-Debatte mit vier Rollen, Paragrafen-Jokern und Sprachstufen. Arbeitet die Reiter der Reihe nach durch.</p>
+</header>
+
+<nav class="steps" role="tablist" aria-label="Seiten">
+<button role="tab" data-tab="0" aria-selected="true"><span class="n">1</span><span class="t">Le cas</span><span class="p">Der Fall</span></button>
+<button role="tab" data-tab="1" aria-selected="false"><span class="n">2</span><span class="t">Aufgabenstellung</span><span class="p">Ablauf und Regeln</span></button>
+<button role="tab" data-tab="2" aria-selected="false"><span class="n">3</span><span class="t">Les rôles</span><span class="p">Vier Rollenkarten mit Jokern</span></button>
+<button role="tab" data-tab="3" aria-selected="false"><span class="n">4</span><span class="t">Expressions utiles</span><span class="p">Für die Debatte</span></button>
+</nav>
+
+<!-- 1 · LE CAS -->
+<section class="tabpanel" data-panel="0">
+<div class="haupt">
+<article class="blatt">
+<div class="rubrik">Le cas</div>
+<h2>Quatre jours jusqu’à Ravenne</h2>
+<p class="fall">Mercredi, six heures du matin, au large de la Libye : l’équipage du navire de sauvetage « Aurora » voit un canot pneumatique surchargé. 70 personnes sont à bord, dont douze enfants. L’équipage prend tout le monde à bord. Les autorités italiennes attribuent à l’« Aurora » le port de <b>Ravenne</b> : quatre jours de voyage !</p>
+<p class="fall">Le deuxième jour, un avion signale un autre bateau en détresse. L’« Aurora » est déjà trop loin. Dans la région, il n’y a pas de navire de sauvetage public.</p>
+<p class="mots-inline"><b>Mots :</b> au large de = vor (der Küste) · l’équipage = die Crew · attribuer = zuweisen · signaler = melden · public = staatlich</p>
+<p class="fall">Après des cas comme celui-ci, certains politiques demandent : <b>l’Union européenne doit organiser sa propre mission de sauvetage en mer.</b> D’autres sont contre. Imaginez : le Parlement européen discute de cette proposition. Avant, il y a un débat public.</p>
+<p class="erfunden">Der Fall ist erfunden. Solche Abläufe gibt es aber wirklich: Italien weist Rettungsschiffen oft weit entfernte Häfen in Mittel- und Norditalien zu, etwa Ancona, Genua oder Ravenna.</p>
+
+<div class="fakten">
+<b>Zahlen und Fakten</b>
+<ul>
+<li>Bis Anfang Juni 2026 sind im Mittelmeer mehr als <b>1.300 Menschen</b> gestorben oder werden vermisst.</li>
+<li>Ende Juni 2026 waren im zentralen Mittelmeer <b>26 Schiffe und Flugzeuge</b> von Hilfsorganisationen (NGOs) im Einsatz. Staatliche Rettungsschiffe der EU gibt es dort nicht.</li>
+<li>Italien hat Rettungsschiffe von NGOs seit Ende 2022 insgesamt <b>1.075 Tage festgesetzt</b>, sie durften also nicht auslaufen (Angaben der Organisationen).</li>
+<li>Deutschland hat die Seenotretter mit rund <b>zwei Millionen Euro pro Jahr</b> unterstützt. Seit 2025 gibt es dieses Geld nicht mehr.</li>
+</ul>
+<p class="q">Quellen: IOM-Projekt Missing Migrants (nach bpb, Juni 2026); EU-Agentur für Grundrechte (Stand 30.06.2026); Angaben der Seenotrettungsorganisationen (epd); Deutscher Bundestag (hib 232/2026).</p>
+</div>
+
+<h3>Des voix</h3>
+<div class="blasen">
+<div class="blase">« Sauver des vies, c’est le travail des États, pas des associations ! »<small>Jonas, 9e</small></div>
+<div class="blase">« Si l’UE sauve les gens, qui va les accueillir ? »<small>un père à la réunion de parents</small></div>
+<div class="blase">« Il faut d’abord arrêter les passeurs ! »<small>Mira, 10e</small></div>
+<div class="blase">« Est-ce que les bateaux de sauvetage attirent plus de migrants ? »<small>Tarek, 9e</small></div>
+</div>
+<p class="erfunden">Die Stimmen sind erfunden.</p>
+<h3>Votre première opinion</h3>
+<p>Stellt euch auf der Meinungslinie im Raum auf: Wie steht ihr <b>jetzt</b> zu dem Vorschlag? Zwei oder drei von euch begründen kurz ihren Platz, gerne schon auf Französisch: <i>« Je suis ici parce que … »</i>. Merkt euch, wo ihr steht. Nach der Debatte stellt ihr euch noch einmal auf.</p>
+<div class="linie"><span>Oui, absolument</span><span>Ça dépend</span><span>Non, pas du tout</span></div>
+</article>
+<aside class="seite vorn">
+<div class="karte"><h3>La question du débat</h3><p class="frage">L’Union européenne doit-elle créer sa propre mission de sauvetage en mer en Méditerranée ?</p><p class="de-sub">Soll die EU eine eigene staatliche Seenotrettungsmission im Mittelmeer aufbauen?</p></div>
+<div class="karte"><h3>Was hieße das?</h3><p>Schiffe und Flugzeuge der EU-Staaten suchen gezielt nach Booten in Seenot, retten die Menschen und bringen sie in einen sicheren Hafen in der EU. Die EU bezahlt die Mission gemeinsam.</p></div>
+<div class="karte"><h3>Wichtig</h3><p>Es geht nicht darum, <b>ob</b> Menschen in Seenot gerettet werden müssen. Das schreibt das Seerecht vor (M10). Es geht darum, <b>wer</b> diese Aufgabe übernehmen soll.</p></div>
+</aside>
+</div>
+</section>
+
+<!-- 2 · AUFGABENSTELLUNG -->
+<section class="tabpanel" data-panel="1" hidden>
+<div class="haupt">
+<article class="blatt">
+<div class="rubrik">Aufgabenstellung · 45 Minuten</div>
+<h2>Die Eishockey-Debatte</h2>
+<p class="hinweis">Die Klasse wird in vier Gruppen eingeteilt: Zwei Gruppen sind für den Vorschlag (pour), zwei dagegen (contre).</p>
+<div class="phase"><h3>Phase 1 · Einstieg <span class="zeit">5 Min.</span></h3><p>Lest den Fall im Reiter 1 und stellt euch auf der Meinungslinie auf.</p></div>
+<div class="phase"><h3>Phase 2 · Gruppen bilden <span class="zeit">3 Min.</span></h3><p>Findet euch in euren vier Gruppen zusammen.</p>
+<div class="regel"><b class="kl">Wichtig</b>In der Debatte muss <b>jede und jeder</b> mindestens einmal aufs Eis. Bereitet euch deshalb alle so vor, dass ihr eure Position selbst vertreten könnt.</div></div>
+<div class="phase"><h3>Phase 3 · Argumente erarbeiten <span class="zeit">15 Min.</span></h3>
+<ol>
+<li><b>Aufgabe 1:</b> Erstellt einen Screenshot eurer Rollenkarte mit den Jokern und den <i>mots utiles</i> (Reiter 3) und fügt ihn in OneNote ein. Neben oder unter dem Screenshot macht ihr eure Notizen.</li>
+<li><b>Aufgabe 2:</b> Beantwortet die <i>questions</i> eurer Rolle und notiert mindestens drei Argumente als Stichpunkte <b>auf Französisch</b>. Fehlt euch ein Wort, schreibt es auf Deutsch in Klammern.</li>
+<li><b>Aufgabe 3:</b> Formuliert jedes Argument als ganzen französischen Satz. Nutzt dafür die Satzanfänge aus Reiter 4.</li>
+<li><b>Aufgabe 4:</b> Überlegt, was die Gegenseite sagen wird, und notiert eine Antwort darauf.</li>
+<li><b>Aufgabe 5:</b> Erst jetzt: Gebt den Code ein, den ihr von der Lehrkraft erhaltet, und vergleicht eure Argumente mit den Beispielen. Ergänzt, was euch fehlt.</li>
+<li><b>Aufgabe 6:</b> Bestimmt, wer zu Beginn für eure Gruppe auf dem Eis sitzt, und überlegt, wann ihr eure Joker spielen wollt.</li>
+</ol></div>
+<div class="phase"><h3>Phase 4 · Eishockey-Debatte <span class="zeit">14 Min.</span></h3>
+<ul>
+<li><b>Aufstellung:</b> In der Mitte stehen vier Stühle, das ist das Eis. Auf jedem sitzt eine Person aus einer der vier Gruppen. Die übrigen Gruppenmitglieder sitzen auf der Bank, direkt hinter ihrem Spieler oder ihrer Spielerin.</li>
+<li><b>Fliegender Wechsel:</b> Wer aufs Eis möchte, tippt der eigenen Person auf dem Stuhl leise auf die Schulter. Diese steht sofort auf, und ihr übernehmt den Platz. Der Wechsel geschieht leise und ohne die Debatte zu unterbrechen. Gewechselt wird nur innerhalb der eigenen Gruppe.</li>
+<li><b>Alle aufs Eis:</b> Jede und jeder muss mindestens einmal aufs Eis und dort mindestens eine Wortmeldung machen. Ein zweites Mal darf jemand erst aufs Eis, wenn alle aus der eigenen Gruppe schon einmal dran waren.</li>
+</ul>
+<div class="regel s"><b class="kl">Die Debatte wird immer französischer</b>
+<div class="stufen">
+<div><b>Stufe 1</b><span>ca. 4 Min.</span>Deutsch ist erlaubt. Aber jede Wortmeldung beginnt mit einem französischen Satzanfang, z. B. <i>« À mon avis … »</i>.</div>
+<div><b>Stufe 2</b><span>ca. 5 Min.</span>Ihr sprecht Französisch. Einzelne deutsche Wörter sind erlaubt.</div>
+<div><b>Stufe 3</b><span>ca. 5 Min.</span><i>Que du français !</i> Nur noch Französisch.</div>
+</div>
+Die Lehrkraft kündigt den Wechsel der Stufen an.</div>
+<div class="regel j"><b class="kl">Paragrafen-Joker</b>Jede Gruppe hat zwei Joker auf ihrer Rollenkarte. Wer einen Joker spielt, sagt <i>« Joker ! »</i>, liest den Artikel vor und erklärt in einem Satz, was er für eure Position bedeutet. <b>Jede Gruppe muss mindestens einen Joker spielen.</b> Jeder Joker darf nur einmal gespielt werden.</div>
+<div class="regel"><b class="kl">Mot-Joker</b>Euch fehlt auf dem Eis ein Wort? Fragt: <i>« Comment dit-on … en français ? »</i> Eure Bank darf euch das Wort zuflüstern.</div>
+<div class="regel"><b class="kl">Fairplay-Regel</b>Wer spricht, geht auf das Gesagte der Person davor ein (zustimmen, widersprechen oder nachfragen). Hilfen findet ihr im Reiter 4.</div></div>
+<div class="phase"><h3>Phase 5 · Auswertung <span class="zeit">8 Min.</span></h3>
+<ol>
+<li>Stellt euch noch einmal auf der Meinungslinie auf. Hat sich euer Platz verändert? Warum?</li>
+<li>Welches Argument hat euch am meisten überzeugt?</li>
+<li>Gibt es einen Kompromiss, dem alle vier Gruppen zustimmen könnten?</li>
+<li>Sprache: Was fiel euch auf Französisch leicht, was schwer? Welche Wörter haben euch gefehlt?</li>
+</ol></div>
+<p class="summe">Zeitplan: 5 Min. Einstieg · 3 Min. Gruppen · 15 Min. Erarbeitung · 14 Min. Debatte · 8 Min. Auswertung = 45 Min.</p>
+</article>
+<aside class="seite">
+<div class="karte"><h3>La question du débat</h3><p class="frage">L’Union européenne doit-elle créer sa propre mission de sauvetage en mer en Méditerranée ?</p></div>
+<div class="karte"><h3>Les groupes</h3>
+<p><b style="color:var(--pro)">Pour A</b> · la capitaine d’un navire de sauvetage</p>
+<p><b style="color:var(--pro)">Pour B</b> · une avocate des droits de l’homme</p>
+<p><b style="color:var(--contra)">Contre C</b> · le ministère de l’Intérieur d’un pays côtier</p>
+<p><b style="color:var(--contra)">Contre D</b> · une députée au Parlement européen</p></div>
+<div class="karte"><h3>Euer Material</h3><p>M10 „Zivile Seenotrettung im Mittelmeer“, der Text zum Fall Sea-Watch 3, eure Seite „Sauvetage en mer“ mit den Mots-clés und die Rechtsquellen auf den Joker-Karten.</p></div>
+</aside>
+</div>
+</section>
+
+<!-- 3 · LES RÔLES -->
+<section class="tabpanel" data-panel="2" hidden>
+<p class="hinweis">Jede Gruppe bearbeitet nur ihre eigene Karte. Erstellt zuerst einen Screenshot eurer Karte und fügt ihn in OneNote ein. Die Beispielargumente erscheinen erst nach Eingabe des Codes eurer Gruppe. Alle Rollen sind erfunden.</p>
+<div class="rollen"><article class="rolle pro">
+<div class="tag">Pour · Groupe A</div>
+<h3>La capitaine d’un navire de sauvetage</h3>
+<p>Vous êtes la capitaine et l’équipage de l’« Aurora ». Depuis des années, vous sauvez des personnes en Méditerranée, avec l’argent des dons et beaucoup de bénévoles. Vous demandez : les États doivent enfin faire ce travail eux-mêmes.</p>
+<p class="lf">Questions</p>
+<ol><li>Quels problèmes avez-vous après un sauvetage ? (port lointain, attente, navire bloqué)</li><li>Pourquoi les ONG ne peuvent-elles pas faire ce travail seules ?</li><li>Qu’est-ce qui changerait pour les personnes en détresse avec une mission de l’UE ?</li></ol>
+<p class="lf">Mots utiles</p>
+<ul class="mots"><li>le don<span>die Spende</span></li><li>le/la bénévole<span>Ehrenamtliche(r)</span></li><li>un port lointain<span>ein weit entfernter Hafen</span></li><li>bloquer un navire<span>ein Schiff festsetzen</span></li><li>arriver plus vite<span>schneller da sein</span></li></ul>
+<p class="lf">Vos jokers</p>
+<div class="joker">
+<div class="jk"><b>Joker 1 · Droit de la mer (M10, l. 4–12)</b><q>En haute mer, tout capitaine doit porter secours immédiatement aux personnes en détresse.</q> <i>(traduit et simplifié)</i></div>
+<div class="jk"><b>Joker 2 · Charte des droits fondamentaux de l’UE, art. 2</b><q>Toute personne a droit à la vie.</q></div>
+</div>
+<div class="code" data-role="A"><div class="zu"><label for="cA">Code du groupe A</label><input id="cA" inputmode="numeric" maxlength="4" autocomplete="off"><button type="button">Débloquer</button></div><p class="msg" aria-live="polite"></p><div class="muster" hidden></div></div>
+</article><article class="rolle pro">
+<div class="tag">Pour · Groupe B</div>
+<h3>Une avocate des droits de l’homme</h3>
+<p>Vous êtes une avocate et son équipe. Vous conseillez des organisations sur le droit des réfugiés. Pour vous, protéger la vie, c’est le devoir des États, pas des bénévoles.</p>
+<p class="lf">Questions</p>
+<ol><li>Quels devoirs ont les États selon le droit de la mer et les droits de l’homme ?</li><li>Pourquoi est-ce qu’on ne peut pas ramener les personnes sauvées en Libye ? (texte Sea-Watch 3)</li><li>Pourquoi est-ce que ce n’est pas assez si des bénévoles font ce travail ?</li></ol>
+<p class="lf">Mots utiles</p>
+<ul class="mots"><li>le devoir<span>die Pflicht</span></li><li>protéger<span>schützen</span></li><li>ramener<span>zurückbringen</span></li><li>un lieu sûr<span>ein sicherer Ort</span></li><li>demander l’asile<span>Asyl beantragen</span></li></ul>
+<p class="lf">Vos jokers</p>
+<div class="joker">
+<div class="jk"><b>Joker 1 · Convention de Genève, art. 33</b>Un État ne doit pas renvoyer un réfugié dans un pays où sa vie ou sa liberté est en danger. <i>(simplifié)</i></div>
+<div class="jk"><b>Joker 2 · Déclaration universelle des droits de l’homme, art. 14</b><q>Devant la persécution, toute personne a le droit de chercher asile et de bénéficier de l’asile en d’autres pays.</q></div>
+</div>
+<div class="code" data-role="B"><div class="zu"><label for="cB">Code du groupe B</label><input id="cB" inputmode="numeric" maxlength="4" autocomplete="off"><button type="button">Débloquer</button></div><p class="msg" aria-live="polite"></p><div class="muster" hidden></div></div>
+</article><article class="rolle contra">
+<div class="tag">Contre · Groupe C</div>
+<h3>Le ministère de l’Intérieur d’un pays côtier</h3>
+<p>Vous travaillez au ministère de l’Intérieur d’un pays de la Méditerranée, par exemple l’Italie ou Malte. Beaucoup de bateaux arrivent sur vos côtes. Votre peur : l’UE sauve les gens ensemble, mais vous restez seuls avec les conséquences.</p>
+<p class="lf">Questions</p>
+<ol><li>Qui s’occupe des personnes sauvées quand elles sont à terre ? Qui paie le logement et la procédure d’asile ?</li><li>Que signifient « eaux territoriales » et « souveraineté » pour vous ? (M10, l. 12–19)</li><li>À quelles conditions est-ce que vous pourriez dire oui à une mission de l’UE ?</li></ol>
+<p class="lf">Mots utiles</p>
+<ul class="mots"><li>à terre<span>an Land</span></li><li>le logement<span>die Unterkunft</span></li><li>payer<span>bezahlen</span></li><li>répartir<span>verteilen</span></li><li>une île<span>eine Insel</span></li></ul>
+<p class="lf">Vos jokers</p>
+<div class="joker">
+<div class="jk"><b>Joker 1 · Droit de la mer (M10, l. 12–15)</b><q>Les États côtiers n’ont pas l’obligation d’ouvrir leurs ports et d’accueillir les personnes en détresse.</q> <i>(traduit)</i></div>
+<div class="jk"><b>Joker 2 · Souveraineté (M10, l. 16–19)</b><q>Les eaux côtières et l’accès aux ports sont le territoire de l’État côtier. Il a seul la souveraineté.</q> <i>(traduit)</i></div>
+</div>
+<div class="code" data-role="C"><div class="zu"><label for="cC">Code du groupe C</label><input id="cC" inputmode="numeric" maxlength="4" autocomplete="off"><button type="button">Débloquer</button></div><p class="msg" aria-live="polite"></p><div class="muster" hidden></div></div>
+</article><article class="rolle contra">
+<div class="tag">Contre · Groupe D</div>
+<h3>Une députée au Parlement européen</h3>
+<p>Vous êtes députée au Parlement européen. Pour vous, c’est clair : il faut sauver les personnes en détresse. Mais une mission de l’UE ne résout pas le vrai problème et coûte cher.</p>
+<p class="lf">Questions</p>
+<ol><li>Pourquoi les gens montent-ils dans les bateaux ? Où est-ce que l’UE pourrait agir ?</li><li>Comment l’UE pourrait-elle lutter contre les passeurs ?</li><li>Quelles conséquences d’une mission de l’UE est-ce que les autres oublient peut-être ?</li></ol>
+<p class="lf">Mots utiles</p>
+<ul class="mots"><li>la cause<span>die Ursache</span></li><li>lutter contre<span>bekämpfen</span></li><li>coûter cher<span>viel kosten</span></li><li>le pays d’origine<span>das Herkunftsland</span></li><li>persécuté(e)<span>verfolgt</span></li></ul>
+<p class="lf">Vos jokers</p>
+<div class="joker">
+<div class="jk"><b>Joker 1 · Déclaration universelle des droits de l’homme, art. 13</b>Toute personne peut circuler librement dans son pays et quitter tout pays. Un droit d’<b>entrer</b> dans un autre pays n’est pas écrit dans cet article. <i>(simplifié)</i></div>
+<div class="jk"><b>Joker 2 · Convention de Genève, art. 1A</b>Un réfugié est une personne qui a peur, avec de bonnes raisons, d’être persécutée à cause de sa race, sa religion, sa nationalité, son groupe social ou ses opinions politiques. <i>(simplifié)</i></div>
+</div>
+<div class="code" data-role="D"><div class="zu"><label for="cD">Code du groupe D</label><input id="cD" inputmode="numeric" maxlength="4" autocomplete="off"><button type="button">Débloquer</button></div><p class="msg" aria-live="polite"></p><div class="muster" hidden></div></div>
+</article></div>
+</section>
+
+<!-- 4 · EXPRESSIONS UTILES -->
+<section class="tabpanel" data-panel="3" hidden>
+<p class="hinweis">Nutzt diese Satzanfänge, um in der Debatte auf Französisch auf andere einzugehen. Die deutsche Übersetzung steht klein darunter.</p>
+<div class="formules">
+<div class="fg"><h3>Donner son avis</h3><ul><li>À mon avis, …<span>Meiner Meinung nach …</span></li><li>Je pense que …<span>Ich denke, dass …</span></li><li>Pour nous, le plus important, c’est …<span>Für uns ist das Wichtigste …</span></li></ul></div>
+<div class="fg"><h3>Être d’accord</h3><ul><li>Tu as raison.<span>Da hast du recht.</span></li><li>Je suis d’accord avec toi parce que …<span>Ich stimme dir zu, weil …</span></li><li>Nous pensons la même chose.<span>Das sehen wir genauso.</span></li></ul></div>
+<div class="fg"><h3>Contredire</h3><ul><li>Je ne suis pas d’accord parce que …<span>Ich bin nicht einverstanden, weil …</span></li><li>Ce n’est pas vrai, parce que …<span>Das stimmt nicht, weil …</span></li><li>Oui, mais …<span>Ja, aber …</span></li></ul></div>
+<div class="fg"><h3>Demander</h3><ul><li>Qu’est-ce que tu veux dire ?<span>Was meinst du damit?</span></li><li>Tu as un exemple ?<span>Hast du ein Beispiel?</span></li><li>Comment tu sais ça ?<span>Woher weißt du das?</span></li></ul></div>
+<div class="fg"><h3>Justifier</h3><ul><li>Par exemple, …<span>Zum Beispiel …</span></li><li>Dans le texte M10, on lit que …<span>Im Text M10 steht, dass …</span></li><li>Selon …, il y a …<span>Laut … gibt es …</span></li></ul></div>
+<div class="fg recht"><h3>Le droit · Joker !</h3><ul><li>Joker ! Selon l’article …, toute personne a le droit de …<span>Laut Artikel … hat jeder Mensch das Recht, …</span></li><li>Le droit de la mer oblige …, mais il n’oblige pas …<span>Das Seerecht verpflichtet …, aber nicht …</span></li><li>Cet article montre que …<span>Dieser Artikel zeigt, dass …</span></li></ul></div>
+<div class="fg"><h3>Trouver un compromis</h3><ul><li>D’un côté …, de l’autre côté …<span>Einerseits …, andererseits …</span></li><li>Et si … ?<span>Wie wäre es, wenn …?</span></li><li>On peut être d’accord sur …<span>Darauf können wir uns einigen: …</span></li></ul></div>
+<div class="fg sos"><h3>Au secours !</h3><ul><li>Comment dit-on … en français ?<span>Wie sagt man … auf Französisch?</span></li><li>Je ne trouve pas le mot.<span>Mir fällt das Wort nicht ein.</span></li><li>Tu peux répéter, s’il te plaît ?<span>Kannst du das bitte wiederholen?</span></li></ul></div>
+</div>
+</section>
+</div>
+
+
+<script>
+(function(){
+var tabs=[].slice.call(document.querySelectorAll('nav.steps button')),panels=[].slice.call(document.querySelectorAll('.tabpanel'));
+function zeige(n){tabs.forEach(function(b){b.setAttribute('aria-selected',String(b.dataset.tab===String(n)));});panels.forEach(function(p){p.hidden=p.dataset.panel!==String(n);});try{localStorage.setItem('see9f_tab',String(n));}catch(e){}}
+tabs.forEach(function(b){b.addEventListener('click',function(){zeige(b.dataset.tab);window.scrollTo({top:0});});});
+var st='0';try{st=localStorage.getItem('see9f_tab')||'0';}catch(e){}zeige(st);
+var DATA={"A": "eXM+ezpgYCYWFRcP5unlu8JKMi6jtqmms4WEm4ncxLw2SE1SQBR/f2E4bmFWGRpFjLT+/pyYzI33rOqiu7KXnpPYd2kyZ2dQWvOSUi9sJi4EBBsUor6yvPyeiu7P1qm+pLwAZ2uci2oiMHNzCkLUu98xcjZCFAIGDaDu6rrv39jCe2qqt/Suloyck5wqaHM7VUlHQScwLzQ7TkojHw+mxNjfgs3dwdutuvC2usqeNU9qbTJz4Y1NWk0pLG9yEVdbWljuqbKlp0EuI4iN4+L2iIeGgddma2BgMgBaTkkcIi52NgMRGwYbo6+stfPDkryHqqHs64DaoZ3ebmV6aTxER1lJNyJybmJMDE5aM2gMD9LSyd7ep+SgvKuTyouVkmhuNnxHVBJEUTE6I3ozBQUYD+fh/OSOhN7SzOCvt7+xloeT2FBmZHFwTUseGnElOSV7FQcfGuf3rvL808/Bzs/mu7O2hoacgN5na2M6dUVZREhqaDE4DwkLUxJiChZYN4bqw8qttbP0HFjA0KmaZmN4O0pNQRcNCgl/fgwPGggPpuX37svV18eerKCk+hxDmDVSJmp+eFNR7ZpNYCs6eigJHxcUoraypKmWjtrVyri/+OfJhJvJCDhieiAcSBFqXTVrNysRAghUGmEOCfvtzcnYz+by7viA2s63m3B/Zmk8FBsEDW5nPrbe+i8cFhrn7fH1w4jc0uKgob2whcqflol1K3L6or5TRlkmICR6Ph8UVjTIz7Lzx4Td0su2r7u7u4PFytdubiweIk9HDgZddA8+OhcdF1fq4fvh+4DJwNfMsq724t7IkMreT2tjOn1LWFNaMzByJA0KGlMN9fjs8v3UzHURsef6me/TwtCW0So+IfmmuwAPa2puH7zg8zo/XOer5vTX1JLQ2+Ogsay2mImF22N8MnPApLdSSCklISlyRi4aFOen4vHr147RyM2jurOpxpiegnEkeHpqRQQTFVAvdVxkTRIeSkLn5+a6/MbNxcj76rWwwNrSkcBMb3w6fVNfRF0xZzY9LQYABFoP7/nitmUCxsWn5PTv8YLUzzhXJkdzawJFU0BbIjsoejsPTAUa8/7348PDy5PftL6mqLmIn9aUZ3QyeXdEXFFUSzlidpndVBAFvLjsrcxjA9/V0rWu9qiNlIGdnG9rMCAjBU4IGxMmN3ehzRoGGuWq6/+8lJuEi+Kpt/SzjICEiJoqfHdoBktXQ2IhKDU7FERPNhn1q/H9zNSSxN+xurW0q8ovVttlaWdkRwRKVk1gLTo/LhQOBVSi4/fnvsDPxNvMvr65q46NgddsZXpmbEVGQ19PZi4ieAYCAVQO8efoulwDwNPNBWGh94aBzp+fIGRgb25UQkJNMCJ8aHEHBwZE", "B": "fAtCcCdoZC0THRv06/HhgMdSLiXevq2tto2IgIQkwKczcHFZXRx4dGQwYlpbAR6+iazi9aGQyIbruqmgFE2FlYEgkm0vanNNCwUWICIiPQkRUAoZDKxJEe/J0seX/v7/sd7+uICJjm0raHNWVFtcLiZwL3w7HgURD6hFNLfIw5DFqdvs55+yiZmMkyRjcTJMwbC3aXpgajkpHEhURa2ssN/F7YxsNc6pv6v2i4mA0mRmYy5yflpDSl47anQzARFQEvYX4+Hvus3fmNKh57gwYHqRnJuaYn42O2tDFFmmwsk2EypMHx0JqOf9ttDV1cShqrzuuLqfypo4oWjXvlJNXFYzEHBgMDNWYUQa7bmo8J7z0d2c26nqqr6ciYGFJGd+M2x3TlZZGnJ3dzRaRzgToM/57OX6jMRaO1Gjp6PEkpGAIItiL96xCEdRUzFnJ5HbEVCsx1+k/v3j3MOU5KGj/YSBqo+H3MkhJThFQUtbXGAvMW4fMAIcHRX87/v5hMbVk4fbogx0rI3L0Jd2czoyExAZAhxQImo2PkgCGx7wouDy077Vj87bpa62s5bHmJdzI2LNtXlZTVH44TV6a0sOGU2KQuDmoqbKlfxURF61sI+RlM6Pnnl8fWkEBkRCLTFwJaP3HgYaE+35uKyYiNaM4Ja+q/yvnoWbOKFiYWVBAlTRwKctPDU2DUsctS3k/fbFg8Hb1Z+8r62vyJSRhHBnYj0ATk1cHFYpazUzFkdVUtXt9a7s+t7Z19Wmo/S6i5CEliCQaS9sf11fGEYlNHQ2BQ4RABga/qr0eSg/1cStrrXzyL+em9LaOT8xOBgIWFt+SWwiNWFQCEY36ab35WcL1Nqi16CmqBlBy5yTJGv2krl2dQ4GA2MoZnskhPTu0cew48HswMqczqe+srmRlYfSZGZjLnhtQ0NMSGgiMXcIgPDq6BHh4vm0iPjRlqGruLfAj5GHj4xpKnV0XVRdRWQmNSBAOQkBD1rs7u73ytOUwaWw8K0fa5iPi9coY3h7QQJe0cCnKTwoehgKC1bn9Vc7xMrSwtmR8OW0stbsyNhxbi4vRHdaD19WKTgra0YAE1C+v/Kw0PrfitnOvLSxpMSGmYBlkHgvbH9dXxX17jMmN0BZTEEeQaxIM7vhypTZJkJJqsC/zJ+diShvfTZAVVtbNGM0rNzGCQQMCe30tPPFzMOTtdDsrqmumo7YhmV+ZzwA4YsSXk1ydjplOqXdB+vs4/aA7sPcz9Oqp7323tvbkD4jU+ychklZTBs+NDU+REoRAfRQrL6vs4aL9dettPS7g4rczpWTLHn6m7FHU14wYjQ2QC0ZHQoT/vn9uITiwJKjq7W8v7eJmNiae294cgRHQ0dgSyJvOCgHAgxW4OK0/kIjKcbT0qGv+POJlIDZJDMkOg4iA0tVTHY=", "C": "d3c8dzxsYiIIERXz4PXnv8xOMCKluquijYGGh48gxrg4X09FQEpZZxNodwtYTkgK5LKap8jBkoui+osxXHmBnIzcbmRgankHRFFKMSUkOzYaCVBBuKfuqYDqx8CcpaW6oPyDKECMlcS4Zn1QDFVAHyYjI3sUBx4D86T7/PLUhMHXyLKu9Ky5lYKdjGxlYnExCGJfTjdoKJTJBwEXE+73r+npyYvR1si1tfTwrt3A2N9kIjAqFsqspHF9YX1gTwgGRna85/2moMWO+te2v/CmupuYn5V3KH9yVUhbEwZ8ay1mfC2o3hUZp/Hi/cCMxdra6KG5qJeBg5kgYG0zcMKktm15bGs4PS9HFxEW8Kzx5u3B2tXVsOivv4WeyJ2TdXchOFJPXkcYTCYpOzYQTBwRX+Tj9/7JzcLD7OSksvyOi5qKjml/YWp5B1VAGC8pI3QvGgMTuC3s+eXF14jXXkBdrqu1jI7a2LBiYzRoRlhZQFo7bJP1CA0fV+Pr5f75gOjO1cylr6GrvceDm5Z3LGZ9a00MQ042KyQ2EgOr2hnzqrO38MmVvoTQru7out2oEnRmaW5/aUAIXvTpNCkhKAkWT0JAr+mquNDCw5TIorWj9LuNzJwZhJFZUgBAR1pKJSo7eDiC6+0ZHuji8LjRbxnE3rq4uanEhImEIHRtYW9PSkFdT2A4NS0qpNkRC6Pp/uDtzYzVzrzm7JaQlitbjywkYHY8UE5BTBw3MSY0Bh5QEJ0IFeX1wYjB3rO3obyyztjAlJU+ASg3aUsOCFwqOnA3MwkfA0am7+u1npjKjfClt++5qZSZkYvcY3lnfU1YEERaPTh9mM4cHhKgvrS8/p6EbROckK66vL2JhNSJdmkwYnBdXxBfLTsvIhQBEl9c5OH8uPvFxceY0aKlpr2NmN7UPbMwcmkaFE4JEofhIzMOFwpYDO/45/H+y9WUgv/jsur/poOFiCRmaTdMRUFATy8qPHgsBRkHFxLp9bT1zNnC3c3o9vC1i5vMkGF2bHYxQ+ebTFkzayc5KREVGgyj7eXn7MGM1N636KuyjpfG07FhbXw4b0FFRxhOhPkkOREYGQAW5+Kw8dHb2NLs5KS2/JCWgJqQw6N5fTxVVUdMJmwzPDoSTB4U8fuiq4/AwcWC", "D": "fnU9ciVuYy8RExT26ffmgsVMMSfcuKqvtIOHgoYix6UxXU5AWUhYag1qdg5RTEn37bCbovHDk4bb+IWzpsKGk4SNZH0tICEFSwgZCiAhdQUEAAJeDev/7vzI3ZZ2YuWxsKuSi82emCpldzlBUFdHMCRicTo4SgEbWfbo4+PQwMZyF+Grufq5n8mVlW9oc2EMAWddHksrOC55CwATAPql9v7wz8vfmtEoSU+4lIKXm3Yhfn5rbwpMU10jO3YxAwsBURLk/a3q/NPalt0kRUu6kIiJmJCYJDE1dU8XPAkuLGxtPF8iCAld+ujl6sPQwMbi+/L+vOPKoZ+KJnl3ZlFAR0NNYSksPTMPBwJZ5ODz4MHO28Ge2ShNQ7iUjpObdiVzZ3tCDk5fHTwmLzgBAFIR4+/p9Oz439WakYv45vnCidzRzDgnIzpRyKmvbANlNjoLFU4dCwn+6Oi5xcbYwbCg8rSrmcDR1ZFjNxwlSkwMCSB/Gj4rKUoBH1nr5vjxx4XcUz5Yq76u/ZqIhdl0xrtzV0ZH8pcdcHF1O1hJJRDu6vyx8sCO7tXTvKy4rY+KnNVmZC5We3PphUxcZmE3JxZLUkA/qKKt6fjfxdPK5qm3psKRi4ONkmRjf2oGWVNHMYb7MisVrcQfDqr6+ffShdbQseG8Ene7n4qTOq96ODV3S1cRTiQ8PjUzBAxWCPPssuPLxMDFns6vuLa8i4yYgSJ1fWRsAUpYGkk4KCA4DwlSG+eh/PRdOsXEzpm2qKX1jgdyaJ9yZ2F/MxYGWlB4T245C19SE0Ao5K1YMobM0NOnsfK1PGF3jIqNb2U2250FDQltI3BxHTgYGRsQ6Pq25cfLwdTQte68rz9qcIOXYyV/fFFSR15QHS4oejWE6e8gx6Xz5erI3Miazaa8pfmCgNKYa2Z8cHBpWQMaeDI9MzsWDB0fXruu7ngdM8zFzeamvbuWhJ2FPVQkLU93Qwn1nDYwNjR+BQtNSE24urb3w4XGx620uLT+rYue2ppjfTZwRENXRRB9YSEzY2BVWQzqu67xy9eO0tLcub7n+4GO1Ms+Zyxde1IOTE9JOCwleQIMARDs9a7h++jegHkTsruz9djZ3ZPAIcymOlFfXUJcNGUxOgwVHBReEe/+uvrH3MXQsenyEnmAzomPj28pcnxVBVNbLILnNC1zSigUWef94vDMwdPfyu3uqb+uyo6Tl3Ulf3BXU0tfSh1rbZjiWgsES77nrMNdCN7C1M6v6aa2lZabl25kLisiMkgTGnUjaTIwFAobA17l663p/N/f082norf1kISdhZvdemJvawZdWUAxZT40LUEADAwU+OzlucPRktmnsu4SV6mLmYnZZcqiYUtAQEIQYQAiLy5KGhkU6+DhtdHE293b0K+jrvmFhpiBcGAyZHBEDkBTTjkgOTdGFQAa8vPrsfr4isFYOV+ck/veypaYiD8="};
+function dec(b64,code){try{var bin=atob(b64),k=new TextEncoder().encode(code),o=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)o[i]=bin.charCodeAt(i)^((k[i%k.length]+i*7)&255);var s=new TextDecoder('utf-8').decode(o);return s.indexOf('OK|')===0?s.slice(3):null;}catch(e){return null;}}
+[].slice.call(document.querySelectorAll('.code')).forEach(function(box){
+  var r=box.dataset.role,inp=box.querySelector('input'),msg=box.querySelector('.msg'),mu=box.querySelector('.muster');
+  function los(){var c=(inp.value||'').trim(),h=c.length===4?dec(DATA[r],c):null;
+    if(h){mu.innerHTML=h;mu.hidden=false;msg.textContent='';box.querySelector('.zu').hidden=true;}else msg.textContent='Ce code ne correspond pas à votre groupe.';}
+  box.querySelector('button').addEventListener('click',los);inp.addEventListener('keydown',function(e){if(e.key==='Enter')los();});
+});
+})();
+</script>
+</body>
+</html>
