@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Klausurtraining Redebeitrag</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=IBM+Plex+Sans+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout wie „Analyser un commentaire“ / „Klausurtraining 2b“: Schrittleiste oben, Aufgabenstellung mit hervorgehobener Teilaufgabe, links Arbeitskarten, rechts Arbeitsfenster. Die Rede M 1 erscheint nur nach dem Freischalten (A, Z) mit Randspalte. */
+:root{
+  --paper:#eceff2; --sheet:#ffffff; --ink:#17212c; --muted:#5f6b77; --rule:#d6dce3; --tint:#f3f5f8;
+  --accent:#27405f; --accent-ink:#ffffff;
+  --c1:#325f88; --c2:#447a58; --c3:#a05e14; --c4:#7a5a8c;
+  --c3-bg:rgba(160,94,20,.18);
+  --gelb:#fff36b; --pink:#ef5fc0; --blau:#8ef0fb; --gruen:#a8f56d;
+  --gelb-bg:rgba(255,236,60,.55); --pink-bg:rgba(239,95,192,.30); --blau-bg:rgba(80,220,240,.35); --gruen-bg:rgba(150,240,90,.40);
+  --warn:#9a3a3a; --ok:#447a58;
+  --serif:"Literata", Georgia, "Times New Roman", serif;
+  --sans:"IBM Plex Sans Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#141920; --sheet:#1c232c; --ink:#e3e7ec; --muted:#9aa4af; --rule:#333d49; --tint:#232b35;
+    --accent:#8fb0d8; --accent-ink:#121820;
+    --c1:#8fb6dd; --c2:#87c39d; --c3:#e0a45c; --c4:#c3a3d6; --c3-bg:rgba(224,164,92,.22);
+    --gelb-bg:rgba(255,236,60,.30); --pink-bg:rgba(239,95,192,.30); --blau-bg:rgba(80,220,240,.25); --gruen-bg:rgba(150,240,90,.25);
+    --warn:#e48b80; --ok:#87c39d; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#141920; --sheet:#1c232c; --ink:#e3e7ec; --muted:#9aa4af; --rule:#333d49; --tint:#232b35;
+  --accent:#8fb0d8; --accent-ink:#121820;
+  --c1:#8fb6dd; --c2:#87c39d; --c3:#e0a45c; --c4:#c3a3d6; --c3-bg:rgba(224,164,92,.22);
+  --gelb-bg:rgba(255,236,60,.30); --pink-bg:rgba(239,95,192,.30); --blau-bg:rgba(80,220,240,.25); --gruen-bg:rgba(150,240,90,.25);
+  --warn:#e48b80; --ok:#87c39d; color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:1rem;line-height:1.5}
+.wrap{max-width:78rem;margin:0 auto;padding-block:1.4rem 3.5rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--c3);outline-offset:2px}
+[hidden]{display:none!important}
+
+/* Kopf */
+.kopf{border-bottom:2px solid var(--ink);padding-bottom:1rem}
+.eyebrow{font-weight:700;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:0 0 .35rem}
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(1.7rem,4vw,2.5rem);line-height:1.12;margin:0 0 .45rem;text-wrap:balance}
+.kopf p{margin:0;color:var(--muted);max-width:56rem}
+.lockstate{display:inline-block;margin-top:.6rem;font-size:.82rem;padding:.15rem .5rem;border:1px solid var(--rule);color:var(--muted)}
+.lockstate.on{border-color:var(--ok);color:var(--ok)}
+
+/* Schrittleiste */
+nav.steps{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));border:1px solid var(--accent);background:var(--sheet);margin:1.25rem 0 1.3rem}
+nav.steps button{border:0;border-right:1px solid var(--rule);background:transparent;text-align:left;padding:.6rem .65rem .65rem;cursor:pointer;color:var(--muted);min-width:0;position:relative}
+nav.steps button:last-child{border-right:0}
+nav.steps .n{display:block;font-family:var(--serif);font-size:1.35rem;line-height:1;color:var(--ink);margin-bottom:.2rem}
+nav.steps .t{display:block;font-weight:600;font-size:.84rem;line-height:1.2;color:var(--ink)}
+nav.steps .p{display:block;font-size:.72rem;margin-top:.15rem}
+nav.steps .done{position:absolute;top:.45rem;right:.5rem;font-size:.75rem;color:var(--ok);font-weight:700}
+nav.steps button.zus{background:var(--tint)}
+nav.steps button[aria-selected="true"]{background:var(--accent);color:var(--accent-ink)}
+nav.steps button[aria-selected="true"] .n,nav.steps button[aria-selected="true"] .t,nav.steps button[aria-selected="true"] .done{color:var(--accent-ink)}
+@media (max-width:62rem){nav.steps{grid-template-columns:repeat(4,minmax(0,1fr))}nav.steps button:nth-child(4n){border-right:0}nav.steps button:nth-child(-n+4){border-bottom:1px solid var(--rule)}}
+@media (max-width:30rem){nav.steps{grid-template-columns:repeat(2,minmax(0,1fr))}nav.steps button{border-bottom:1px solid var(--rule)}nav.steps button:nth-child(2n){border-right:0}nav.steps button:nth-child(4n){border-right:0}}
+
+/* Aufgabenstellung */
+.aufgabe{background:var(--sheet);box-shadow:0 1px 2px rgba(20,28,34,.05),0 8px 22px rgba(20,28,34,.07);padding:.85rem 1.1rem .9rem;margin:0 0 1.3rem;font-family:var(--serif);font-size:.95rem;line-height:1.5}
+.akopf{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.2rem 1rem;align-items:baseline;margin-bottom:.35rem}
+.akopf .lbl{font:700 .66rem/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.akopf .mat{font:.8rem/1.4 var(--sans);color:var(--muted)}
+.akopf .mat b{color:var(--c2)}
+.aufgabe p{margin:0}
+.aufgabe .thema{margin-bottom:.45rem}
+.aufgabe .pkt{font-style:italic;color:var(--muted);white-space:nowrap}
+.ag{position:relative;padding:.4rem .7rem .4rem .8rem;border-left:4px solid transparent;margin-top:.3rem;opacity:.42;transition:opacity .2s}
+.ag.fokus{opacity:1;border-left-color:var(--c3);background:var(--tint)}
+.ag .tag{display:none;float:right;margin:0 0 .2rem .8rem;font:700 .62rem/1.6 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--c3);border:1px solid var(--c3);padding:0 .4rem}
+.ag.fokus .tag{display:inline-block}
+
+/* Hauptraster: links Text (nur Reiter 1 und Bonus) und Arbeitskarten, rechts Arbeitsfenster */
+.haupt{display:grid;grid-template-columns:minmax(0,1fr) 24rem;grid-template-areas:"arbeit rand";gap:1.4rem;align-items:start}
+.haupt.mittext{grid-template-areas:"text rand" "arbeit rand";grid-template-rows:auto 1fr}
+.haupt.mittext.notizmodus{grid-template-areas:"text text" "arbeit rand"}
+.textansicht{grid-area:text}.arbeit{grid-area:arbeit}.rand{grid-area:rand}
+.arbeit{display:flex;flex-direction:column;gap:1rem;min-width:0}
+@media (max-width:64rem){
+  .haupt,.haupt.mittext,.haupt.mittext.notizmodus{grid-template-columns:minmax(0,1fr);grid-template-areas:"rand" "text" "arbeit";grid-template-rows:auto}
+  .haupt:not(.mittext){grid-template-areas:"rand" "arbeit"}
+}
+.hinw.vor{margin:0 0 .6rem}
+.offen .hinw.vor{display:none}
+.wortbank{display:flex;flex-wrap:wrap;gap:.3rem;margin:.35rem 0 .1rem}
+.wortbank span{font-size:.82rem;font-weight:600;border:1px solid var(--c3);color:var(--c3);padding:.05rem .45rem;background:var(--sheet)}
+
+/* Textblatt M 1 */
+.blatt{background:var(--sheet);padding:1.1rem 1.3rem 1.3rem;box-shadow:0 1px 2px rgba(20,28,34,.05),0 10px 28px rgba(20,28,34,.09);min-width:0}
+.werkzeug{display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center;padding-bottom:.7rem;margin-bottom:.9rem;border-bottom:1px solid var(--rule);font-size:.8rem;color:var(--muted)}
+.werkzeug .wg{display:inline-flex;align-items:center;gap:.5rem}
+.werkzeug b{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase}
+.mkwahl{display:inline-flex;border:1px solid var(--rule)}
+.mkwahl button{border:0;border-right:1px solid var(--rule);background:var(--sheet);padding:.25rem .6rem;cursor:pointer;font-size:.8rem;color:var(--ink)}
+.mkwahl button:last-child{border-right:0}
+.mkwahl button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.mkwahl button:disabled{color:var(--muted);opacity:.55;cursor:not-allowed}
+.kschalter{display:inline-flex;align-items:center;gap:.3rem;cursor:pointer}
+.kschalter input{accent-color:var(--accent)}
+.txleg{flex-basis:100%;font-size:.8rem;color:var(--muted)}
+.txleg:empty{display:none}
+.tx{display:grid;grid-template-columns:minmax(0,1fr);gap:1.6rem;align-items:stretch}
+.notizmodus .tx{grid-template-columns:minmax(0,max-content) minmax(12.5rem,1fr)}
+.txtext{min-width:0}
+.para{margin:0 0 1rem 2.4rem}
+.para .rubrik{font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.para h2{font-family:var(--serif);font-weight:600;font-size:1.3rem;line-height:1.2;margin:.2rem 0 .3rem;text-wrap:balance}
+.para .byline{font-size:.88rem;color:var(--muted)}
+.zeilen{font-family:var(--serif);font-size:1rem;line-height:1.85;overflow-x:auto}
+.zinnen{position:relative;width:max-content}
+.zinnen.mitkl{padding-right:3rem}
+.zl{display:grid;grid-template-columns:2.4rem max-content;align-items:baseline}
+.zn{font:600 .64rem/1 var(--sans);color:var(--muted);text-align:right;padding-right:.7rem;user-select:none;-webkit-user-select:none}
+.zt{white-space:nowrap;padding:.05em .1em}
+.klammern{position:absolute;top:0;right:0;bottom:0;width:3rem;pointer-events:none}
+.kl{position:absolute;left:.45rem;width:2.5rem}
+.kl svg{position:absolute;left:0;top:0;overflow:visible}
+.kl path{fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linecap:round}
+.kl .kn{position:absolute;left:1.05rem}
+.kn{display:inline-flex;align-items:center;justify-content:center;width:1.2rem;height:1.2rem;border-radius:50%;background:var(--accent);color:var(--accent-ink);font:700 .68rem/1 var(--sans);flex:none}
+mark.st{background:var(--c3-bg);color:inherit;box-shadow:inset 0 -2px var(--c3);border-radius:2px;padding:0 .05em;transition:background .15s}
+mark.st.hl{background:rgba(160,94,20,.42)}
+sup.nr{font:700 .6rem/1 var(--sans);color:var(--c3);margin-right:.1em;vertical-align:.55em}
+.notizen{display:none;position:relative;min-width:0;border-left:1px solid var(--rule);padding-left:1rem}
+.notizmodus .notizen{display:block}
+.notiz{position:absolute;left:1rem;right:0;font-size:.84rem;line-height:1.35;padding:.3rem .5rem .35rem .6rem;border-left:3px solid var(--c3);background:var(--tint);transition:background .15s}
+.notiz.hl{background:var(--c3-bg)}
+.notiz .k{display:flex;gap:.4rem;align-items:center;flex-wrap:wrap}
+.notiz .k b{font-weight:700}
+.notiz .nr{font:700 .7rem/1 var(--sans);color:var(--sheet);background:var(--c3);border-radius:2px;padding:.12rem .3rem}
+.notiz .z{font-size:.74rem;color:var(--muted)}
+.notiz .f{display:block;margin-top:.1rem}
+.notiz.ab{border-left-color:var(--accent)}
+.notiz.sub{margin-left:1.6rem;border-left-style:dotted}
+@media (max-width:64rem){
+  .notizmodus .tx{grid-template-columns:minmax(0,1fr);gap:1rem}
+  .notizmodus .notizen{border-left:0;border-top:1px solid var(--rule);padding:.9rem 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;min-height:0!important}
+  .notiz{position:static}
+  .notiz.sub{margin-left:0}
+}
+@media (max-width:40rem){.notizmodus .notizen{grid-template-columns:minmax(0,1fr)}}
+.quelle{font-size:.78rem;color:var(--muted);margin:1rem 0 0;padding-top:.6rem;border-top:1px solid var(--rule)}
+
+/* rechts */
+.rand{display:flex;flex-direction:column;gap:1rem;min-width:0}
+.karte{background:var(--sheet);border:1px solid var(--rule);border-top:3px solid var(--accent);padding:1rem 1.1rem;min-width:0}
+.karte h3{font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 .7rem;padding-bottom:.5rem;border-bottom:1px solid var(--rule)}
+.frage{font-family:var(--serif);font-size:1.12rem;line-height:1.35;margin:0 0 .7rem}
+.karte ul,.karte ol{margin:0;padding-left:1.15rem;font-size:.93rem}
+.karte li{margin:.25rem 0}
+.badges{display:flex;flex-wrap:wrap;gap:.3rem;margin:0 0 .7rem}
+.b{font-size:.74rem;font-weight:600;padding:.1rem .45rem;border:1px solid var(--rule);color:var(--muted)}
+.b.pa{border-color:var(--c4);color:var(--c4)}.b.sc{border-color:var(--c2);color:var(--c2)}.b.mu{border-color:var(--c1);color:var(--c1)}
+.auftrag{border-left:4px solid var(--c3);padding:.4rem 0 .4rem .8rem;margin:.9rem 0 0;font-size:.93rem}
+.auftrag b.lbl{display:block;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--c3);margin-bottom:.2rem}
+.auftrag ol{padding-left:1.1rem}
+.merke{background:var(--tint);border-left:3px solid var(--c2);padding:.6rem .75rem;font-size:.9rem;margin-top:.8rem}
+.merke b{color:var(--c2)}
+
+.karte.uebung{border-top-color:var(--c3)}
+.karte.uebung h3{color:var(--c3)}
+details.klapp>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:baseline;gap:1rem}
+details.klapp>summary::-webkit-details-marker{display:none}
+details.klapp>summary h3{border:0;padding:0;margin:0}
+details.klapp>summary span{font-size:.78rem;color:var(--muted)}
+details.klapp[open]>summary{margin-bottom:.7rem;padding-bottom:.5rem;border-bottom:1px solid var(--rule)}
+.rm{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.3rem 1.4rem}
+.rm h4{font-size:.78rem;font-weight:600;margin:.4rem 0 .2rem;color:var(--muted)}
+.rm ul{list-style:none;padding:0;margin:0 0 .4rem;font-family:var(--serif);font-size:.95rem}
+.rm li{padding:.12rem 0;border-bottom:1px dotted var(--rule)}
+table.raster{border-collapse:collapse;width:100%;font-size:.92rem}
+table.raster th,table.raster td{border:1px solid var(--rule);padding:.4rem .55rem;text-align:left;vertical-align:top}
+table.raster th{background:var(--tint);font-weight:600}
+table.raster td.bsp{font-family:var(--serif);font-style:italic}
+table.raster tr.ganz td{background:var(--c3-bg)}
+.tab{overflow-x:auto}
+
+/* Redeablauf mit übergreifendem Band */
+.ablauf{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.45rem}
+.baustein{border:1px solid var(--rule);border-top:3px solid var(--accent);background:var(--tint);padding:.55rem .65rem;min-width:0;position:relative}
+.baustein .pt{font-family:var(--serif);font-size:1.5rem;line-height:1;color:var(--accent)}
+.baustein b{display:block;font-size:.9rem;margin:.2rem 0 .15rem}
+.baustein span{display:block;font-size:.84rem;color:var(--muted);line-height:1.3}
+.baustein.schluss{border-top-style:dashed;border-top-color:var(--c3);background:transparent}
+.baustein.schluss .pt{color:var(--c3);font-size:.95rem;font-family:var(--sans);font-weight:700}
+.baustein:not(:last-child)::after{content:"→";position:absolute;right:-.5rem;top:1.1rem;font-size:.85rem;color:var(--muted);background:var(--sheet);line-height:1}
+.band{margin-top:.5rem;border:2px solid var(--c3);background:var(--c3-bg);padding:.6rem .8rem;display:grid;grid-template-columns:auto minmax(0,1fr);gap:.2rem 1rem;align-items:center}
+.band .pt{font-family:var(--serif);font-size:1.5rem;line-height:1;color:var(--c3);grid-row:1/3}
+.band b{font-size:.95rem}
+.band span{font-size:.88rem}
+@media (max-width:44rem){.ablauf{grid-template-columns:1fr 1fr}.baustein::after{display:none}}
+
+/* Übungen */
+.item{border-top:1px solid var(--rule);padding:.6rem 0}
+.item:first-child{border-top:0;padding-top:0}
+.item .t{font-family:var(--serif);margin-bottom:.4rem}
+.opts{display:flex;flex-wrap:wrap;gap:.3rem}
+.opt{border:1px solid var(--rule);background:var(--sheet);padding:.3rem .6rem;cursor:pointer;font-size:.88rem;border-radius:2px;text-align:left}
+.opt.ok{border-color:var(--ok);color:var(--ok);font-weight:600}
+.opt.no{border-color:var(--warn);color:var(--warn);text-decoration:line-through}
+.rueck{font-size:.85rem;margin-top:.3rem;min-height:1em}
+.rueck.ok{color:var(--ok)}.rueck.no{color:var(--warn)}
+.stand{font-size:.8rem;color:var(--muted);font-weight:400;letter-spacing:0;text-transform:none}
+
+/* Musterlösungen */
+.knopf{border:1px solid var(--accent);background:var(--sheet);color:var(--accent);padding:.4rem .8rem;cursor:pointer;font-weight:500;border-radius:2px}
+.knopf.voll{background:var(--accent);color:var(--accent-ink)}
+.zu{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;font-size:.9rem;color:var(--muted)}
+.zu input{width:8.5rem;border:1px solid var(--rule);background:var(--sheet);padding:.35rem .5rem;letter-spacing:.12em;text-transform:uppercase}
+.msg{font-size:.82rem;color:var(--warn);min-height:1.1em;margin:.3rem 0 0;flex-basis:100%}
+.loesung{font-family:var(--serif);font-size:1rem;line-height:1.6;margin-top:.2rem;padding:.8rem 1rem;background:var(--tint);border-left:3px solid var(--ok)}
+.loesung p{margin:0 0 .6rem}.loesung p:last-child{margin:0}
+.loesung h4{font-family:var(--sans);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:.9rem 0 .3rem}
+.loesung h4:first-child{margin-top:0}
+.loesung h4 small{text-transform:none;letter-spacing:0;color:var(--muted);font-weight:400}
+.loesung ul{padding-left:1.1rem}
+.loesung ul.bg{list-style:none;padding-left:0}
+.loesung ul.bg li{margin:.35rem 0}
+.loesung ul.anm{font-family:var(--sans);font-size:.88rem;color:var(--muted)}
+.loesung table{font-family:var(--sans)}
+.fb{display:inline-block;width:.85rem;height:.85rem;border-radius:2px;border:1px solid rgba(0,0,0,.25);vertical-align:-.1rem;margin-right:.35rem}
+.fb.gelb{background:var(--gelb)}.fb.pink{background:var(--pink)}.fb.blau{background:var(--blau)}.fb.gruen{background:var(--gruen)}
+.muster{font-style:italic;border-left:3px solid var(--accent);padding-left:.8rem}
+.merk{font-family:var(--sans);font-size:.9rem;background:var(--sheet);padding:.5rem .7rem;border:1px solid var(--rule)}
+.hinw{font-family:var(--sans);color:var(--muted);font-size:.9rem}
+.musterrede .rz{display:grid;grid-template-columns:6.5rem minmax(0,1fr);gap:.8rem;align-items:start;margin:.45rem 0}
+.rtag{font:700 .66rem/1.3 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);padding-top:.3rem}
+.musterrede p{margin:0}
+@media (max-width:40rem){.musterrede .rz{grid-template-columns:1fr;gap:.1rem}}
+
+/* Checkliste */
+.check fieldset{border:0;border-top:1px solid var(--rule);margin:0 0 .6rem;padding:.6rem 0 0;min-width:0}
+.check legend{font-weight:600;padding-right:.4rem}
+.check legend small{color:var(--muted);font-weight:400}
+.check label{display:flex;gap:.55rem;align-items:flex-start;margin:.3rem 0;cursor:pointer;font-size:.93rem}
+.check input{margin-top:.25rem;accent-color:var(--accent);width:1.05rem;height:1.05rem;flex:none}
+.check fieldset.ganz{border-top:2px solid var(--c3)}
+.summe{display:flex;justify-content:space-between;align-items:baseline;font-weight:600;border-top:2px solid var(--ink);padding-top:.5rem;margin-top:.3rem}
+.summe span{font-family:var(--serif);font-size:1.3rem;font-variant-numeric:tabular-nums}
+footer{margin-top:2.5rem;padding-top:.8rem;border-top:1px solid var(--rule);font-size:.8rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="kopf">
+    <p class="eyebrow">Sozialwissenschaften · Q2 · Klausurtraining</p>
+    <h1>Einen Redebeitrag gestalten</h1>
+    <p>Im Mittelpunkt steht heute Aufgabe 3: Du schreibst eine eigene Rede, die auf eine andere Rede antwortet. Die Analyse (Aufgabe 2a) machst du nur in Kurzform; die vollständige Analyse kannst du freiwillig im Reiter „+ Bonus“ üben. Du liest und markierst den Text in OneNote und schreibst dort. Musterlösungen schaltest du mit Codes frei, die deine Lehrkraft nennt.</p>
+    <span class="lockstate" id="lockState">Musterlösungen freigeschaltet: 0 / 4</span>
+  </header>
+
+  <nav class="steps" id="steps" role="tablist" aria-label="Schritte des Trainings"></nav>
+
+  <section class="aufgabe" id="aufgabe" aria-label="Aufgabenstellung des Trainings">
+    <div class="akopf"><span class="lbl">Aufgabenstellung des Trainings</span><span class="mat">Material: M 1 – Rede von Clara Winter im Bundestag (Übungstext) · <b>in OneNote</b></span></div>
+    <p class="thema"><b>Thema:</b> Deutschland nach der verlorenen Wahl zum Sicherheitsrat – Rückzug oder Neustart in den Vereinten Nationen?</p>
+    <div class="ag" data-a="2a"><span class="tag">in diesem Schritt</span><p><b>2. a)</b> Analysieren Sie die Rede M 1 im Hinblick auf die Position und Argumentation der Rednerin zur Rolle Deutschlands in den Vereinten Nationen. <span class="pkt">(30 Punkte)</span></p></div>
+    <div class="ag" data-a="3"><span class="tag">in diesem Schritt</span><p><b>3.</b> Gestalten Sie als Mitglied des Deutschen Bundestages einen Redebeitrag als Antwort auf Clara Winter in derselben Aktuellen Stunde. Beziehen Sie sich dabei auf zwei ihrer Forderungen und bringen Sie einen eigenen Vorschlag ein, wie Deutschland seine Rolle in den Vereinten Nationen stärken kann. <span class="pkt">(30 Punkte)</span></p></div>
+  </section>
+
+  <div class="haupt" id="haupt">
+    <section class="blatt textansicht" id="textansicht" aria-label="Übungstext M 1">
+      <div class="werkzeug">
+        <span class="wg"><b>Ansicht</b>
+          <span class="mkwahl" role="group" aria-label="Ansicht des Textes">
+            <button type="button" data-mk="" aria-pressed="true">Text</button>
+            <button type="button" data-mk="bg" aria-pressed="false" disabled>Abschnitte (A)</button>
+            <button type="button" data-mk="st" aria-pressed="false" disabled>Stilmittel (Z)</button>
+          </span></span>
+        <label class="kschalter"><input type="checkbox" id="klammerSchalter" checked> Klammern</label>
+        <span class="txleg" id="legende"></span>
+      </div>
+      <div class="tx">
+        <div class="txtext">
+          <div class="para"><div class="rubrik">M 1 · Rede im Deutschen Bundestag</div><h2>Clara Winter: Rede in der Aktuellen Stunde am 10. Juni 2026</h2><div class="byline">Übungstext – Rednerin erfunden, Anlass real</div></div>
+          <div class="zeilen" id="zeilen"><div class="zinnen" id="zinnen">
+<div class="zl" data-n="1"><span class="zn"></span><span class="zt">Frau Präsidentin! Liebe Kolleginnen und Kollegen!</span></div>
+<div class="zl" data-n="2"><span class="zn"></span><span class="zt">104 Stimmen. So viele Staaten haben am 3. Juni in New York für Deutschland</span></div>
+<div class="zl" data-n="3"><span class="zn"></span><span class="zt">gestimmt. 127 hätten wir gebraucht. Österreich und Portugal sitzen ab Januar im</span></div>
+<div class="zl" data-n="4"><span class="zn"></span><span class="zt">Sicherheitsrat – wir nicht.</span></div>
+<div class="zl" data-n="5"><span class="zn">5</span><span class="zt">Machen wir uns nichts vor: Das war eine Niederlage, und sie tut weh. Aber sie ist vor</span></div>
+<div class="zl" data-n="6"><span class="zn"></span><span class="zt">allem ein Weckruf.</span></div>
+<div class="zl" data-n="7"><span class="zn"></span><span class="zt">Manche hier im Haus ziehen daraus einen bequemen Schluss: Wenn die Welt uns nicht</span></div>
+<div class="zl" data-n="8"><span class="zn"></span><span class="zt">will, dann ziehen wir uns eben zurück. Weniger Beiträge, weniger Einsätze, weniger</span></div>
+<div class="zl" data-n="9"><span class="zn"></span><span class="zt">Vereinte Nationen.</span></div>
+<div class="zl" data-n="10"><span class="zn">10</span><span class="zt">Ich halte das für die falsche Lehre. Die richtige Antwort heißt nicht weniger</span></div>
+<div class="zl" data-n="11"><span class="zn"></span><span class="zt">Engagement, sondern glaubwürdigeres Engagement.</span></div>
+<div class="zl" data-n="12"><span class="zn"></span><span class="zt">Deutschland lebt wie kaum ein anderes Land vom Handel, von verlässlichen Regeln</span></div>
+<div class="zl" data-n="13"><span class="zn"></span><span class="zt">und von stabilen Partnerschaften. Ob Klimakrise, Pandemien oder Kriege – nichts</span></div>
+<div class="zl" data-n="14"><span class="zn"></span><span class="zt">davon endet an unseren Grenzen. Wer sich aus den Vereinten Nationen zurückzieht,</span></div>
+<div class="zl" data-n="15"><span class="zn">15</span><span class="zt">schadet also nicht zuerst der Weltorganisation, sondern sich selbst.</span></div>
+<div class="zl" data-n="16"><span class="zn"></span><span class="zt">Was heißt glaubwürdiges Engagement? Ich nenne drei Punkte.</span></div>
+<div class="zl" data-n="17"><span class="zn"></span><span class="zt">Erstens: gleiche Maßstäbe. Viele Staaten des Globalen Südens werfen uns vor, mit</span></div>
+<div class="zl" data-n="18"><span class="zn"></span><span class="zt">zweierlei Maß zu messen. Wir verurteilen zu Recht den russischen Angriffskrieg gegen</span></div>
+<div class="zl" data-n="19"><span class="zn"></span><span class="zt">die Ukraine. Aber wer das Völkerrecht verteidigt, muss es überall verteidigen – auch</span></div>
+<div class="zl" data-n="20"><span class="zn">20</span><span class="zt">dann, wenn Verbündete es verletzen. Sonst wirkt unser Bekenntnis zur regelbasierten</span></div>
+<div class="zl" data-n="21"><span class="zn"></span><span class="zt">Ordnung wie ein Bekenntnis nach Belieben.</span></div>
+<div class="zl" data-n="22"><span class="zn"></span><span class="zt">Zweitens: Verlässlichkeit. Wir erklären in New York, dass wir mehr Verantwortung</span></div>
+<div class="zl" data-n="23"><span class="zn"></span><span class="zt">übernehmen wollen, und kürzen zu Hause bei der humanitären Hilfe und der</span></div>
+<div class="zl" data-n="24"><span class="zn"></span><span class="zt">Entwicklungszusammenarbeit. Wie soll das zusammenpassen? Vertrauen entsteht nicht</span></div>
+<div class="zl" data-n="25"><span class="zn">25</span><span class="zt">durch Reden, sondern durch Zusagen, die eingehalten werden.</span></div>
+<div class="zl" data-n="26"><span class="zn"></span><span class="zt">Drittens: Partnerschaft auf Augenhöhe. Wir bitten afrikanische, asiatische und</span></div>
+<div class="zl" data-n="27"><span class="zn"></span><span class="zt">lateinamerikanische Staaten um ihre Stimmen, wenn wir einen Sitz wollen. Aber hören</span></div>
+<div class="zl" data-n="28"><span class="zn"></span><span class="zt">wir ihnen auch zu, wenn es um ihre Anliegen geht – um Schulden, um Klimaschäden,</span></div>
+<div class="zl" data-n="29"><span class="zn"></span><span class="zt">um eine gerechtere Vertretung in internationalen Institutionen? Wer Unterstützung will,</span></div>
+<div class="zl" data-n="30"><span class="zn">30</span><span class="zt">muss selbst Unterstützer sein.</span></div>
+<div class="zl" data-n="31"><span class="zn"></span><span class="zt">Liebe Kolleginnen und Kollegen, der Sicherheitsrat läuft uns nicht weg. Es wird eine</span></div>
+<div class="zl" data-n="32"><span class="zn"></span><span class="zt">nächste Kandidatur geben. Die entscheidende Frage ist, mit welcher Bilanz wir dann</span></div>
+<div class="zl" data-n="33"><span class="zn"></span><span class="zt">antreten.</span></div>
+<div class="zl" data-n="34"><span class="zn"></span><span class="zt">Lassen Sie uns die kommenden Jahre nutzen, um zu zeigen, dass Deutschland ein</span></div>
+<div class="zl" data-n="35"><span class="zn">35</span><span class="zt">verlässlicher Partner der Vereinten Nationen ist – nicht nur dann, wenn wir etwas von</span></div>
+<div class="zl" data-n="36"><span class="zn"></span><span class="zt">ihnen wollen. Dann müssen wir beim nächsten Mal nicht um Stimmen werben. Dann</span></div>
+<div class="zl" data-n="37"><span class="zn"></span><span class="zt">haben wir sie uns verdient.</span></div>
+<div class="zl" data-n="38"><span class="zn"></span><span class="zt">Vielen Dank.</span></div>
+          <div class="klammern" id="klammern" aria-hidden="true"></div></div></div>
+        </div>
+        <div class="notizen" id="notizen" aria-label="Randspalte"></div>
+      </div>
+      <p class="quelle">Die Rede wurde für dieses Training geschrieben; die Rednerin ist erfunden. Der Anlass ist real: Am 3. Juni 2026 verlor Deutschland in der UN-Generalversammlung die Wahl um einen nichtständigen Sitz im Sicherheitsrat (Amtszeit ab Januar 2027). Eine Woche später debattierte der Bundestag darüber in einer Aktuellen Stunde – einer kurzen Debatte zu einem aktuellen Thema, in der jede Rede höchstens fünf Minuten dauert.</p>
+    </section>
+    <div class="arbeit" id="unten">
+    <!-- 1 -->
+    <section class="karte" data-tab="1"><h3>Musterlösung · Kurzanalyse</h3><p class="hinw vor">Mit Code A erscheint hier die Musterlösung. Außerdem kannst du dir dann im Text die Funktion jedes Abschnitts in der Randspalte anzeigen lassen.</p><div data-lock="A" data-slot="A"></div></section>
+
+    <!-- 2 -->
+    <section class="karte" data-tab="2" hidden>
+      <h3>Der Redebeitrag im Überblick · 30 Punkte</h3>
+      <div class="ablauf">
+        <div class="baustein"><div class="pt">4</div><b>Kontextbezug</b><span>Anrede, Anlass, Anknüpfung an die Vorrednerin</span></div>
+        <div class="baustein"><div class="pt">5</div><b>erste Bezugnahme</b><span>eine Forderung aufgreifen, Stellung nehmen, begründen</span></div>
+        <div class="baustein"><div class="pt">5</div><b>zweite Bezugnahme</b><span>eine weitere Forderung, ebenso</span></div>
+        <div class="baustein"><div class="pt">8</div><b>eigener Vorschlag</b><span>konkret entwickeln und begründen</span></div>
+        <div class="baustein schluss"><div class="pt">Schluss</div><b>Schlusspunkt</b><span>Appell, Leitmotiv oder Rahmung – zählt zur Überzeugungsabsicht</span></div>
+      </div>
+      <div class="band"><div class="pt">8</div><b>Überzeugungsabsicht – über die ganze Rede hinweg</b><span>Kriterien ausdrücklich nennen · eigene Position aufwerten, Gegenposition abwerten · rhetorische Mittel · überzeugender Schluss</span></div>
+      <p class="hinw" style="margin:.7rem 0 0">Vorschlag und Überzeugungsabsicht bringen zusammen 16 von 30 Punkten – mehr als die Hälfte. Dazu kommen bis zu 3 Punkte für ein weiteres aufgabenbezogenes Kriterium.</p>
+    </section>
+    <section class="karte uebung" data-tab="2" hidden data-quiz="b1">
+      <h3>Übung · Welches Kriterium erfüllt der Satz vor allem? <span class="stand" data-stand></span></h3>
+      <div data-items></div>
+    </section>
+
+    <!-- 3 -->
+    <section class="karte" data-tab="3" hidden><details class="klapp" open><summary><h3>Formulierungshilfen · Einstieg</h3><span>ein-/ausklappen</span></summary><div class="rm"><div><h4>Anrede</h4><ul><li>Frau Präsidentin! Liebe Kolleginnen und Kollegen!</li></ul></div><div><h4>Anlass und Anknüpfung</h4><ul><li>Vor einer Woche hat Deutschland … – heute geht es um die Frage, …</li><li>Meine Vorrednerin, Frau Winter, hat … Daran möchte ich anknüpfen.</li><li>Wir alle haben uns gefragt: …?</li></ul></div></div></details></section>
+    <section class="karte" data-tab="3" hidden><h3>Musterbeispiel · Einstieg</h3><div data-lock="B" data-slot="B2"></div></section>
+
+    <!-- 4 -->
+    <section class="karte" data-tab="4" hidden>
+      <h3>Der Dreischritt einer Bezugnahme</h3>
+      <div class="tab"><table class="raster"><thead><tr><th>1 · aufgreifen</th><th>2 · Stellung nehmen</th><th>3 · begründen</th></tr></thead>
+      <tbody><tr><td>Aussage möglichst wörtlich oder genau wiedergeben</td><td>zustimmen, widersprechen, ergänzen oder einschränken</td><td>Argument + Beispiel + Kriterium (z. B. Glaubwürdigkeit, Wirksamkeit, Gerechtigkeit, Finanzierbarkeit)</td></tr>
+      <tr><td class="bsp">„Frau Winter fordert gleiche Maßstäbe beim Völkerrecht.“</td><td class="bsp">„Da hat sie recht – aber …“</td><td class="bsp">„… denn ohne Glaubwürdigkeit …, wie das Beispiel … zeigt.“</td></tr></tbody></table></div>
+    </section>
+    <section class="karte" data-tab="4" hidden><details class="klapp" open><summary><h3>Formulierungshilfen · Bezugnahmen</h3><span>ein-/ausklappen</span></summary><div class="rm"><div><h4>Aufgreifen</h4><ul><li>Frau Winter fordert, dass …</li><li>Meine Vorrednerin sagt: „…“</li></ul></div><div><h4>Stellung nehmen und begründen</h4><ul><li>Da hat sie recht, denn …</li><li>Dem möchte ich widersprechen / etwas hinzufügen: …</li><li>So richtig es ist, dass …, so wenig hilft es, wenn …</li><li>Entscheidend ist für mich das Kriterium …, weil …</li></ul></div></div></details></section>
+    <section class="karte" data-tab="4" hidden><h3>Musterbeispiel · Bezugnahme</h3><div data-lock="B" data-slot="B3"></div></section>
+
+    <!-- 5 -->
+    <section class="karte" data-tab="5" hidden>
+      <h3>Bausteine des Vorschlags</h3>
+      <div class="tab"><table class="raster"><thead><tr><th>Baustein</th><th>Leitende Frage</th></tr></thead><tbody>
+        <tr><td>Entwicklung</td><td>Was genau soll geschehen? Wer handelt? Wie und bis wann?</td></tr>
+        <tr><td>Begründung</td><td>Welches Problem löst der Vorschlag? Nach welchem Kriterium ist er gut (z. B. Wirksamkeit, Glaubwürdigkeit, Legitimität, Finanzierbarkeit)?</td></tr>
+        <tr><td>Einwand</td><td>Was würden Kritiker sagen – und was entgegnest du?</td></tr>
+      </tbody></table></div>
+      <details class="klapp" style="margin-top:.8rem"><summary><h3>Formulierungshilfen</h3><span>ein-/ausklappen</span></summary><div class="rm"><div><ul><li>Ich schlage deshalb vor, dass … Konkret heißt das: …</li><li>Damit erreichen wir …, und das ist vor allem eine Frage der …</li><li>Manche werden einwenden, dass … Aber …</li></ul></div></div></details>
+    </section>
+    <section class="karte" data-tab="5" hidden><h3>Musterbeispiel · Vorschlag</h3><div data-lock="B" data-slot="B4"></div></section>
+
+    <!-- 6 -->
+    <section class="karte" data-tab="6" hidden>
+      <h3>Mittel der Überzeugung – kurz erklärt</h3>
+      <div class="tab"><table class="raster"><thead><tr><th>Mittel</th><th>Was ist das?</th><th>Beispiel</th></tr></thead><tbody>
+        <tr><td>Kriterium nennen</td><td>Du sagst ausdrücklich, nach welchem Maßstab du urteilst.</td><td class="bsp">„Entscheidend ist für mich die Glaubwürdigkeit.“</td></tr>
+        <tr><td>Gegenposition abwerten</td><td>Du gibst die andere Sicht wieder und zeigst ihre Schwäche.</td><td class="bsp">„Manche wollen sich zurückziehen. Das klingt bequem – aber es schadet uns selbst.“</td></tr>
+        <tr><td>Antithese</td><td>Zwei Gegensätze werden einander gegenübergestellt.</td><td class="bsp">„Wir brauchen nicht mehr Reden, sondern mehr Taten.“</td></tr>
+        <tr><td>rhetorische Frage</td><td>Eine Frage, auf die keine Antwort erwartet wird – die Antwort liegt auf der Hand.</td><td class="bsp">„Wollen wir ein Land sein, das nur zuhört, wenn es Stimmen braucht?“</td></tr>
+        <tr><td>Appell</td><td>Direkte Aufforderung an das Publikum, etwas zu tun.</td><td class="bsp">„Stimmen Sie diesem Vorschlag zu!“</td></tr>
+        <tr><td>Leitmotiv</td><td>Ein Schlüsselwort oder Satz, der in der Rede <b>mehrmals wiederkehrt</b> und sie zusammenhält. Am Schluss greifst du es ein letztes Mal auf.</td><td class="bsp">Einstieg: „Es geht um <u>Verlässlichkeit</u>.“ – Vorschlag: „Das ist <u>Verlässlichkeit</u>, die man messen kann.“ – Schluss: „Lassen Sie uns <u>verlässlich</u> sein!“</td></tr>
+        <tr><td>Rahmung</td><td>Der Schluss greift den <b>Anfang</b> wieder auf – ein Bild, eine Zahl, eine Frage. So entsteht ein Rahmen um die ganze Rede.</td><td class="bsp">Einstieg: „104 Stimmen – das war zu wenig.“ – Schluss: „Sorgen wir dafür, dass wir beim nächsten Mal nicht über 104 Stimmen sprechen, sondern über einen Sitz.“</td></tr>
+      </tbody></table></div>
+    </section>
+    <section class="karte uebung" data-tab="6" hidden data-quiz="b5">
+      <h3>Übung · Welches Mittel steckt dahinter? <span class="stand" data-stand></span></h3>
+      <div data-items></div>
+    </section>
+
+    <!-- 7 -->
+    <section class="karte" data-tab="7" hidden>
+      <h3>Planungsraster</h3>
+      <div class="tab"><table class="raster"><thead><tr><th>Abschnitt</th><th>Inhalt in Stichpunkten</th></tr></thead><tbody>
+        <tr><td>Einstieg</td><td>Anrede, Anlass, Kernfrage</td></tr>
+        <tr><td>Bezug 1</td><td>aufgreifen – Stellung – Begründung</td></tr>
+        <tr><td>Bezug 2</td><td>aufgreifen – Stellung – Begründung</td></tr>
+        <tr><td>Vorschlag</td><td>was, wer, wie – Kriterium – Einwand</td></tr>
+        <tr><td>Schluss</td><td>Appell, Leitmotiv oder Rahmung</td></tr>
+        <tr class="ganz"><td>durchgehend</td><td>Kriterien nennen, rhetorische Mittel, Publikum ansprechen</td></tr>
+      </tbody></table></div>
+      <h3 style="margin-top:1.1rem">In der Klausur · 135 Minuten</h3>
+      <div class="tab"><table class="raster"><tbody>
+        <tr><td>Text lesen und markieren</td><td>15 Min.</td></tr><tr><td>Aufgabe 1 (Darstellung)</td><td>20 Min.</td></tr><tr><td>Aufgabe 2a (Analyse)</td><td>35 Min.</td></tr><tr><td>Aufgabe 2b</td><td>15 Min.</td></tr><tr><td>Aufgabe 3 (Redebeitrag)</td><td>40 Min.</td></tr><tr><td>Durchsehen</td><td>10 Min.</td></tr>
+      </tbody></table></div>
+    </section>
+    <section class="karte check" data-tab="7" hidden>
+      <h3>Checkliste für das Feedback</h3>
+      <fieldset><legend>Kontextbezug <small>· 4 P.</small></legend>
+        <label><input type="checkbox" data-chk="c1"><span>Die Rede spricht das Publikum an und nennt den Anlass.</span></label>
+        <label><input type="checkbox" data-chk="c2"><span>Sie knüpft an Frau Winter an.</span></label></fieldset>
+      <fieldset><legend>Zwei Bezugnahmen <small>· 5 + 5 P.</small></legend>
+        <label><input type="checkbox" data-chk="c3"><span>Bei beiden ist klar, auf welche Aussage sie sich beziehen.</span></label>
+        <label><input type="checkbox" data-chk="c4"><span>Zu beiden gibt es eine Stellungnahme mit Begründung.</span></label></fieldset>
+      <fieldset><legend>Eigener Vorschlag <small>· 8 P.</small></legend>
+        <label><input type="checkbox" data-chk="c5"><span>Der Vorschlag ist konkret: was, wer, wie?</span></label>
+        <label><input type="checkbox" data-chk="c6"><span>Er wird mit mindestens einem Kriterium begründet.</span></label>
+        <label><input type="checkbox" data-chk="c7"><span>Ein Einwand wird aufgegriffen und entkräftet.</span></label></fieldset>
+      <fieldset class="ganz"><legend>Überzeugungsabsicht – ganze Rede <small>· 8 P.</small></legend>
+        <label><input type="checkbox" data-chk="c8"><span>Mindestens zwei rhetorische Mittel sind erkennbar.</span></label>
+        <label><input type="checkbox" data-chk="c9"><span>Kriterien werden ausdrücklich genannt.</span></label>
+        <label><input type="checkbox" data-chk="c10"><span>Der Schluss ist wirkungsvoll (Appell, Leitmotiv oder Rahmung).</span></label>
+        <label><input type="checkbox" data-chk="c11"><span>Es bleibt durchgehend eine Rede – keine Analyse über die Rede.</span></label></fieldset>
+      <div class="summe">Erfüllt <span id="checkstand">0 / 11</span></div>
+    </section>
+    <section class="karte" data-tab="7" hidden><h3>Musterrede mit Erläuterung</h3><div data-lock="C" data-slot="C"></div></section>
+
+    <!-- 8 -->
+    <section class="karte uebung" data-tab="8" hidden data-quiz="k">
+      <h3>Übung · Indirekte Rede für die Position <span class="stand" data-stand></span></h3>
+      <div data-items></div>
+    </section>
+    <section class="karte" data-tab="8" hidden><details class="klapp" open><summary><h3>Formulierungshilfen · Analyse</h3><span>ein-/ausklappen</span></summary><div class="rm">
+      <div><h4>Einleitung</h4><ul><li>Bei dem Text M 1 handelt es sich um eine Rede von …, gehalten am … in … anlässlich …</li><li>Thema der Rede ist die Frage, …</li></ul></div>
+      <div><h4>Position</h4><ul><li>Die Rednerin sieht … als Problem.</li><li>Ursache sei aus ihrer Sicht, dass …</li><li>Sie fordert deshalb, dass …</li></ul></div>
+      <div><h4>Begründungsgang</h4><ul><li>Zunächst beschreibt die Rednerin … (Z. …).</li><li>Anschließend weist sie die Gegenposition zurück … (Z. …).</li><li>Dies begründet sie damit, dass … (Z. …).</li><li>Abschließend appelliert sie, … (Z. …).</li></ul></div>
+      <div><h4>Argumentationsweise</h4><ul><li>Mittel + Beleg mit Zeile + Wirkung: „Durch die Antithese „…“ (Z. …) betont sie …“</li><li>Mögliche Mittel: Antithese, Anapher, rhetorische Frage, Metapher, Wortspiel, Sentenz, Gliederungssignale, Zahlen, Wiedergabe und Abwertung der Gegenposition, Wir-Formulierungen</li></ul></div>
+      <div><h4>Intention</h4><ul><li>Aufklärung über …</li><li>Kritik an …</li><li>Plädoyer für … / Appell an …</li></ul></div>
+    </div></details></section>
+    <section class="karte" data-tab="8" hidden><h3>Musteranalyse · vollständige Aufgabe 2a</h3><p class="hinw vor">Mit Code Z erscheint hier die Musteranalyse. Außerdem kannst du dir dann im Text die Stilmittel mit ihrer Funktion in der Randspalte anzeigen lassen.</p><div data-lock="Z" data-slot="Z"></div></section>
+    </div>
+    <aside class="rand" id="rand">
+
+      <!-- 1 Kurzanalyse -->
+      <section class="karte" data-tab="1">
+        <h3>Schritt 1 · Kurzanalyse (2a)</h3>
+        <p class="frage">Was will Clara Winter – und wie begründet sie es?</p>
+        <div class="badges"><span class="b">Einzelarbeit</span><span class="b sc">OneNote</span><span class="b pa">dann Partnerarbeit</span><span class="b">ca. 15 Min.</span></div>
+        <ul>
+          <li>Wer auf eine Rede antwortet, muss ihre Forderungen genau kennen. Deshalb analysierst du die Rede hier nur in Kurzform. Zur Vorbereitung auf die Klausur am 22.12. kannst du die vollständige Textanalyse mit Hilfen und Musterlösungen im letzten Reiter <b>„+ Bonus“</b> bearbeiten.</li>
+          <li><b>Position:</b> drei Sätze im Konjunktiv I – ohne Zitate und ohne Zeilenangaben. In den Abiturklausuren besteht die Position meist aus drei Aussagen: <i>Was ist das Problem? Woran liegt es? Was soll passieren?</i></li>
+          <li><b>Begründungsgang:</b> Abschnitt für Abschnitt, mit Zeilenangaben. Die geschweiften Klammern geben die fünf Abschnitte vor. Deine Aufgabe ist, die <b>Funktion</b> jedes Abschnitts zu erkennen – genau das brauchst du später auch für deine eigene Rede. In der Klausur musst du die Abschnitte selbst finden.</li>
+        </ul>
+        <div class="auftrag"><b class="lbl">Arbeitsauftrag</b><ol>
+          <li>Lies die Rede M 1 einmal ganz – hier oder in OneNote.</li>
+          <li>Schreibe in OneNote neben jede Klammer, welche Funktion der Abschnitt hat. Nutze diese Begriffe – zwei Abschnitte haben zwei Funktionen:
+            <span class="wortbank"><span>Problemaufriss</span><span>Gegenposition</span><span>These</span><span>Begründung</span><span>Forderungen</span><span>Fazit</span><span>Appell</span></span></li>
+          <li>Fasse den Kern jedes Abschnitts in Stichworten zusammen. Unterstreiche in Abschnitt 4 die drei Forderungen.</li>
+          <li>Arbeite die Position der Rednerin in drei Sätzen heraus – entlang der drei Fragen oben.</li>
+          <li>Vergleicht zu zweit eure Ergebnisse. Begründet mündlich, wo ihr die Funktionen anders benannt habt.</li>
+        </ol></div>
+      </section>
+
+      <!-- 2 Anforderungen -->
+      <section class="karte" data-tab="2" hidden>
+        <h3>Schritt 2 · Was zählt?</h3>
+        <p class="frage">Woran wird ein Redebeitrag in der Klausur gemessen?</p>
+        <div class="badges"><span class="b">Einzelarbeit</span><span class="b mu">lesen und klicken</span><span class="b">ca. 8 Min.</span></div>
+        <ul>
+          <li><b>Operator „gestalten“</b> (abitur.nrw): „produktorientierte Bearbeitung von Aufgabenstellungen. Dazu zählen unter anderem das Entwerfen von eigenen Reden […] sowie das Entwickeln von eigenen Handlungsvorschlägen“.</li>
+          <li>Du schreibst also <b>keine Analyse über die Rede, sondern selbst eine Rede</b> – mit Anrede, „ich“ und „wir“ und einem Publikum.</li>
+          <li>Vier Kriterien sind <b>Bausteine</b>, die nacheinander in der Rede vorkommen. Das fünfte, die <b>Überzeugungsabsicht</b>, liegt auf einer anderen Ebene: Es gilt für die ganze Rede.</li>
+        </ul>
+        <div class="auftrag"><b class="lbl">Arbeitsauftrag</b><ol>
+          <li>Erkläre anhand der Übersicht unten, wofür es die meisten Punkte gibt.</li>
+          <li>Ordne in der Übung jeden Satz dem Kriterium zu, das er vor allem erfüllt.</li>
+        </ol></div>
+      </section>
+
+      <!-- 3 Einstieg -->
+      <section class="karte" data-tab="3" hidden>
+        <h3>Schritt 3 · Einstieg · Kontextbezug</h3>
+        <p class="frage">Wer spricht zu wem – und aus welchem Anlass?</p>
+        <div class="badges"><span class="b">Einzelarbeit</span><span class="b sc">schriftlich in OneNote</span><span class="b">ca. 5 Min.</span></div>
+        <ul>
+          <li>Du bist Abgeordnete oder Abgeordneter und sprichst im Bundestag – nach Clara Winter, in derselben Debatte.</li>
+          <li>Der Kontextbezug zeigt sich vor allem am Anfang (Anrede, Anlass, Anknüpfung), aber auch im Verlauf: Sprich das Publikum immer wieder an.</li>
+        </ul>
+        <div class="auftrag"><b class="lbl">Arbeitsauftrag</b><ol>
+          <li>Notiere in Stichpunkten deine Rolle, dein Publikum und den Anlass.</li>
+          <li>Formuliere einen Einstieg von zwei bis drei Sätzen, der das Publikum anspricht, an die Vorrednerin anknüpft und zu deiner Kernfrage hinführt.</li>
+        </ol></div>
+      </section>
+
+      <!-- 4 Bezugnahmen -->
+      <section class="karte" data-tab="4" hidden>
+        <h3>Schritt 4 · Zwei Bezugnahmen</h3>
+        <p class="frage">Auf welche zwei Forderungen der Rednerin antwortest du – und wie?</p>
+        <div class="badges"><span class="b">Einzelarbeit</span><span class="b sc">Stichpunkte in OneNote</span><span class="b">ca. 10 Min.</span></div>
+        <ul>
+          <li>Jede Bezugnahme folgt einem Dreischritt: <b>aufgreifen</b> – <b>Stellung nehmen</b> – <b>begründen</b> (siehe Tabelle).</li>
+          <li>In einer Rede gibt es keine Zeilenangaben. Gib die Aussage aber so genau wieder, dass klar ist, worauf du dich beziehst – gern wörtlich.</li>
+          <li>Stimmst du bei beiden nur zu? Eine Einschränkung oder ein Widerspruch zeigt, dass du selbst urteilst.</li>
+        </ul>
+        <div class="auftrag"><b class="lbl">Arbeitsauftrag</b><ol>
+          <li>Wähle zwei der drei Forderungen aus M 1 aus.</li>
+          <li>Notiere für beide den Dreischritt in Stichpunkten.</li>
+        </ol></div>
+      </section>
+
+      <!-- 5 Vorschlag -->
+      <section class="karte" data-tab="5" hidden>
+        <h3>Schritt 5 · Eigener Vorschlag</h3>
+        <p class="frage">Was soll Deutschland konkret tun – und warum ist das gut?</p>
+        <div class="badges"><span class="b">Einzelarbeit</span><span class="b sc">Stichpunkte in OneNote</span><span class="b">ca. 8 Min.</span></div>
+        <ul>
+          <li>Ein guter Vorschlag ist <b>konkret</b>: Was genau? Wer handelt? Wie und bis wann?</li>
+          <li>Er wird <b>begründet</b> – mit einem Kriterium, das du ausdrücklich nennst.</li>
+          <li>Er nimmt einen <b>Einwand</b> vorweg und entkräftet ihn.</li>
+          <li>Du kannst an M 18 auf der OneNote-Seite „7. Der Sicherheitsrat: blockiert und kaum reformierbar?“ anknüpfen – etwa mit der Frage, wie Deutschland eine Reform des Sicherheitsrats voranbringen könnte. Andere Vorschläge sind genauso möglich.</li>
+        </ul>
+        <div class="auftrag"><b class="lbl">Arbeitsauftrag</b><ol>
+          <li>Entwickle einen eigenen Vorschlag, wie Deutschland seine Rolle in den Vereinten Nationen stärken kann.</li>
+          <li>Begründe ihn mit einem Kriterium und notiere einen möglichen Einwand mit deiner Antwort.</li>
+        </ol></div>
+      </section>
+
+      <!-- 6 Überzeugen -->
+      <section class="karte" data-tab="6" hidden>
+        <h3>Schritt 6 · Überzeugen – die ganze Rede</h3>
+        <p class="frage">Wie gewinnst du dein Publikum – vom ersten bis zum letzten Satz?</p>
+        <div class="badges"><span class="b pa">Partnerarbeit</span><span class="b mu">mündlich</span><span class="b">ca. 6 Min.</span></div>
+        <ul>
+          <li>Die Überzeugungsabsicht ist kein eigener Abschnitt. Sie zeigt sich in allen Bausteinen – und besonders im Schluss.</li>
+          <li>Der Erwartungshorizont nennt drei Wege: <b>Aufwertung der eigenen und Abwertung der Gegenposition</b> (z. B. durch argumentative Techniken), <b>ausdrücklich genannte Kriterien</b> und einen <b>überzeugenden Schlusspunkt</b> (Appell, Leitmotiv oder Rahmung).</li>
+        </ul>
+        <div class="auftrag"><b class="lbl">Arbeitsauftrag</b><ol>
+          <li>Bestimme in der Übung unten, welches Mittel jeweils eingesetzt wird.</li>
+          <li>Entscheidet zu zweit, mit welchem Mittel ihr eure Rede beendet: Partner A schlägt einen Schlusssatz vor, Partner B verbessert ihn, dann umgekehrt.</li>
+        </ol></div>
+      </section>
+
+      <!-- 7 Schreiben -->
+      <section class="karte" data-tab="7" hidden>
+        <h3>Schritt 7 · Schreiben und Feedback</h3>
+        <p class="frage">Hält deine Rede, was das Raster verlangt?</p>
+        <div class="badges"><span class="b">Einzelarbeit</span><span class="b sc">schriftlich in OneNote</span><span class="b">ca. 20 Min.</span><span class="b pa">dann Partnerarbeit</span><span class="b">ca. 8 Min.</span></div>
+        <ul>
+          <li>Übertrage das Planungsraster in OneNote und fülle es mit deinen Stichpunkten aus den Schritten 3 bis 6.</li>
+          <li>Partner A liest vor, Partner B hört zu und hakt in der Checkliste ab. Dann tauscht ihr.</li>
+        </ul>
+        <div class="auftrag"><b class="lbl">Arbeitsauftrag</b><ol>
+          <li>Gestalte deinen Redebeitrag. Schreibe mindestens Einstieg, eine Bezugnahme und deinen Vorschlag vollständig aus; den Rest darfst du in Stichpunkten lassen.</li>
+          <li>Überprüft eure Reden gegenseitig mit der Checkliste und nennt zu jedem fehlenden Haken einen konkreten Verbesserungsvorschlag.</li>
+        </ol></div>
+      </section>
+
+      <!-- 8 Bonus -->
+      <section class="karte" data-tab="8" hidden>
+        <h3>Bonus · Die vollständige Analyse (2a)</h3>
+        <p class="frage">Wie sieht eine vollständige Analyse dieser Rede aus?</p>
+        <div class="badges"><span class="b">freiwillig</span><span class="b">zur Vorbereitung auf die Klausur am 22.12.</span><span class="b sc">Fließtext in OneNote</span></div>
+        <ul>
+          <li><b>Einleitung</b> (2 P.): Rednerin, Anlass, Datum, Ort, Thema – neutral.</li>
+          <li><b>Position</b> (6 P.): drei Aussagen im Konjunktiv I – Problem, Ursache, Forderung; ohne Zitate und Zeilen.</li>
+          <li><b>Begründungsgang</b> (10 P.): Schritt für Schritt mit Zeilenangaben; nenne die Funktion jedes Abschnitts. Die Klammern am Text helfen dir – in der Klausur musst du die Abschnitte selbst finden.</li>
+          <li><b>Argumentationsweise</b> (6 P.): drei Mittel, jeweils mit Beleg, Zeile und Wirkung („zwecks …“).</li>
+          <li><b>Intention</b> (6 P.): drei Stichpunkte – z. B. Aufklärung, Kritik, Appell.</li>
+        </ul>
+        <div class="auftrag"><b class="lbl">Arbeitsauftrag</b><ol>
+          <li>Markiere in OneNote mindestens drei sprachlich-argumentative Mittel und notiere am Rand jeweils ihre Funktion („zwecks …“, „um … zu …“).</li>
+          <li>Analysiere die Rede M 1 im Hinblick auf die Position und Argumentation der Rednerin zur Rolle Deutschlands in den Vereinten Nationen. Nutze deine Ergebnisse aus Schritt 1.</li>
+          <li>Vergleiche mit der Musteranalyse. Unter „Ansicht“ über dem Text kannst du dir dann die Stilmittel mit ihrer Funktion in der Randspalte anzeigen lassen.</li>
+        </ol></div>
+      </section>
+    </aside>
+  </div>
+
+
+  <footer>M 1 ist ein Übungstext; Rednerin und Wortlaut sind erfunden. Anlass und Wahlergebnis (104 Stimmen bei 127 nötigen) entsprechen der Berichterstattung über die Wahl vom 3. Juni 2026. Operator „gestalten“: Operatorenübersicht Sozialwissenschaften, abitur.nrw. Bewertung wie im Zentralabitur: Kontextbezug 4, zwei Bezugnahmen je 5, eigener Vorschlag 8, Überzeugungsabsicht 8 = 30 Punkte (+3 weiteres Kriterium).</footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+var D = {"klammern": [[2, 6], [7, 11], [12, 15], [16, 30], [31, 37]], "iter": 250000, "salt": "I4Xi4gSrR3nEfTwtqKgH5A==", "locks": {"A": {"iv": "EhBnF2rVj0EcLUbm", "ct": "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"}, "B": {"iv": "NvBsJLkyv8iNzOw/", "ct": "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"}, "C": {"iv": "j1jv2Yq+NA9aNfcH", "ct": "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"}, "Z": {"iv": "+ljQqXkh81n51J/r", "ct": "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"}}, "quiz": {"b1": {"opts": ["Kontextbezug", "Bezugnahme auf die Rede", "eigener Vorschlag", "Überzeugungsabsicht"], "items": [{"id": "b11", "t": "„Frau Präsidentin! Liebe Kolleginnen und Kollegen! Wir debattieren heute nicht über eine verlorene Abstimmung, sondern über den Kurs unserer Außenpolitik.“", "h": "707c66beb780f21bb4fd871f15298465b3cce4532f2d2b9fdaaa2435125cfeb4"}, {"id": "b12", "t": "„Frau Winter hat gesagt, Vertrauen entstehe durch Zusagen, die eingehalten werden. Das sehe ich genauso – aber …“", "h": "9a53d9237c7f09e3e44162d501a032a4bd0e60f907251412428296236f9e6867"}, {"id": "b13", "t": "„Konkret heißt das: Der Bundestag beschließt noch in diesem Jahr ein Gesetz, das …“", "h": "28a64d33639e1c50366dc0d6d3df4ca467f662dd0e321c18f0279e2b5d23588b"}, {"id": "b14", "t": "„Wollen wir wirklich ein Land sein, das nur dann zuhört, wenn es Stimmen braucht?“", "h": "d7baa83116fcc67d1211cc5d02214717a69cde5bff9172a4262d7c9be9379ef1"}, {"id": "b15", "t": "„Meine Vorrednerin fordert gleiche Maßstäbe beim Völkerrecht. In einem Punkt widerspreche ich ihr: …“", "h": "e3f62be90289cbf9a0e4986adcd774a0cac7748b940ff247c0d9599ea5666060"}, {"id": "b16", "t": "„Vor einer Woche hat Deutschland in New York 104 Stimmen bekommen – zu wenig für einen Sitz im Sicherheitsrat.“", "h": "9f5e838dbbfac88b8e62506550f302827f20f01bbc079407239a8cc77f2339fc"}, {"id": "b17", "t": "„Ich schlage deshalb vor, dass Deutschland jedes Jahr …“", "h": "7ce94eff07eb3cefadbf4aaa6597247b1e507008bc8ea31ab392438a377c455e"}, {"id": "b18", "t": "„Fangen wir heute damit an – für ein Deutschland, auf das man sich verlassen kann!“", "h": "0d8a6fcdf5e9307ad1a71efaa2f311e44de09dcc800ee1d8516f84d1168d822f"}], "rule": "Frage dich: Stellt der Satz die Redesituation her, greift er eine Aussage der Vorrednerin auf, macht er einen eigenen konkreten Vorschlag – oder soll er vor allem mitreißen und überzeugen?"}, "b5": {"opts": ["Antithese", "rhetorische Frage", "Appell", "Rahmung", "Kriterium ausdrücklich genannt"], "items": [{"id": "b51", "t": "„Wir brauchen nicht mehr Reden, sondern mehr Taten.“", "h": "5689d1b056bfc56afa3587dd86369cf22f94427a20b07170bd236935fcdec4e8"}, {"id": "b52", "t": "„Wer von uns würde einem Partner vertrauen, der seine Zusagen jedes Jahr neu verhandelt?“", "h": "49fa375dba95b7d7c512c8ad79f6c862439ba2660dad5a5713018526cc3b89aa"}, {"id": "b53", "t": "„Stimmen Sie diesem Vorschlag zu!“", "h": "a90946eda375b9e3f5cd116179d921e2cd89078698a1c2e81072226754249024"}, {"id": "b54", "t": "„Ich habe mit 104 Stimmen begonnen. Ich wünsche mir, dass wir beim nächsten Mal über eine ganz andere Zahl sprechen.“", "h": "9e39d46ec3c21f52577aa4d681f9ad49f0b2371b8ec14f734c9d647b7976593d"}, {"id": "b55", "t": "„Entscheidend ist für mich die Glaubwürdigkeit: Ohne sie nützt uns kein Sitz der Welt.“", "h": "7c8bf3562d4d9941313a60f0132f86c031619e635b610e46b512caeb9e4fe00e"}], "rule": "Antithese: zwei Gegensätze stehen sich gegenüber. Rhetorische Frage: eine Frage, auf die keine Antwort erwartet wird. Appell: direkte Aufforderung. Rahmung: Der Schluss greift den Anfang wieder auf. Kriterium: ein Maßstab wird ausdrücklich genannt."}, "k": {"items": [{"id": "k1", "t": "„Das war eine Niederlage.“", "o": ["Das sei eine Niederlage gewesen.", "Das wäre eine Niederlage gewesen.", "Das war eine Niederlage gewesen."], "h": "02f088f205509e2d0c9d03eb2466eb9ae675a9c765da6c7ec8212038f49a23b3"}, {"id": "k2", "t": "„Wir verurteilen zu Recht den russischen Angriffskrieg.“", "o": ["Deutschland verurteile zu Recht den russischen Angriffskrieg.", "Deutschland verurteilt zu Recht den russischen Angriffskrieg.", "Deutschland würde zu Recht den russischen Angriffskrieg verurteilen."], "h": "55afd7cbec4d93bbbad0996f82ff3eec3d78cca2152866b1c4bb96283ee8fc76"}, {"id": "k3", "t": "„Vertrauen entsteht nicht durch Reden.“", "o": ["Vertrauen entstehe nicht durch Reden.", "Vertrauen entstünde nicht durch Reden.", "Vertrauen entsteht nicht durch Reden."], "h": "e474cb0e23bfef0c4f657aa1be0b413e393fee2ffb2a67190e4119c4c23725f1"}, {"id": "k4", "t": "„Wir kürzen bei der humanitären Hilfe.“", "o": ["Deutschland kürze bei der humanitären Hilfe.", "Deutschland kürzte bei der humanitären Hilfe.", "Deutschland kürzt bei der humanitären Hilfe."], "h": "5f571b4c7375cd9250c608b53999f6349342a5dcc7d43daa1b173cfdcf26e28c"}, {"id": "k5", "t": "„Wer Unterstützung will, muss selbst Unterstützer sein.“", "o": ["Wer Unterstützung wolle, müsse selbst Unterstützer sein.", "Wer Unterstützung wollte, müsste selbst Unterstützer sein.", "Wer Unterstützung will, müsse selbst Unterstützer sein."], "h": "dac2de76602141110e308b474628b4b1d11d56c07299ad24a3e0fde7f7162c42"}, {"id": "k6", "t": "„Viele Staaten werfen uns vor, mit zweierlei Maß zu messen.“", "o": ["Viele Staaten würfen Deutschland vor, mit zweierlei Maß zu messen.", "Viele Staaten werfen Deutschland vor, mit zweierlei Maß zu messen.", "Viele Staaten werfe Deutschland vor, mit zweierlei Maß zu messen."], "h": "c14f5ce66a4216428f8e748efae5f53c26100bf57c29145dd572719e2f96c6ed"}], "rule": "Konjunktiv I: Stamm + e (er sei, sie habe, sie müsse, es entstehe). Alle Verben eines Satzes stehen im Konjunktiv. Nur wenn der Konjunktiv I genauso aussieht wie der Indikativ (meist im Plural: sie werfen), nimmst du den Konjunktiv II (sie würfen) oder „würde“. „wir“ und „uns“ werden in der indirekten Rede ersetzt (z. B. durch „Deutschland“)."}}, "qsalt": "kt-un-2026"};
+var enc = new TextEncoder(), dec = new TextDecoder();
+function $(id){ return document.getElementById(id); }
+function b64(s){ var bin = atob(s), u = new Uint8Array(bin.length); for (var i=0;i<bin.length;i++) u[i]=bin.charCodeAt(i); return u; }
+function hex(buf){ return Array.prototype.map.call(new Uint8Array(buf), function(x){ return ('0'+x.toString(16)).slice(-2); }).join(''); }
+function mischen(a){ a=a.slice(); for (var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+function lies(k, d){ try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch(e){ return d; } }
+function schreib(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+var CRYPTO = (window.crypto && window.crypto.subtle) ? window.crypto.subtle : null;
+var offen = {};
+
+/* ---------- Reiter ---------- */
+var TABS = [
+  {n:'1', t:'Kurzanalyse', p:'Aufgabe 2a, kurz', lock:'A'},
+  {n:'2', t:'Was zählt?', p:'30 Punkte'},
+  {n:'3', t:'Einstieg', p:'4 P.', lock:'B'},
+  {n:'4', t:'Bezugnahmen', p:'5 + 5 P.', lock:'B'},
+  {n:'5', t:'Vorschlag', p:'8 P.', lock:'B'},
+  {n:'6', t:'Überzeugen', p:'8 P. · ganze Rede'},
+  {n:'7', t:'Schreiben', p:'Feedback', lock:'C'},
+  {n:'8', t:'Bonus', p:'Analyse 2a komplett', lock:'Z', zus:true}
+];
+var aktiv = lies('kt-rede-tab', '1');
+function nav(){
+  $('steps').innerHTML = TABS.map(function(x){
+    var done = x.lock && offen[x.lock];
+    return '<button type="button" role="tab" data-tab-btn="'+x.n+'" aria-selected="'+(aktiv===x.n)+'"'+(x.zus?' class="zus"':'')+'><span class="n">'+(x.zus?'+':x.n)+'</span><span class="t">'+x.t+'</span><span class="p">'+x.p+'</span>'+(done?'<span class="done">✓</span>':'')+'</button>';
+  }).join('');
+  var z = Object.keys(offen).length, ls = $('lockState');
+  ls.textContent = 'Musterlösungen freigeschaltet: ' + z + ' / 4'; ls.classList.toggle('on', z > 0);
+}
+function zeige(n){
+  aktiv = n; schreib('kt-rede-tab', n);
+  document.querySelectorAll('[data-tab]').forEach(function(el){ el.hidden = el.getAttribute('data-tab') !== n; });
+  var fokus = (n === '1' || n === '8') ? '2a' : '3';
+  document.querySelectorAll('.ag').forEach(function(el){ el.classList.toggle('fokus', el.getAttribute('data-a') === fokus); });
+  ansicht();
+  nav();
+}
+$('steps').addEventListener('click', function(e){
+  var b = e.target.closest('[data-tab-btn]'); if (!b) return;
+  zeige(b.getAttribute('data-tab-btn')); window.scrollTo({top: $('steps').offsetTop - 8});
+});
+
+/* ---------- Rede M 1 (Reiter 1 und Bonus): Klammern, Ansicht, Randspalte ---------- */
+var Z = $('zeilen'), ZI = $('zinnen'), NZ = $('notizen'), TA = $('textansicht'), H = $('haupt'), KL = $('klammern'), KS = $('klammerSchalter');
+function einpassen(){
+  Z.style.fontSize = '1rem';
+  var w = Z.clientWidth, s = Z.scrollWidth;
+  if (s > w) Z.style.fontSize = Math.max(0.7, (w / s) * 0.99) + 'rem';
+}
+var ZEILEN = Array.prototype.slice.call(document.querySelectorAll('.zl'));
+var ORIG = ZEILEN.map(function(z){ return z.querySelector('.zt').textContent; });
+function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+var modus = null, wahl = lies('kt-rede-ansicht', {'1':'', '8':''}), klAn = lies('kt-rede-klammern', true);
+KS.checked = klAn;
+KS.addEventListener('change', function(){ klAn = KS.checked; schreib('kt-rede-klammern', klAn); ansicht(); });
+document.querySelectorAll('[data-mk]').forEach(function(b){ b.addEventListener('click', function(){ wahl[aktiv] = b.getAttribute('data-mk'); schreib('kt-rede-ansicht', wahl); ansicht(); }); });
+function ansicht(){
+  var mit = (aktiv === '1' || aktiv === '8');
+  TA.hidden = !mit; H.classList.toggle('mittext', mit);
+  if (!mit){ H.classList.remove('notizmodus'); return; }
+  var m = wahl[aktiv] || '';
+  if ((m === 'bg' && !offen.A) || (m === 'st' && !offen.Z)) m = '';
+  document.querySelector('[data-mk="st"]').hidden = (aktiv === '1');
+  document.querySelectorAll('[data-mk]').forEach(function(b){
+    var k = b.getAttribute('data-mk');
+    b.disabled = (k === 'bg' && !offen.A) || (k === 'st' && !offen.Z);
+    b.setAttribute('aria-pressed', k === m ? 'true' : 'false');
+  });
+  H.classList.toggle('notizmodus', !!m);
+  KS.parentNode.hidden = (m === 'st');
+  modus = m; zeichne();
+  requestAnimationFrame(function(){ einpassen(); klammern(); legen(); });
+}
+function zeichne(){
+  ZEILEN.forEach(function(z, i){
+    var n = i+1, html = esc(ORIG[i]);
+    if (modus === 'st'){
+      var erste = {};
+      offen.Z.st.forEach(function(m, k){ if (!(m[2] in erste)) erste[m[2]] = k; });
+      offen.Z.st.forEach(function(m, k){
+        if (m[0] !== n) return;
+        var occ = m[3] || 1, frag = esc(m[1]), pos = -1, from = 0;
+        for (var j=0;j<occ;j++){ pos = html.indexOf(frag, from); from = pos + 1; }
+        if (pos < 0) return;
+        var vor = erste[m[2]] === k ? '\u0003' + (m[2]+1) + '\u0004' : '';
+        html = html.slice(0,pos) + vor + '\u0001' + m[2] + '\u0005' + frag + '\u0002' + html.slice(pos+frag.length);
+      });
+      html = html.replace(/\u0003(\d+)\u0004/g,'<sup class="nr">$1</sup>')
+                 .replace(/\u0001(\d+)\u0005/g,'<mark class="st" data-g="$1">').replace(/\u0002/g,'</mark>');
+    }
+    z.querySelector('.zt').innerHTML = html;
+  });
+  var L = $('legende');
+  if (modus === 'bg'){
+    L.textContent = 'Randspalte: Funktion und Kern jedes Abschnitts (Musterlösung A).';
+    NZ.innerHTML = offen.A.an.map(function(x){
+      return '<div class="notiz ab'+(x.k ? '' : ' sub')+'" data-z="'+x.z+'"><span class="k">'+(x.k ? '<span class="kn">'+x.k+'</span>' : '')+'<b>'+esc(x.l)+'</b><span class="z">'+x.zr+'</span></span><span class="f">'+esc(x.f)+'</span></div>';
+    }).join('');
+  } else if (modus === 'st'){
+    L.textContent = 'Unterlegt: sprachlich-argumentative Mittel. Die Zahl im Text führt zur Notiz in der Randspalte – dort steht, wozu das Mittel dient (Musterlösung Z).';
+    NZ.innerHTML = offen.Z.zn.map(function(x){ return '<div class="notiz" data-z="'+x.z+'" data-g="'+x.g+'"><span class="k"><span class="nr">'+(x.g+1)+'</span><b>'+esc(x.l)+'</b><span class="z">'+x.zr+'</span></span><span class="f">'+esc(x.f)+'</span></div>'; }).join('');
+  } else { L.textContent = ''; NZ.innerHTML = ''; }
+}
+/* geschweifte Klammern neben den fünf Abschnitten */
+function klammern(){
+  var an = klAn && modus !== 'st';
+  ZI.classList.toggle('mitkl', an);
+  if (!an){ KL.innerHTML = ''; return; }
+  KL.innerHTML = D.klammern.map(function(r, i){
+    var a = ZEILEN[r[0]-1], e = ZEILEN[r[1]-1];
+    var top = a.offsetTop + 3, h = e.offsetTop + e.offsetHeight - a.offsetTop - 6, m = h/2, c = Math.min(6, h/6);
+    var d = 'M1,0 Q7,0 7,'+c+' L7,'+(m-c)+' Q7,'+m+' 12,'+m+' Q7,'+m+' 7,'+(m+c)+' L7,'+(h-c)+' Q7,'+h+' 1,'+h;
+    return '<div class="kl" style="top:'+top+'px;height:'+h+'px"><svg width="14" height="'+h+'"><path d="'+d+'"/></svg><span class="kn" style="top:'+(m-9.6)+'px">'+(i+1)+'</span></div>';
+  }).join('');
+}
+/* Randnotizen neben ihre Zeile legen; rücken nach unten, wenn sie sich überlappen würden */
+function legen(){
+  if (TA.hidden) return;
+  var notes = NZ.querySelectorAll('.notiz');
+  if (!notes.length || getComputedStyle(notes[0]).position !== 'absolute'){ NZ.style.minHeight = ''; return; }
+  var basis = NZ.getBoundingClientRect().top, unten = 0;
+  notes.forEach(function(el){
+    var zl = ZEILEN[+el.getAttribute('data-z') - 1];
+    var top = Math.max(zl.getBoundingClientRect().top - basis - 3, unten);
+    el.style.top = top + 'px';
+    unten = top + el.offsetHeight + 6;
+  });
+  NZ.style.minHeight = unten + 'px';
+}
+function hl(g, an){ document.querySelectorAll('#textansicht [data-g="'+g+'"]').forEach(function(el){ el.classList.toggle('hl', an); }); }
+['mouseover','mouseout','focusin','focusout'].forEach(function(t){
+  TA.addEventListener(t, function(e){
+    var el = e.target.closest && e.target.closest('[data-g]'); if (!el) return;
+    hl(el.getAttribute('data-g'), t === 'mouseover' || t === 'focusin');
+  });
+});
+function neu(){ if (!TA.hidden){ einpassen(); klammern(); legen(); } }
+var rzT; window.addEventListener('resize', function(){ clearTimeout(rzT); rzT = setTimeout(neu, 120); });
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(neu);
+
+/* ---------- Freischalten ---------- */
+function normal(c){ return (c||'').toUpperCase().replace(/[^A-Z0-9]/g,''); }
+async function schluessel(code){
+  var base = await CRYPTO.importKey('raw', enc.encode(code), 'PBKDF2', false, ['deriveKey']);
+  return CRYPTO.deriveKey({name:'PBKDF2', salt:b64(D.salt), iterations:D.iter, hash:'SHA-256'}, base, {name:'AES-GCM', length:256}, false, ['decrypt']);
+}
+async function versuche(code, msgEl){
+  if (!CRYPTO){ if (msgEl) msgEl.textContent = 'Bitte öffne die Seite über ihre https-Adresse – sonst funktioniert das Freischalten nicht.'; return; }
+  code = normal(code);
+  if (code.length < 8){ if (msgEl) msgEl.textContent = 'Der Code hat acht Zeichen.'; return; }
+  if (msgEl) { msgEl.style.color = 'var(--muted)'; msgEl.textContent = 'Prüfe Code …'; }
+  var key = await schluessel(code), treffer = 0;
+  for (var id in D.locks){
+    if (offen[id]) continue;
+    try {
+      var L = D.locks[id];
+      var pt = await CRYPTO.decrypt({name:'AES-GCM', iv:b64(L.iv)}, key, b64(L.ct));
+      anwenden(id, JSON.parse(dec.decode(pt)), !!msgEl); treffer++;
+    } catch(e){}
+  }
+  if (treffer){ var l = lies('kt-rede-codes', []); if (l.indexOf(code) < 0){ l.push(code); schreib('kt-rede-codes', l); } }
+  else if (msgEl){ msgEl.style.color = ''; msgEl.textContent = 'Dieser Code passt zu keiner gesperrten Musterlösung.'; }
+}
+function sperre(el){
+  var lock = el.getAttribute('data-lock');
+  el.innerHTML = '<form class="zu"><span>Gesperrt. Code '+lock+':</span><input autocomplete="off" spellcheck="false" autocapitalize="characters" maxlength="12" placeholder="XXXX-XXXX" aria-label="Code '+lock+'"><button class="knopf voll" type="submit">Freischalten</button><span class="msg"></span></form>';
+  el.querySelector('form').addEventListener('submit', function(e){ e.preventDefault(); versuche(this.querySelector('input').value, this.querySelector('.msg')); });
+}
+function anwenden(id, p, frisch){
+  offen[id] = p;
+  Object.keys(p.slots||{}).forEach(function(s){
+    document.querySelectorAll('[data-slot="'+s+'"]').forEach(function(el){ el.innerHTML = '<div class="loesung">'+p.slots[s]+'</div>'; });
+  });
+  document.querySelectorAll('[data-lock="'+id+'"]').forEach(function(el){ var k = el.closest('.karte'); if (k) k.classList.add('offen'); });
+  if (frisch && id === 'A' && aktiv === '1'){ wahl['1'] = 'bg'; schreib('kt-rede-ansicht', wahl); }
+  if (frisch && id === 'Z' && aktiv === '8'){ wahl['8'] = 'st'; schreib('kt-rede-ansicht', wahl); }
+  ansicht();
+  nav();
+}
+document.querySelectorAll('[data-lock]').forEach(sperre);
+
+/* ---------- Übungen (Antworten nur als Prüfsumme) ---------- */
+async function sha(s){ return hex(await CRYPTO.digest('SHA-256', enc.encode(s))); }
+document.querySelectorAll('[data-quiz]').forEach(function(box){
+  var q = D.quiz[box.getAttribute('data-quiz')], wrap = box.querySelector('[data-items]'), stand = box.querySelector('[data-stand]'), richtig = 0;
+  function zaehle(){ stand.textContent = '· ' + richtig + ' von ' + q.items.length + ' richtig'; }
+  mischen(q.items).forEach(function(it){
+    var d = document.createElement('div'); d.className = 'item';
+    var t = document.createElement('div'); t.className = 't'; t.textContent = it.t; d.appendChild(t);
+    var o = document.createElement('div'); o.className = 'opts'; d.appendChild(o);
+    var r = document.createElement('div'); r.className = 'rueck'; r.setAttribute('aria-live','polite'); d.appendChild(r);
+    var geloest = false;
+    mischen(it.o || q.opts).forEach(function(opt){
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'opt'; b.textContent = opt;
+      b.addEventListener('click', async function(){
+        if (geloest || !CRYPTO) return;
+        var ok = (await sha(D.qsalt + '|' + it.id + '|' + opt)) === it.h;
+        if (ok){ geloest = true; b.classList.add('ok'); r.textContent = 'Richtig.'; r.className = 'rueck ok'; richtig++; zaehle(); }
+        else { b.classList.add('no'); r.textContent = 'Noch nicht. ' + q.rule; r.className = 'rueck no'; }
+      });
+      o.appendChild(b);
+    });
+    wrap.appendChild(d);
+  });
+  zaehle();
+});
+
+/* ---------- Checkliste ---------- */
+var chk = lies('kt-rede-checks', []);
+var boxes = document.querySelectorAll('[data-chk]');
+function cz(){ var n = 0; boxes.forEach(function(b){ if (b.checked) n++; }); $('checkstand').textContent = n + ' / ' + boxes.length; }
+boxes.forEach(function(b){
+  b.checked = chk.indexOf(b.getAttribute('data-chk')) > -1;
+  b.addEventListener('change', function(){ var id = b.getAttribute('data-chk'); chk = chk.filter(function(x){ return x !== id; }); if (b.checked) chk.push(id); schreib('kt-rede-checks', chk); cz(); });
+});
+cz();
+
+/* ---------- Start ---------- */
+zeige(TABS.some(function(x){ return x.n === aktiv; }) ? aktiv : '1');
+if (CRYPTO) lies('kt-rede-codes', []).forEach(function(c){ versuche(c, null); });
+})();
+</script>
+</body>
+</html>
